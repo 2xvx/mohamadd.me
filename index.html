@@ -7,7 +7,7 @@
 <meta name="description" content="Mohamad Dersani — frontend developer in Jeddah building accessible, bilingual React and TypeScript products in English and Arabic.">
 <link rel="canonical" href="https://mohamadd.me/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0c0a12">
+<meta name="theme-color" content="#050d17">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mohamadd.me/">
 <meta property="og:title" content="Mohamad Dersani — Frontend Developer">
@@ -35,66 +35,223 @@
       var lang = q || localStorage.getItem('lang');
       if (lang === 'ar') { d.lang = 'ar'; d.dir = 'rtl'; }
       var theme = localStorage.getItem('theme');
-      if (theme === 'light' || theme === 'dark') d.dataset.theme = theme;
+      if (theme !== 'light' && theme !== 'dark') theme = null;
     } catch (e) {}
+    /* The sky follows the visitor's clock; a saved theme picks between the light and dark hours.
+       ?sky=morning|day|sunset|night previews one. */
+    var SKY = { morning: 'light', day: 'light', sunset: 'dark', night: 'dark' };
+    window.setSky = function (theme, force) {
+      var h = new Date().getHours();
+      var now = h >= 5 && h < 10 ? 'morning' : h >= 10 && h < 16 ? 'day' : h >= 16 && h < 19 ? 'sunset' : 'night';
+      var sky = SKY[force] ? force : !theme || SKY[now] === theme ? now : theme === 'light' ? 'day' : 'night';
+      d.dataset.sky = sky; d.dataset.theme = SKY[sky];
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.content = { morning: '#86bfe0', day: '#4fa3d9', sunset: '#12304a', night: '#050d17' }[sky];
+    };
+    setSky(theme, new URLSearchParams(location.search).get('sky'));
   })();
 </script>
 <style>
+  /* Istanbul palette: Bosphorus turquoise, Iznik blue, terracotta, gold.
+     Theme picks the page colours; data-sky picks the hour over the hero. */
   :root, [data-theme="dark"] {
-    --bg: #0c0a12;
-    --bg-2: #120f1a;
-    --fg: #f3f0fa;
-    --fg-soft: #a29cb4;
-    --line: #ffffff16;
-    --card: #16131f;
+    --bg: #0a1219;
+    --bg-2: #0e1922;
+    --fg: #eef4f5;
+    --fg-soft: #9db0ba;
+    --line: #ffffff18;
+    --card: #111e28;
     --chip: #ffffff10;
-    --accent: #b69cff;
-    --on-accent: #120e1c;
-    --grad: linear-gradient(110deg, #b69cff 0%, #f7a8d0 45%, #6ee7d3 100%);
-    --glow: #8b6cff55;
-    --blob-1: #8b6cff4d;
-    --blob-2: #f7a8d033;
-    --blob-3: #6ee7d32e;
-    --glow-2: #6ee7d31f;
-    --on-grad: #120e1c;
-    --grid: #ffffff0c;
+    --accent: #55cfc6;
+    --on-accent: #06201f;
+    --grad: linear-gradient(110deg, #6cc4f0 0%, #55d6c2 48%, #f4bd62 100%);
+    --glow: #ffc86126;
+    --on-grad: #06181d;
     color-scheme: dark;
   }
   [data-theme="light"] {
-    --bg: #f8f6fc;
-    --bg-2: #f1eef8;
-    --fg: #15111f;
-    --fg-soft: #625b75;
-    --line: #00000016;
-    --card: #efebf7;
-    --chip: #0000000b;
-    --accent: #6b4ee6;
+    --bg: #f7f4ec;
+    --bg-2: #efeade;
+    --fg: #10222e;
+    --fg-soft: #4d606c;
+    --line: #10222e1f;
+    --card: #ece6d8;
+    --chip: #10222e0d;
+    --accent: #14608f;
     --on-accent: #fff;
-    --grad: linear-gradient(110deg, #6b4ee6 0%, #d14b8f 50%, #0f9d8a 100%);
-    --glow: #8b6cff38;
-    --blob-1: #8b6cff33;
-    --blob-2: #f7a8d040;
-    --blob-3: #6ee7d333;
-    --glow-2: #2bc4ad1f;
+    --grad: linear-gradient(110deg, #125a94 0%, #0c7f85 50%, #b8492a 100%);
+    --glow: #fff3b859;
     --on-grad: #fff;
-    --grid: #0000000b;
     color-scheme: light;
+  }
+  :root, [data-sky="night"] {
+    --ist-sky-1: #050d17;
+    --ist-sky-2: #0c2437;
+    --ist-sky-3: #1d4a5c;
+    --ist-orb: #f5ecd2;
+    --ist-halo: #a9c6d4;
+    --ist-orb-x: 84%;
+    --ist-orb-y: 14%;
+    --ist-stars: 1;
+    --ist-cloud: #9fc0d0;
+    --ist-cloud-op: .1;
+    --ist-gull: #bcd0da;
+    --ist-far: #11303f;
+    --ist-far-2: #0e2634;
+    --ist-bridge: #24495a;
+    --ist-stone-1: #5d5a4c;
+    --ist-stone-2: #a98650;
+    --ist-trim: #b79a62;
+    --ist-dome-1: #2a4656;
+    --ist-dome-2: #172f3e;
+    --ist-house-1: #1a2c38;
+    --ist-house-2: #15242f;
+    --ist-house-3: #21343f;
+    --ist-roof: #4a2c25;
+    --ist-tree: #0c211f;
+    --ist-gold: #f2c35c;
+    --ist-window: #ffd27a;
+    --ist-window-op: 1;
+    --ist-lamp: #ffc861;
+    --ist-sea-1: #0d2f40;
+    --ist-sea-2: #0a1a26;
+    --ist-shine: #ffd68a;
+    --ist-shine-op: .5;
+    --ist-hull: #0a3350;
+    --ist-ferry: #d9e2e4;
+  }
+  [data-sky="morning"] {
+    --ist-sky-1: #86bfe0;
+    --ist-sky-2: #f3dcc0;
+    --ist-sky-3: #fdeedd;
+    --ist-orb: #fff6d8;
+    --ist-halo: #ffd48a;
+    --ist-orb-x: 88%;
+    --ist-orb-y: 42%;
+    --ist-stars: 0;
+    --ist-cloud: #fff6ea;
+    --ist-cloud-op: .85;
+    --ist-gull: #4d6476;
+    --ist-far: #c3cfd4;
+    --ist-far-2: #a8bec6;
+    --ist-bridge: #7d9aa8;
+    --ist-stone-1: #f6e6d0;
+    --ist-stone-2: #e3c9a8;
+    --ist-trim: #fff6e6;
+    --ist-dome-1: #9fb0b9;
+    --ist-dome-2: #738b99;
+    --ist-house-1: #f1d9b9;
+    --ist-house-2: #e5bf9b;
+    --ist-house-3: #f7e8d0;
+    --ist-roof: #cc7148;
+    --ist-tree: #527f64;
+    --ist-gold: #e0ae3e;
+    --ist-window: #4b6f84;
+    --ist-window-op: .65;
+    --ist-lamp: #fff4cf;
+    --ist-sea-1: #69aebb;
+    --ist-sea-2: #bcdcd8;
+    --ist-shine: #fff6dc;
+    --ist-shine-op: .8;
+    --ist-hull: #12476b;
+    --ist-ferry: #ffffff;
+  }
+  [data-sky="day"] {
+    --ist-sky-1: #4fa3d9;
+    --ist-sky-2: #a5d6ee;
+    --ist-sky-3: #e6f3f3;
+    --ist-orb: #fffbe6;
+    --ist-halo: #fff3b8;
+    --ist-orb-x: 82%;
+    --ist-orb-y: 13%;
+    --ist-stars: 0;
+    --ist-cloud: #ffffff;
+    --ist-cloud-op: .9;
+    --ist-gull: #33566b;
+    --ist-far: #a9cbd9;
+    --ist-far-2: #8db8c6;
+    --ist-bridge: #5f8fa3;
+    --ist-stone-1: #f3ead9;
+    --ist-stone-2: #dccdb3;
+    --ist-trim: #fff8ea;
+    --ist-dome-1: #8ea9b8;
+    --ist-dome-2: #5f7f92;
+    --ist-house-1: #efdcc0;
+    --ist-house-2: #e2c3a0;
+    --ist-house-3: #f5ead6;
+    --ist-roof: #c4623c;
+    --ist-tree: #3f7358;
+    --ist-gold: #e0ae3e;
+    --ist-window: #40687f;
+    --ist-window-op: .75;
+    --ist-lamp: #fff4cf;
+    --ist-sea-1: #3f9fb5;
+    --ist-sea-2: #8ccbd2;
+    --ist-shine: #ffffff;
+    --ist-shine-op: .75;
+    --ist-hull: #12476b;
+    --ist-ferry: #ffffff;
+  }
+  [data-sky="sunset"] {
+    --ist-sky-1: #12304a;
+    --ist-sky-2: #6e3b2e;
+    --ist-sky-3: #d07d36;
+    --ist-orb: #ffd27a;
+    --ist-halo: #ff9a3c;
+    --ist-orb-x: 70%;
+    --ist-orb-y: 60%;
+    --ist-stars: .35;
+    --ist-cloud: #f0a070;
+    --ist-cloud-op: .35;
+    --ist-gull: #f6d9b8;
+    --ist-far: #7c4a3c;
+    --ist-far-2: #5c3a34;
+    --ist-bridge: #3a2a2c;
+    --ist-stone-1: #8a5a44;
+    --ist-stone-2: #b97a4c;
+    --ist-trim: #c98f5c;
+    --ist-dome-1: #4c4748;
+    --ist-dome-2: #2e3034;
+    --ist-house-1: #7a4b38;
+    --ist-house-2: #643e32;
+    --ist-house-3: #8e5c42;
+    --ist-roof: #8f3f28;
+    --ist-tree: #22332e;
+    --ist-gold: #f5c062;
+    --ist-window: #ffd98a;
+    --ist-window-op: 1;
+    --ist-lamp: #ffd98a;
+    --ist-sea-1: #a85f3c;
+    --ist-sea-2: #1d3a4a;
+    --ist-shine: #ffd9a0;
+    --ist-shine-op: .7;
+    --ist-hull: #0d2233;
+    --ist-ferry: #f3d9b8;
   }
   :root {
     --tone-olive: #6d7a2e;
-    --tone-plum: #6a3f6e;
+    --tone-iznik: #2b5f8a;
     --tone-teal: #1f7a80;
     --tone-terracotta: #b5532f;
-    --tone-rose: #a8456f;
+    --tone-brick: #b0563f;
     --tone-gold: #a8842c;
     --ok: #3ccf8e;
-    --cream: #120e1c;
-    --cream-fg: #120e1c;
-    --cream-soft: #3e3454;
+    --cream: #06181d;
+    --cream-fg: #06181d;
+    --cream-soft: #20343c;
     --gutter: clamp(1rem, 3vw, 2.5rem);
     --max: 1240px;
     --ease: cubic-bezier(.2, .7, .1, 1);
     --radius: 22px;
+    /* Istanbul motion */
+    --ist-boat: 90s;
+    --ist-gull-speed: 34s;
+    --ist-cloud-speed: 160s;
+    --ist-shimmer: 4s;
+    --ist-twinkle: 3.4s;
+    --ist-bridge-speed: 2.4s;
+    --ist-arrive: 5s;
+    --ist-parallax: 1;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -126,7 +283,7 @@
     transition: background-color .4s var(--ease), border-color .4s var(--ease), backdrop-filter .4s;
   }
   .site-header.scrolled {
-    background: color-mix(in srgb, var(--bg) 72%, transparent);
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
     backdrop-filter: blur(14px) saturate(140%);
     -webkit-backdrop-filter: blur(14px) saturate(140%);
     border-color: var(--line);
@@ -146,33 +303,85 @@
   /* ---------- Hero ---------- */
   .hero {
     position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end;
-    padding-block: 140px 56px; isolation: isolate;
+    padding-block: 104px 40px; isolation: isolate;
   }
-  /* Full-width layers: drifting aurora (::after) + cursor glow and dot grid (::before) */
-  .hero::after {
-    content: ""; position: absolute; z-index: -2; pointer-events: none;
-    inset: -12% calc(50% - 50vw) 8%;
-    background:
-      radial-gradient(38% 46% at 22% 32%, var(--blob-1), transparent 70%),
-      radial-gradient(32% 42% at 80% 22%, var(--blob-2), transparent 70%),
-      radial-gradient(36% 44% at 62% 78%, var(--blob-3), transparent 70%);
-    filter: blur(30px);
-    animation: drift 18s ease-in-out infinite alternate;
-  }
-  @keyframes drift {
-    0% { transform: translate3d(-5%, -3%, 0) scale(1); }
-    50% { transform: translate3d(4%, 3%, 0) scale(1.1); }
-    100% { transform: translate3d(-2%, 5%, 0) scale(1.04); }
-  }
+  /* Soft light follows the cursor over the scene */
   .hero::before {
     content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; pointer-events: none;
-    background:
-      radial-gradient(560px circle at var(--mx, 75%) var(--my, 25%), var(--glow), transparent 65%),
-      radial-gradient(420px circle at 15% 85%, var(--glow-2), transparent 70%),
-      radial-gradient(var(--grid) 1.2px, transparent 1.4px) 0 0 / 26px 26px;
-    -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 95%);
-    mask-image: linear-gradient(to bottom, #000 40%, transparent 95%);
+    background: radial-gradient(420px circle at var(--mx, -999px) var(--my, 0), var(--glow), transparent 65%);
   }
+  /* ---------- Istanbul, full screen ----------
+     --sea-h is the waterline. JS measures it so the name row always sits on the water. */
+  .hero { --sea-h: 230px; --land-w: min(41vw, 780px, 80svh); }
+  .ist {
+    position: absolute; z-index: -2; pointer-events: none; inset: 0 calc(50% - 50vw); overflow: hidden; direction: ltr;
+    background: linear-gradient(to bottom, var(--ist-sky-1), var(--ist-sky-2) 48%, var(--ist-sky-3) calc(100% - var(--sea-h)));
+  }
+  html[dir="rtl"] .ist { transform: scaleX(-1); }
+  .ist svg { display: block; overflow: visible; }
+  .ist .orb, .ist .clouds, .ist .stars { translate: calc(var(--px, 0) * -4px * var(--ist-parallax)) calc(var(--sy, 0) * .16px * var(--ist-parallax)); }
+  .ist .orb {
+    position: absolute; left: var(--ist-orb-x); top: var(--ist-orb-y); width: clamp(46px, 5.4vw, 84px); aspect-ratio: 1; border-radius: 50%;
+    background: var(--ist-orb); box-shadow: 0 0 50px 14px color-mix(in srgb, var(--ist-halo) 60%, transparent); 
+  }
+  .ist .orb::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--ist-orb); }
+  .ist .orb::before { content: ""; position: absolute; inset: -330%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--ist-halo) 42%, transparent), color-mix(in srgb, var(--ist-halo) 12%, transparent) 50%, transparent); }
+  .ist .stars, .ist .clouds { position: absolute; inset: 0; }
+  .ist .stars { opacity: var(--ist-stars); }
+  .ist .stars i { position: absolute; width: var(--z); height: var(--z); border-radius: 50%; background: #fff; }
+  .ist .cloud {
+    position: absolute; left: 0; top: var(--y); width: 260px; height: 44px; border-radius: 99px; scale: var(--s); opacity: var(--ist-cloud-op);
+    background: radial-gradient(50% 50% at 50% 60%, var(--ist-cloud) 30%, transparent 72%), radial-gradient(26% 60% at 36% 36%, var(--ist-cloud) 40%, transparent 76%), radial-gradient(24% 56% at 62% 42%, var(--ist-cloud) 40%, transparent 76%);
+    filter: blur(5px); animation: ist-cloud var(--ist-cloud-speed) linear infinite; animation-delay: calc(var(--t) * -1s);
+  }
+  .ist .gull { position: absolute; left: 0; bottom: calc(var(--sea-h) + var(--y)); width: 24px; scale: var(--s); fill: none; stroke: var(--ist-gull); stroke-width: 1.8; stroke-linecap: round; animation: ist-gull var(--ist-gull-speed) linear infinite; animation-delay: calc(var(--t) * -1s); }
+  .ist .gull path { transform-origin: 50% 80%; transform-box: fill-box; animation: ist-flap .9s ease-in-out infinite alternate; }
+  .ist .land { position: absolute; right: 0; bottom: calc(var(--sea-h) - 2px); width: var(--land-w); height: auto; }
+  .ist .layer { transform: translate(calc(var(--px, 0) * var(--d) * -1px * var(--ist-parallax)), calc(var(--sy, 0) * var(--k) * 1px * var(--ist-parallax))); }
+  .ist .far-l { --d: 3; --k: .014; } .ist .mid-l { --d: 6; --k: .007; } .ist .city-l { --d: 10; --k: 0; }
+  .ist .far { fill: var(--ist-far); } .ist .far2 { fill: var(--ist-far-2); }
+  .ist .br { fill: var(--ist-bridge); } .ist .cab { fill: none; stroke: var(--ist-bridge); stroke-width: 1.6; }
+  .ist .wl { fill: url(#gSt); } .ist .wl2 { fill: var(--ist-trim); } .ist .sh { fill: #000; opacity: .1; }
+  .ist .dm { fill: url(#gDm); } .ist .cone { fill: url(#gDm); } .ist .gd { fill: var(--ist-gold); }
+  .ist .ho { fill: var(--ist-house-1); } .ist .ho2 { fill: var(--ist-house-2); } .ist .ho3 { fill: var(--ist-house-3); }
+  .ist .rf { fill: var(--ist-roof); } .ist .tr { fill: var(--ist-tree); } .ist .quay { fill: var(--ist-stone-2); }
+  .ist .mid-l { opacity: .92; }
+  .ist .lit, .launch .lit { fill: var(--ist-window); opacity: var(--ist-window-op); }
+  .ist .bl { fill: var(--ist-lamp); animation: ist-tw var(--ist-bridge-speed) ease-in-out infinite; animation-delay: calc(var(--t) * -1s); }
+  .ist .tw { animation: ist-tw var(--ist-twinkle) ease-in-out infinite; animation-delay: calc(var(--t) * -1s); }
+  .ist .sea { position: absolute; inset: auto 0 0; height: var(--sea-h); background: linear-gradient(to bottom, var(--ist-sea-1), var(--ist-sea-2) 62%, var(--bg)); }
+  .ist .glint { position: absolute; left: calc(var(--ist-orb-x) - 6vw); top: 0; width: 17vw; height: 70%; background: radial-gradient(50% 100% at 50% 0, var(--ist-halo), transparent); opacity: .45; }
+  .ist .streaks { position: absolute; inset: 0; opacity: var(--ist-shine-op); -webkit-mask-image: linear-gradient(#000 44px, #0002 70px); mask-image: linear-gradient(#000 44px, #0002 70px); }
+  .ist .streaks i { position: absolute; height: 1.5px; border-radius: 2px; background: var(--ist-shine); animation: ist-shim var(--ist-shimmer) ease-in-out infinite; animation-delay: calc(var(--t) * -1s); }
+  .ist .kiz { position: absolute; left: 45%; top: -32px; width: 78px; }
+  .ist .kiz .rock { fill: var(--ist-bridge); } .ist .kiz .m { fill: var(--ist-trim); }
+  .ist .boat { position: absolute; left: 0; top: -9px; width: 74px; animation: ist-boat var(--ist-boat) linear infinite; animation-delay: -24s; }
+  .hull { fill: var(--ist-hull); } .deck { fill: var(--ist-ferry); } .fun, .band { fill: var(--ist-gold); } .trim { fill: var(--ist-hull); } .band { fill: var(--ist-roof); }
+  @keyframes ist-tw { 50% { opacity: .2; } }
+  @keyframes ist-cloud { from { transform: translateX(-420px); } to { transform: translateX(calc(100vw + 260px)); } }
+  @keyframes ist-gull { 0% { transform: translate(-60px, 30px); } 30% { transform: translate(28vw, -4px); } 65% { transform: translate(66vw, -90px); } 100% { transform: translate(105vw, -20px); } }
+  @keyframes ist-flap { to { transform: scaleY(.35); } }
+  @keyframes ist-shim { 50% { transform: translateX(22px) scaleX(.35); opacity: .25; } }
+  @keyframes ist-boat { from { transform: translateX(-100px); } to { transform: translateX(100vw); } }
+
+  /* The latest launch sails in on a Bosphorus ferry */
+  .launch { align-self: flex-end; width: 264px; margin-block: -36px 26px; position: relative; animation: ist-arrive var(--ist-arrive) cubic-bezier(.15, .6, .2, 1) both, ist-bob 5s ease-in-out var(--ist-arrive) infinite alternate; }
+  .launch svg { display: block; width: 100%; overflow: visible; margin-bottom: -1px; }
+  html[dir="rtl"] .launch svg { transform: scaleX(-1); }
+  .launch .hull {
+    display: flex; flex-direction: column; justify-content: center; gap: 1px; height: 52px; padding-inline: 30px 34px; color: #fff; background: var(--ist-hull); line-height: 1.3;
+    clip-path: polygon(0 0, 100% 0, 92% 100%, 6% 100%);
+  }
+  html[dir="rtl"] .launch .hull { clip-path: polygon(0 0, 100% 0, 94% 100%, 8% 100%); }
+  .launch small { font-size: 12px; color: #ffffffd0; } .launch b { font-size: 15px; font-weight: 500; }
+  .launch::after { content: ""; position: absolute; inset: auto 4% -5px; height: 5px; border-radius: 50%; background: var(--ist-shine); opacity: .55; filter: blur(1.5px); }
+  .launch:hover b, .launch:focus-visible b { text-decoration: underline; text-underline-offset: 3px; }
+  .launch .smoke circle { fill: var(--ist-cloud); opacity: 0; transform-box: fill-box; transform-origin: center; animation: ist-smoke 4s ease-out infinite; animation-delay: calc(var(--t, 0) * 1s); }
+  @keyframes ist-arrive { from { transform: translateX(min(60vw, 700px)); } to { transform: none; } }
+  html[dir="rtl"] .launch { animation-name: ist-arrive-rtl, ist-bob; }
+  @keyframes ist-arrive-rtl { from { transform: translateX(max(-60vw, -700px)); } to { transform: none; } }
+  @keyframes ist-bob { to { transform: translateY(3px) rotate(-.5deg); } }
+  @keyframes ist-smoke { 10% { opacity: .5; } to { opacity: 0; transform: translate(26px, -26px) scale(2.6); } }
   .hl {
     background: var(--grad); background-size: 200% 100%;
     -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -185,8 +394,8 @@
   }
   @keyframes shimmer { to { background-position: -200% 0; } }
   .hero h1 {
-    font-size: clamp(42px, 6.8vw, 90px); font-weight: 300; line-height: 1.08; letter-spacing: -.03em;
-    max-width: 14ch; margin-bottom: 56px;
+    font-size: clamp(42px, min(6.8vw, 9.4svh), 90px); font-weight: 300; line-height: 1.08; letter-spacing: -.03em;
+    max-width: 14ch; margin-bottom: auto;
   }
   html[lang="ar"] .hero h1 { letter-spacing: 0; line-height: 1.25; max-width: 13ch; }
   .word { display: inline-block; }
@@ -199,6 +408,8 @@
   }
   .who b { display: block; font-weight: 500; font-size: 17px; }
   .who span { color: var(--fg-soft); font-size: 14px; }
+  .hero-meta { border-color: color-mix(in srgb, var(--fg) 26%, transparent); }
+  .hero-meta .who span, .hero-meta .status, .site-header:not(.scrolled) .links :is(a, button) { color: var(--fg); }
   .cta-row { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
   .status { display: inline-flex; align-items: center; gap: 10px; color: var(--fg-soft); font-size: 14px; }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 var(--ok); animation: pulse 2.4s infinite; }
@@ -413,10 +624,10 @@
   .contact-band {
     color: var(--cream-fg); padding-block: clamp(80px, 11vw, 140px);
     background:
-      radial-gradient(60% 80% at 10% 20%, #c9b6ff, transparent 70%),
-      radial-gradient(50% 70% at 90% 30%, #ffc2df, transparent 70%),
-      radial-gradient(60% 80% at 60% 100%, #a6f3e4, transparent 70%),
-      #e9e2ff;
+      radial-gradient(60% 80% at 10% 20%, #a8dfe0, transparent 70%),
+      radial-gradient(50% 70% at 90% 30%, #ffd3a6, transparent 70%),
+      radial-gradient(60% 80% at 60% 100%, #bfe3f5, transparent 70%),
+      #f4ead6;
     background-size: 140% 140%;
     animation: aurora 18s ease-in-out infinite alternate;
   }
@@ -434,7 +645,7 @@
   .pill { font-size: 13.5px; padding: 7px 16px; border-radius: 999px; border: 1px solid #00000024; transition: background-color .2s var(--ease), scale .15s var(--ease); white-space: nowrap; }
   .pill:hover { background: #0000000c; }
   .pill:active { scale: .95; }
-  .pill.dark { background: #120e1c; color: #f3f0fa; border-color: #120e1c; }
+  .pill.dark { background: #0b1c26; color: #eef4f5; border-color: #0b1c26; }
   .pill.dark:hover { background: #333; }
   .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 64px; color: var(--cream-soft); font-size: 13.5px; }
 
@@ -464,7 +675,7 @@
     position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
     margin: 0; padding: 0; border: 0; background: transparent; color: var(--fg); overflow: hidden;
   }
-  .case-dlg::backdrop { background: #06050ab8; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .case-dlg::backdrop { background: #040a0fb8; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
   .sheet {
     position: absolute; inset: 3vh clamp(0px, 2vw, 28px) 0; background: var(--bg);
     border: 1px solid var(--line); border-bottom: 0; border-radius: 28px 28px 0 0;
@@ -530,14 +741,14 @@
   .case-nav svg { width: 16px; height: 16px; }
 
   /* ---------- Mock screens ---------- */
-  .mk { color: #ece9f5; font-size: 13px; line-height: 1.45; text-align: start; }
+  .mk { color: #e6eef1; font-size: 13px; line-height: 1.45; text-align: start; }
   .rise { animation: entry-in .6s var(--ease) both; animation-delay: calc(var(--i, 0) * 130ms + 250ms); }
-  .browser { width: 100%; max-width: 980px; border-radius: 14px; overflow: hidden; border: 1px solid #ffffff1f; background: #0f0d16; box-shadow: 0 40px 90px -30px #000c; }
-  .chrome { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #1a1724; border-bottom: 1px solid #ffffff12; }
+  .browser { width: 100%; max-width: 980px; border-radius: 14px; overflow: hidden; border: 1px solid #ffffff1f; background: #0b141b; box-shadow: 0 40px 90px -30px #000c; }
+  .chrome { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #15222c; border-bottom: 1px solid #ffffff12; }
   .chrome i { width: 10px; height: 10px; border-radius: 50%; background: #ffffff26; }
   .chrome .url { margin-inline-start: 12px; flex: 0 1 340px; background: #ffffff0e; border-radius: 8px; padding: 3px 12px; font-size: 12px; color: #ffffffa0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .screen { display: grid; min-height: 400px; }
-  .ui-side { background: #14111d; border-inline-end: 1px solid #ffffff10; padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; }
+  .ui-side { background: #101b24; border-inline-end: 1px solid #ffffff10; padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; }
   .ui-logo { font-weight: 600; font-size: 15px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
   .ui-logo i { width: 22px; height: 22px; border-radius: 7px; background: var(--tone); box-shadow: inset 0 0 0 1px #ffffff30; }
   .ui-sec { font-size: 11px; color: #ffffff70; margin: 12px 4px 4px; }
@@ -558,7 +769,7 @@
   .st { font-size: 11px; padding: 2px 9px; border-radius: 999px; width: fit-content; }
   .st.ok { background: #3ccf8e22; color: #7fe3b4; }
   .st.wait { background: #f5c04a22; color: #f5d37a; }
-  .st.draft { background: #ffffff14; color: #cfcadb; }
+  .st.draft { background: #ffffff14; color: #c6d2d8; }
   .ln { height: 7px; border-radius: 4px; background: #ffffff1c; margin: 8px 0; }
   .mk-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .mk-chip { font-size: 11.5px; padding: 3px 10px; border-radius: 999px; box-shadow: inset 0 0 0 1px #ffffff24; color: #ffffffc0; }
@@ -570,7 +781,7 @@
 
   /* Madda */
   .madda-scr { grid-template-columns: 190px 1fr 240px; }
-  .ui-src { border-inline-start: 1px solid #ffffff10; padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; background: #120f1a; }
+  .ui-src { border-inline-start: 1px solid #ffffff10; padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; background: #0e1922; }
   .ui-src b { font-weight: 500; font-size: 14px; }
   .ui-src small { display: block; font-size: 11px; color: #ffffff80; margin-top: 8px; }
   .madda-scr .bubble-q { background: #ffffff14; }
@@ -594,11 +805,11 @@
   .branch span { font-size: 11.5px; color: #ffffff90; }
   .cafe-map { position: relative; margin: 16px; border-radius: 14px; overflow: hidden; background: #ffffff08; border: 1px solid #ffffff14; background-image: linear-gradient(#ffffff0b 1px, transparent 1px), linear-gradient(90deg, #ffffff0b 1px, transparent 1px); background-size: 32px 32px; min-height: 320px; }
   .cafe-map .pin { background: #f0c27a; }
-  .cafe-map .pop { position: absolute; left: 50%; top: 38%; translate: -50% -130%; background: #fff; color: #120e1c; padding: 8px 12px; border-radius: 10px; font-size: 12px; white-space: nowrap; box-shadow: 0 10px 30px #0008; animation: stamp-in .5s var(--ease) 1.4s both; }
+  .cafe-map .pop { position: absolute; left: 50%; top: 38%; translate: -50% -130%; background: #fff; color: #0b1c26; padding: 8px 12px; border-radius: 10px; font-size: 12px; white-space: nowrap; box-shadow: 0 10px 30px #0008; animation: stamp-in .5s var(--ease) 1.4s both; }
 
   /* Phones */
-  .phone { width: 270px; flex: none; border-radius: 40px; padding: 10px; background: #1a1724; border: 1px solid #ffffff1f; box-shadow: 0 40px 90px -30px #000c; }
-  .phone .scr { border-radius: 31px; background: #0f0d16; min-height: 520px; padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+  .phone { width: 270px; flex: none; border-radius: 40px; padding: 10px; background: #15222c; border: 1px solid #ffffff1f; box-shadow: 0 40px 90px -30px #000c; }
+  .phone .scr { border-radius: 31px; background: #0b141b; min-height: 520px; padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
   .notch { width: 92px; height: 24px; border-radius: 14px; background: #000; margin: 0 auto 4px; }
   .ph-h { display: flex; justify-content: space-between; align-items: baseline; }
   .ph-h b { font-size: 19px; font-weight: 500; }
@@ -670,7 +881,7 @@
   .xs-logo { width: 140px; height: 140px; border-radius: 32px; box-shadow: 0 30px 60px -20px #000b; }
   .stage-sub { width: 100%; text-align: center; font-size: 13px; letter-spacing: .04em; color: #ffffffb0; margin: 14px 0 -2px; }
   [data-theme="light"] .stage-sub { color: var(--fg-soft); }
-  .shot .frame { padding: 8px; border-radius: 36px; background: #15121d; border: 1px solid #ffffff22; box-shadow: 0 40px 90px -30px #000c; }
+  .shot .frame { padding: 8px; border-radius: 36px; background: #111c25; border: 1px solid #ffffff22; box-shadow: 0 40px 90px -30px #000c; }
   .shot .frame img { display: block; width: 100%; aspect-ratio: 1 / 2; object-fit: cover; object-position: top; border-radius: 28px; background: #fff; }
   .shot figcaption { margin-top: 12px; text-align: center; font-size: 12.5px; color: #ffffffc4; line-height: 1.5; }
   [data-theme="light"] .shot figcaption { color: var(--fg-soft); }
@@ -724,6 +935,11 @@
     .crow { grid-template-columns: 1fr; gap: 6px; }
     .links a { display: none; }
     .visual { height: 280px; }
+    .hero { --land-w: min(92vw, 56svh); padding-block: 100px 32px; }
+    .ist .orb { left: 76%; top: 41%; } .ist .glint { left: 62%; width: 30vw; }
+    .launch { width: 232px; margin-top: clamp(140px, 18svh, 220px); margin-bottom: 18px; }
+    .launch .hull { padding-inline: 24px 26px; }
+    .hero .cta-row { gap: 12px 18px; } .hero .hero-meta { gap: 14px; }
   }
   @media (max-width: 420px) {
     .kafu { flex-direction: column; align-items: stretch; }
@@ -734,10 +950,13 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
     .js [data-reveal] { opacity: 1; translate: none; }
+    .ist *, .launch, .launch * { animation: none !important; }
+    .ist .layer { transform: none !important; }
+    .ist .gull, .ist .cloud { left: calc(var(--t) * .6%); } .ist .boat { left: 22%; }
   }
 
   @media print {
-    .site-header, .controls, .hero::before, .hero::after, .acts { display: none !important; }
+    .site-header, .controls, .hero::before, .acts, .ist, .launch { display: none !important; }
     .hero { min-height: auto; padding-block: 20px; }
     .js [data-reveal], .js .word { opacity: 1 !important; translate: none !important; filter: none !important; }
     .track { flex-wrap: wrap; overflow: visible; padding-inline: var(--gutter); }
@@ -768,10 +987,31 @@
 
 <!-- ===== HERO ===== -->
 <section class="hero wrap" data-hero>
+  <div class="ist" aria-hidden="true">
+    <div class="stars"><i class="tw" style="left:24.1%;top:7.2%;--t:1.3;--z:1px"></i><i class="tw" style="left:9.8%;top:3%;--t:1.9;--z:1.5px"></i><i class="tw" style="left:79.4%;top:40.3%;--t:0.8;--z:2px"></i><i class="tw" style="left:36.3%;top:41%;--t:2.8;--z:1.5px"></i><i class="tw" style="left:22%;top:48.4%;--t:2.8;--z:1.5px"></i><i class="tw" style="left:79.4%;top:11.7%;--t:1.1;--z:2px"></i><i class="tw" style="left:86%;top:50%;--t:2.9;--z:1.5px"></i><i class="tw" style="left:9.5%;top:32.3%;--t:2.3;--z:2px"></i><i class="tw" style="left:25.4%;top:14.4%;--t:1;--z:2px"></i><i class="tw" style="left:83.4%;top:2.4%;--t:1;--z:2px"></i><i class="tw" style="left:87.5%;top:44.4%;--t:1.7;--z:1.5px"></i><i class="tw" style="left:42.5%;top:16.4%;--t:1.5;--z:1px"></i><i class="tw" style="left:30.9%;top:42.6%;--t:0.1;--z:1px"></i><i class="tw" style="left:46.3%;top:51.9%;--t:1.8;--z:2px"></i><i class="tw" style="left:47.2%;top:19.1%;--t:3.4;--z:1px"></i><i class="tw" style="left:7.5%;top:47.7%;--t:2.2;--z:1.5px"></i><i class="tw" style="left:28.1%;top:19.8%;--t:2.5;--z:1.5px"></i><i class="tw" style="left:63.2%;top:11.9%;--t:1.1;--z:1px"></i><i class="tw" style="left:70.4%;top:15.9%;--t:2;--z:1px"></i><i class="tw" style="left:13%;top:48.7%;--t:1;--z:1px"></i><i class="tw" style="left:5.2%;top:36.9%;--t:3;--z:1.5px"></i><i class="tw" style="left:73%;top:50%;--t:0.1;--z:1.5px"></i><i class="tw" style="left:32.5%;top:9.6%;--t:2.2;--z:2px"></i><i class="tw" style="left:67.6%;top:5.9%;--t:2.1;--z:1.5px"></i><i class="tw" style="left:29.6%;top:14.5%;--t:2;--z:1px"></i><i class="tw" style="left:33.5%;top:2.5%;--t:0.2;--z:1px"></i><i class="tw" style="left:36.8%;top:42.2%;--t:3.4;--z:2px"></i><i class="tw" style="left:10.5%;top:51.1%;--t:1.4;--z:1px"></i><i class="tw" style="left:12.1%;top:5.1%;--t:2.5;--z:2px"></i><i class="tw" style="left:67.3%;top:9.5%;--t:0.1;--z:1.5px"></i><i class="tw" style="left:58.1%;top:18.1%;--t:0.1;--z:2px"></i><i class="tw" style="left:29.7%;top:51.8%;--t:2.2;--z:1px"></i><i class="tw" style="left:47.8%;top:14.1%;--t:1.4;--z:1px"></i><i class="tw" style="left:22.5%;top:24.2%;--t:2.2;--z:1.5px"></i><i class="tw" style="left:82.4%;top:26.9%;--t:0.1;--z:1.5px"></i><i class="tw" style="left:25.8%;top:28.3%;--t:2.6;--z:1.5px"></i><i class="tw" style="left:86.2%;top:9.1%;--t:0.2;--z:1.5px"></i><i class="tw" style="left:56.4%;top:51.5%;--t:1.4;--z:2px"></i><i class="tw" style="left:65.1%;top:41.5%;--t:2.5;--z:1.5px"></i><i class="tw" style="left:39%;top:23.5%;--t:3.2;--z:2px"></i><i class="tw" style="left:89.2%;top:48.2%;--t:1.1;--z:2px"></i><i class="tw" style="left:47.2%;top:47%;--t:1.1;--z:1.5px"></i><i class="tw" style="left:52.7%;top:34.7%;--t:2.3;--z:1.5px"></i><i class="tw" style="left:34.2%;top:21.6%;--t:1.7;--z:1.5px"></i><i class="tw" style="left:95.3%;top:35.4%;--t:0.2;--z:2px"></i><i class="tw" style="left:13.5%;top:50.4%;--t:2.3;--z:1px"></i></div>
+    <div class="orb"></div>
+    <div class="clouds"><i class="cloud" style="--t:18;--y:13%;--s:1"></i><i class="cloud" style="--t:62;--y:25%;--s:0.7"></i><i class="cloud" style="--t:104;--y:9%;--s:0.8"></i><i class="cloud" style="--t:132;--y:32%;--s:0.55"></i></div>
+    <svg class="gull" style="--t:2;--y:84px;--s:1" viewBox="0 0 24 10"><path d="M0 8Q7 0 12 7Q17 0 24 8"/></svg><svg class="gull" style="--t:3.4;--y:72px;--s:0.7" viewBox="0 0 24 10"><path d="M0 8Q7 0 12 7Q17 0 24 8"/></svg><svg class="gull" style="--t:13;--y:92px;--s:0.8" viewBox="0 0 24 10"><path d="M0 8Q7 0 12 7Q17 0 24 8"/></svg><svg class="gull" style="--t:21;--y:78px;--s:0.6" viewBox="0 0 24 10"><path d="M0 8Q7 0 12 7Q17 0 24 8"/></svg><svg class="gull" style="--t:22;--y:66px;--s:0.8" viewBox="0 0 24 10"><path d="M0 8Q7 0 12 7Q17 0 24 8"/></svg>
+    <svg class="land" viewBox="0 0 600 420" focusable="false">
+      <defs>
+        <linearGradient id="gSt" gradientUnits="userSpaceOnUse" x1="0" y1="130" x2="0" y2="420"><stop offset="0" style="stop-color:var(--ist-stone-1)"/><stop offset="1" style="stop-color:var(--ist-stone-2)"/></linearGradient>
+        <linearGradient id="gDm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--ist-dome-1)"/><stop offset="1" style="stop-color:var(--ist-dome-2)"/></linearGradient>
+      </defs>
+      <g class="layer far-l"><path class="far" d="M-1900 420V372Q-1820 356.1 -1740 364.6Q-1660 353 -1580 363.8Q-1500 346.9 -1420 371.1Q-1340 361.5 -1260 360.6Q-1180 355.6 -1100 368.8Q-1020 338.1 -940 365.6Q-860 341.9 -780 365.5Q-700 346.6 -620 370Q-540 346.7 -460 360.2Q-380 349.3 -300 361.9Q-220 345.8 -140 371.1Q-60 343.8 20 364Q100 354.6 180 371.6Q260 341.2 340 365.6Q420 344.7 500 360Q580 344.8 660 359.5Q740 352.4 820 361.1Q900 351.2 980 359.3Q1060 340.9 1140 370.7Q1220 358.6 1300 369V420z"/><path class="far2" d="M-1900 420V392Q-1820 374.3 -1740 384.9Q-1660 371.4 -1580 383Q-1500 372.4 -1420 383.1Q-1340 384.3 -1260 387.5Q-1180 369 -1100 385.8Q-1020 369.7 -940 390.9Q-860 376.9 -780 389.6Q-700 375.7 -620 386.5Q-540 384.6 -460 389.9Q-380 380.1 -300 383.2Q-220 371.9 -140 390.5Q-60 371.4 20 390.7Q100 374.4 180 390.8Q260 384.8 340 383.6Q420 381.3 500 389.9Q580 368.3 660 383.6Q740 379.9 820 382.8Q900 375.7 980 385.5Q1060 381.4 1140 383Q1220 373.2 1300 382.7V420z"/><rect class="br" x="-1900" y="392" width="1750" height="3.5"/><rect class="br" x="-565" y="318" width="3.5" height="102"/><rect class="br" x="-558" y="318" width="3.5" height="102"/><rect class="br" x="-565" y="336" width="10" height="3"/><rect class="br" x="-565" y="362" width="10" height="3"/><rect class="br" x="-255" y="318" width="3.5" height="102"/><rect class="br" x="-248" y="318" width="3.5" height="102"/><rect class="br" x="-255" y="336" width="10" height="3"/><rect class="br" x="-255" y="362" width="10" height="3"/><path class="cab" d="M-730 392Q-620 364 -560 318Q-405.0 414 -250 318Q-190 364 -120 392"/><path class="cab" style="stroke-width:.6" d="M-544.5 327.1V392"/><path class="cab" style="stroke-width:.6" d="M-529 335.3V392"/><path class="cab" style="stroke-width:.6" d="M-513.5 342.5V392"/><path class="cab" style="stroke-width:.6" d="M-498 348.7V392"/><path class="cab" style="stroke-width:.6" d="M-482.5 354V392"/><path class="cab" style="stroke-width:.6" d="M-467 358.3V392"/><path class="cab" style="stroke-width:.6" d="M-451.5 361.7V392"/><path class="cab" style="stroke-width:.6" d="M-436 364.1V392"/><path class="cab" style="stroke-width:.6" d="M-420.5 365.5V392"/><path class="cab" style="stroke-width:.6" d="M-405 366V392"/><path class="cab" style="stroke-width:.6" d="M-389.5 365.5V392"/><path class="cab" style="stroke-width:.6" d="M-374 364.1V392"/><path class="cab" style="stroke-width:.6" d="M-358.5 361.7V392"/><path class="cab" style="stroke-width:.6" d="M-343 358.3V392"/><path class="cab" style="stroke-width:.6" d="M-327.5 354V392"/><path class="cab" style="stroke-width:.6" d="M-312 348.7V392"/><path class="cab" style="stroke-width:.6" d="M-296.5 342.5V392"/><path class="cab" style="stroke-width:.6" d="M-281 335.3V392"/><path class="cab" style="stroke-width:.6" d="M-265.5 327.1V392"/><circle class="bl" style="--t:0" cx="-710" cy="392" r="1.8"/><circle class="bl" style="--t:0.1" cx="-672" cy="392" r="1.8"/><circle class="bl" style="--t:0.3" cx="-634" cy="392" r="1.8"/><circle class="bl" style="--t:0.4" cx="-596" cy="392" r="1.8"/><circle class="bl" style="--t:0.6" cx="-558" cy="392" r="1.8"/><circle class="bl" style="--t:0.8" cx="-520" cy="392" r="1.8"/><circle class="bl" style="--t:0.9" cx="-482" cy="392" r="1.8"/><circle class="bl" style="--t:1.1" cx="-444" cy="392" r="1.8"/><circle class="bl" style="--t:1.2" cx="-406" cy="392" r="1.8"/><circle class="bl" style="--t:1.3" cx="-368" cy="392" r="1.8"/><circle class="bl" style="--t:1.5" cx="-330" cy="392" r="1.8"/><circle class="bl" style="--t:1.6" cx="-292" cy="392" r="1.8"/><circle class="bl" style="--t:1.8" cx="-254" cy="392" r="1.8"/><circle class="bl" style="--t:1.9" cx="-216" cy="392" r="1.8"/><circle class="bl" style="--t:2.1" cx="-178" cy="392" r="1.8"/><circle class="bl" style="--t:2.2" cx="-140" cy="392" r="1.8"/><circle class="bl" style="--t:2.4" cx="-102" cy="392" r="1.8"/></g>
+      <g class="layer mid-l"><rect class="ho3" x="-1900" y="406.4" width="29.6" height="13.6"/><path class="rf" d="M-1902 406.4L-1893.6 398.4H-1877.3L-1868.9 406.4z"/><rect class="ho" x="-1870.9" y="390.3" width="23.6" height="29.7"/><path class="rf" d="M-1872.9 390.3L-1865.8 382.3H-1852.9L-1845.8 390.3z"/><rect class="ho" x="-1847.8" y="397.8" width="23.8" height="22.2"/><path class="rf" d="M-1849.8 397.8L-1842.7 389.8H-1829.7L-1822.5 397.8z"/><rect class="lit" style="--t:0.8" x="-1842.8" y="404.8" width="4" height="6"/><rect class="ho3" x="-1824.5" y="408.6" width="34.6" height="11.4"/><path class="rf" d="M-1826.5 408.6L-1817 400.6H-1797.9L-1788.4 408.6z"/><rect class="ho3" x="-1790.4" y="404.6" width="25.2" height="15.4"/><path class="rf" d="M-1792.4 404.6L-1785 396.6H-1771.1L-1763.7 404.6z"/><rect class="ho3" x="-1765.7" y="408.5" width="35.3" height="11.5"/><path class="rf" d="M-1767.7 408.5L-1758 400.5H-1738.5L-1728.9 408.5z"/><rect class="ho" x="-1730.9" y="386.6" width="31.2" height="33.4"/><path class="rf" d="M-1732.9 386.6L-1724.1 378.6H-1706.9L-1698.1 386.6z"/><rect class="lit" style="--t:1.8" x="-1715.9" y="393.6" width="4" height="6"/><rect class="ho3" x="-1700.1" y="396.6" width="35.1" height="23.4"/><path class="rf" d="M-1702.1 396.6L-1692.5 388.6H-1673.2L-1663.6 396.6z"/><rect class="lit" style="--t:2.2" x="-1695.1" y="403.6" width="4" height="6"/><rect class="ho" x="-1665.6" y="408.5" width="34.6" height="11.5"/><path class="rf" d="M-1667.6 408.5L-1658.1 400.5H-1639L-1629.5 408.5z"/><rect class="ho3" x="-1631.5" y="398.1" width="36.1" height="21.9"/><path class="rf" d="M-1633.5 398.1L-1623.7 390.1H-1603.7L-1593.9 398.1z"/><rect class="ho3" x="-1595.9" y="402.5" width="31.9" height="17.5"/><path class="rf" d="M-1597.9 402.5L-1589 394.5H-1571.4L-1562.5 402.5z"/><rect class="ho" x="-1564.5" y="401.3" width="42.8" height="18.7"/><path class="rf" d="M-1566.5 401.3L-1555.2 393.3H-1531.5L-1520.2 401.3z"/><rect class="ho" x="-1522.2" y="393.2" width="40" height="26.8"/><path class="rf" d="M-1524.2 393.2L-1513.5 385.2H-1491.4L-1480.7 393.2z"/><rect class="lit" style="--t:1.7" x="-1517.2" y="400.2" width="4" height="6"/><rect class="ho3" x="-1482.7" y="408.2" width="35.9" height="11.8"/><path class="rf" d="M-1484.7 408.2L-1474.9 400.2H-1455.1L-1445.3 408.2z"/><rect class="ho" x="-1447.3" y="391.8" width="31.7" height="28.2"/><path class="rf" d="M-1449.3 391.8L-1440.4 383.8H-1423L-1414.1 391.8z"/><rect class="ho3" x="-1416.1" y="408.1" width="43.7" height="11.9"/><path class="rf" d="M-1418.1 408.1L-1406.6 400.1H-1382.4L-1370.9 408.1z"/><rect class="ho2" x="-1372.9" y="389" width="35.1" height="31"/><path class="rf" d="M-1374.9 389L-1365.3 381H-1346L-1336.3 389z"/><rect class="ho" x="-1338.3" y="390.9" width="33.4" height="29.1"/><path class="rf" d="M-1340.3 390.9L-1331.1 382.9H-1312.7L-1303.4 390.9z"/><rect class="ho" x="-1305.4" y="394.1" width="32.9" height="25.9"/><path class="rf" d="M-1307.4 394.1L-1298.3 386.1H-1280.1L-1271 394.1z"/><rect class="ho2" x="-1273" y="393.7" width="35.2" height="26.3"/><path class="rf" d="M-1275 393.7L-1265.3 385.7H-1245.9L-1236.3 393.7z"/><rect class="lit" style="--t:2.3" x="-1268" y="400.7" width="4" height="6"/><rect class="lit" style="--t:0.6" x="-1258" y="400.7" width="4" height="6"/><rect class="ho2" x="-1238.3" y="408.6" width="25.1" height="11.4"/><path class="rf" d="M-1240.3 408.6L-1232.9 400.6H-1219.1L-1211.7 408.6z"/><rect class="ho2" x="-1213.7" y="404.1" width="25.3" height="15.9"/><path class="rf" d="M-1215.7 404.1L-1208.2 396.1H-1194.3L-1186.8 404.1z"/><rect class="ho" x="-1188.8" y="398.1" width="42.7" height="21.9"/><path class="rf" d="M-1190.8 398.1L-1179.6 390.1H-1156L-1144.7 398.1z"/><rect class="ho" x="-1146.7" y="396.8" width="32.4" height="23.2"/><path class="rf" d="M-1148.7 396.8L-1139.7 388.8H-1121.8L-1112.8 396.8z"/><rect class="ho2" x="-1114.8" y="400" width="28.6" height="20"/><path class="rf" d="M-1116.8 400L-1108.6 392H-1092.9L-1084.7 400z"/><rect class="ho" x="-1086.7" y="400.9" width="37.5" height="19.1"/><path class="rf" d="M-1088.7 400.9L-1078.5 392.9H-1057.8L-1047.7 400.9z"/><rect class="ho" x="-1049.7" y="405.8" width="25.8" height="14.2"/><path class="rf" d="M-1051.7 405.8L-1044.1 397.8H-1029.9L-1022.3 405.8z"/><rect class="ho3" x="-1024.3" y="409.7" width="37" height="10.3"/><path class="rf" d="M-1026.3 409.7L-1016.3 401.7H-995.9L-985.8 409.7z"/><rect class="ho" x="-987.8" y="403.2" width="26.5" height="16.8"/><path class="rf" d="M-989.8 403.2L-982.1 395.2H-967.6L-959.8 403.2z"/><rect class="ho3" x="-961.8" y="401.1" width="31.7" height="18.9"/><path class="rf" d="M-963.8 401.1L-955 393.1H-937.5L-928.6 401.1z"/><rect class="ho3" x="-930.6" y="407" width="29.5" height="13"/><path class="rf" d="M-932.6 407L-924.2 399H-908L-899.6 407z"/><rect class="ho3" x="-901.6" y="394.3" width="43.4" height="25.7"/><path class="rf" d="M-903.6 394.3L-892.2 386.3H-868.1L-856.7 394.3z"/><rect class="lit" style="--t:2.7" x="-896.6" y="401.3" width="4" height="6"/><rect class="ho" x="-858.7" y="400.4" width="31.1" height="19.6"/><path class="rf" d="M-860.7 400.4L-852 392.4H-834.8L-826.1 400.4z"/><rect class="ho" x="-828.1" y="400.4" width="33.1" height="19.6"/><path class="rf" d="M-830.1 400.4L-820.9 392.4H-802.6L-793.5 400.4z"/><rect class="ho" x="-795.5" y="405" width="24" height="15"/><path class="rf" d="M-797.5 405L-790.3 397H-777.2L-770 405z"/><rect class="ho" x="-772" y="395.6" width="24.9" height="24.4"/><path class="rf" d="M-774 395.6L-766.6 387.6H-752.9L-745.6 395.6z"/><rect class="lit tw" style="--t:0.3" x="-767" y="402.6" width="4" height="6"/><rect class="ho" x="-747.6" y="409.4" width="30.5" height="10.6"/><path class="rf" d="M-749.6 409.4L-741 401.4H-724.2L-715.6 409.4z"/><rect class="ho2" x="-717.6" y="406.4" width="36" height="13.6"/><path class="rf" d="M-719.6 406.4L-709.8 398.4H-689.9L-680.1 406.4z"/><rect class="ho2" x="-682.1" y="395.5" width="43.5" height="24.5"/><path class="rf" d="M-684.1 395.5L-672.6 387.5H-648.5L-637 395.5z"/><rect class="lit" style="--t:3.4" x="-677.1" y="402.5" width="4" height="6"/><rect class="ho2" x="-639" y="407.5" width="24.4" height="12.5"/><path class="rf" d="M-641 407.5L-633.8 399.5H-620.4L-613.2 407.5z"/><rect class="ho3" x="-615.2" y="398.5" width="38.8" height="21.5"/><path class="rf" d="M-617.2 398.5L-606.7 390.5H-585.3L-574.9 398.5z"/><rect class="ho3" x="-576.9" y="409.4" width="26.1" height="10.6"/><path class="rf" d="M-578.9 409.4L-571.2 401.4H-556.9L-549.3 409.4z"/><rect class="ho" x="-551.3" y="393.4" width="30.5" height="26.6"/><path class="rf" d="M-553.3 393.4L-544.7 385.4H-528L-519.4 393.4z"/><rect class="lit" style="--t:0.3" x="-536.3" y="400.4" width="4" height="6"/><rect class="ho" x="-521.4" y="397.6" width="41.1" height="22.4"/><path class="rf" d="M-523.4 397.6L-512.4 389.6H-489.7L-478.8 397.6z"/><rect class="lit" style="--t:1.7" x="-506.4" y="404.6" width="4" height="6"/><rect class="ho" x="-480.8" y="391.1" width="36" height="28.9"/><path class="rf" d="M-482.8 391.1L-473 383.1H-453.1L-443.3 391.1z"/><rect class="ho3" x="-445.3" y="404.6" width="38.8" height="15.4"/><path class="rf" d="M-447.3 404.6L-436.8 396.6H-415.4L-405 404.6z"/><rect class="ho" x="-407" y="392.5" width="33.3" height="27.5"/><path class="rf" d="M-409 392.5L-399.8 384.5H-381.4L-372.2 392.5z"/><rect class="ho2" x="-374.2" y="395.5" width="26.8" height="24.5"/><path class="rf" d="M-376.2 395.5L-368.4 387.5H-353.7L-345.9 395.5z"/><rect class="ho2" x="-347.9" y="387.1" width="44.2" height="32.9"/><path class="rf" d="M-349.9 387.1L-338.3 379.1H-313.8L-302.2 387.1z"/><rect class="lit tw" style="--t:1.6" x="-342.9" y="394.1" width="4" height="6"/><rect class="ho" x="-304.2" y="395.4" width="44.2" height="24.6"/><path class="rf" d="M-306.2 395.4L-294.5 387.4H-270.1L-258.5 395.4z"/><rect class="ho2" x="-260.5" y="394.1" width="24.4" height="25.9"/><path class="rf" d="M-262.5 394.1L-255.2 386.1H-241.9L-234.6 394.1z"/><rect class="ho" x="-236.6" y="398.5" width="39" height="21.5"/><path class="rf" d="M-238.6 398.5L-228.1 390.5H-206.6L-196.1 398.5z"/><rect class="ho" x="-198.1" y="394.7" width="32" height="25.3"/><path class="rf" d="M-200.1 394.7L-191.2 386.7H-173.5L-164.6 394.7z"/><rect class="ho" x="-166.6" y="400.4" width="31.2" height="19.6"/><path class="rf" d="M-168.6 400.4L-159.8 392.4H-142.6L-133.9 400.4z"/><rect class="ho" x="-135.9" y="405.9" width="38.4" height="14.1"/><path class="rf" d="M-137.9 405.9L-127.5 397.9H-106.3L-95.9 405.9z"/><rect class="ho2" x="-97.9" y="395.8" width="23.1" height="24.2"/><path class="rf" d="M-99.9 395.8L-92.9 387.8H-80.3L-73.3 395.8z"/><rect class="ho2" x="-75.3" y="390.2" width="25.7" height="29.8"/><path class="rf" d="M-77.3 390.2L-69.8 382.2H-55.6L-48.1 390.2z"/><rect class="ho" x="-50.1" y="396.8" width="30.2" height="23.2"/><path class="rf" d="M-52.1 396.8L-43.6 388.8H-26.9L-18.4 396.8z"/><rect class="lit" style="--t:2.5" x="-45.1" y="403.8" width="4" height="6"/><rect class="lit" style="--t:0.5" x="-35.1" y="403.8" width="4" height="6"/><rect class="wl" x="112.2" y="212" width="7.5" height="208"/><rect class="wl2" x="110" y="245.3" width="11.9" height="3.4"/><rect class="wl2" x="110" y="286.9" width="11.9" height="3.4"/><path class="dm" d="M111.2 212L116 182L120.8 212z"/><path class="gd" d="M115.2 184v-8h1.6v8z"/><circle class="gd" cx="116" cy="179.6" r="1.7"/><rect class="wl" x="304.2" y="212" width="7.5" height="208"/><rect class="wl2" x="302.1" y="245.3" width="11.9" height="3.4"/><rect class="wl2" x="302.1" y="286.9" width="11.9" height="3.4"/><path class="dm" d="M303.2 212L308 182L312.8 212z"/><path class="gd" d="M307.2 184v-8h1.6v8z"/><circle class="gd" cx="308" cy="179.6" r="1.7"/><rect class="wl" x="134.2" y="236" width="7.5" height="184"/><rect class="wl2" x="132.1" y="265.4" width="11.9" height="3.4"/><rect class="wl2" x="132.1" y="302.2" width="11.9" height="3.4"/><path class="dm" d="M133.2 236L138 206L142.8 236z"/><path class="gd" d="M137.2 208v-8h1.6v8z"/><circle class="gd" cx="138" cy="203.6" r="1.7"/><rect class="wl" x="282.2" y="236" width="7.5" height="184"/><rect class="wl2" x="280.1" y="265.4" width="11.9" height="3.4"/><rect class="wl2" x="280.1" y="302.2" width="11.9" height="3.4"/><path class="dm" d="M281.2 236L286 206L290.8 236z"/><path class="gd" d="M285.2 208v-8h1.6v8z"/><circle class="gd" cx="286" cy="203.6" r="1.7"/><rect class="wl" x="142" y="330" width="140" height="90"/><rect class="wl" x="128" y="352" width="168" height="68"/><path class="dm" d="M142 332a26 24 0 0 1 52 0z"/><path class="dm" d="M230 332a26 24 0 0 1 52 0z"/><rect class="wl" x="172" y="296" width="80" height="40"/><rect class="wl2" x="167" y="292" width="90" height="5"/><path class="dm" d="M170 293a42 38 0 0 1 84 0z"/><path class="gd" d="M211.2 256v-13h1.6v13z"/><circle class="gd" cx="212" cy="248.8" r="1.7"/><path class="wl2" d="M162 352V306l10-8v54zM262 352V306l-10-8v54z"/><path class="lit" d="M178 291v-6a2 2 0 0 1 4 0v6z"/><path class="lit" d="M188.6 291v-6a2 2 0 0 1 4 0v6z"/><path class="lit" d="M199.2 291v-6a2 2 0 0 1 4 0v6z"/><path class="lit" d="M209.8 291v-6a2 2 0 0 1 4 0v6z"/><path class="lit" d="M220.4 291v-6a2 2 0 0 1 4 0v6z"/><path class="lit" d="M231 291v-6a2 2 0 0 1 4 0v6z"/><path class="lit" d="M241.6 291v-6a2 2 0 0 1 4 0v6z"/><path class="lit" d="M182 322v-9.5a2.5 2.5 0 0 1 5 0v9.5z"/><path class="lit" d="M193 322v-9.5a2.5 2.5 0 0 1 5 0v9.5z"/><path class="lit" d="M204 322v-9.5a2.5 2.5 0 0 1 5 0v9.5z"/><path class="lit" d="M215 322v-9.5a2.5 2.5 0 0 1 5 0v9.5z"/><path class="lit" d="M226 322v-9.5a2.5 2.5 0 0 1 5 0v9.5z"/><path class="lit" d="M237 322v-9.5a2.5 2.5 0 0 1 5 0v9.5z"/><path class="lit tw" style="--t:0" d="M142 377v-12a3 3 0 0 1 6 0v12z"/><path class="lit" d="M158 377v-12a3 3 0 0 1 6 0v12z"/><path class="lit" d="M174 377v-12a3 3 0 0 1 6 0v12z"/><path class="lit tw" style="--t:1.2" d="M190 377v-12a3 3 0 0 1 6 0v12z"/><path class="lit" d="M206 377v-12a3 3 0 0 1 6 0v12z"/><path class="lit" d="M222 377v-12a3 3 0 0 1 6 0v12z"/><path class="lit tw" style="--t:2.4" d="M238 377v-12a3 3 0 0 1 6 0v12z"/><path class="lit" d="M254 377v-12a3 3 0 0 1 6 0v12z"/><path class="lit" d="M270 377v-12a3 3 0 0 1 6 0v12z"/></g>
+      <g class="layer city-l"><rect class="wl" x="25" y="206" width="54" height="200"/><path class="sh" d="M58 206h21v200h-21z"/><rect class="wl2" x="19" y="196" width="66" height="11"/><rect class="wl" x="23" y="168" width="58" height="29"/><path class="sh" d="M58 168h23v29h-23z"/><rect class="wl2" x="19" y="163" width="66" height="6"/><path class="cone" d="M19 164L52 96L85 164z"/><path class="gd" d="M51.2 98v-18h1.6v18z"/><circle class="gd" cx="52" cy="88.1" r="1.7"/><path class="lit" d="M29 191v-12.8a3.2 3.2 0 0 1 6.5 0v12.8z"/><path class="lit" d="M42 191v-12.8a3.2 3.2 0 0 1 6.5 0v12.8z"/><path class="lit" d="M55 191v-12.8a3.2 3.2 0 0 1 6.5 0v12.8z"/><path class="lit" d="M68 191v-12.8a3.2 3.2 0 0 1 6.5 0v12.8z"/><path class="lit tw" style="--t:2.3" d="M48 240v-10.5a3.5 3.5 0 0 1 7 0v10.5z"/><path class="lit tw" style="--t:2.6" d="M48 276v-10.5a3.5 3.5 0 0 1 7 0v10.5z"/><path class="lit tw" style="--t:3" d="M48 312v-10.5a3.5 3.5 0 0 1 7 0v10.5z"/><path class="lit tw" style="--t:3.3" d="M48 348v-10.5a3.5 3.5 0 0 1 7 0v10.5z"/><path class="lit" d="M33 254v-7.5a2.5 2.5 0 0 1 5 0v7.5z"/><path class="lit" d="M33 290v-7.5a2.5 2.5 0 0 1 5 0v7.5z"/><path class="lit" d="M33 326v-7.5a2.5 2.5 0 0 1 5 0v7.5z"/><rect class="wl" x="297.8" y="196" width="8.5" height="224"/><rect class="wl2" x="295.6" y="231.8" width="12.9" height="3.4"/><rect class="wl2" x="295.6" y="276.6" width="12.9" height="3.4"/><path class="dm" d="M296.8 196L302 166L307.2 196z"/><path class="gd" d="M301.2 168v-8h1.6v8z"/><circle class="gd" cx="302" cy="163.6" r="1.7"/><rect class="wl" x="597.8" y="196" width="8.5" height="224"/><rect class="wl2" x="595.5" y="231.8" width="12.9" height="3.4"/><rect class="wl2" x="595.5" y="276.6" width="12.9" height="3.4"/><path class="dm" d="M596.8 196L602 166L607.2 196z"/><path class="gd" d="M601.2 168v-8h1.6v8z"/><circle class="gd" cx="602" cy="163.6" r="1.7"/><rect class="wl" x="329.8" y="150" width="8.5" height="270"/><rect class="wl2" x="327.6" y="193.2" width="12.9" height="3.4"/><rect class="wl2" x="327.6" y="247.2" width="12.9" height="3.4"/><path class="dm" d="M328.8 150L334 120L339.2 150z"/><path class="gd" d="M333.2 122v-8h1.6v8z"/><circle class="gd" cx="334" cy="117.6" r="1.7"/><rect class="wl" x="565.8" y="150" width="8.5" height="270"/><rect class="wl2" x="563.5" y="193.2" width="12.9" height="3.4"/><rect class="wl2" x="563.5" y="247.2" width="12.9" height="3.4"/><path class="dm" d="M564.8 150L570 120L575.2 150z"/><path class="gd" d="M569.2 122v-8h1.6v8z"/><circle class="gd" cx="570" cy="117.6" r="1.7"/><rect class="wl" x="369.8" y="172" width="8.5" height="248"/><rect class="wl2" x="367.6" y="211.7" width="12.9" height="3.4"/><rect class="wl2" x="367.6" y="261.3" width="12.9" height="3.4"/><path class="dm" d="M368.8 172L374 142L379.2 172z"/><path class="gd" d="M373.2 144v-8h1.6v8z"/><circle class="gd" cx="374" cy="139.6" r="1.7"/><rect class="wl" x="525.8" y="172" width="8.5" height="248"/><rect class="wl2" x="523.5" y="211.7" width="12.9" height="3.4"/><rect class="wl2" x="523.5" y="261.3" width="12.9" height="3.4"/><path class="dm" d="M524.8 172L530 142L535.2 172z"/><path class="gd" d="M529.2 144v-8h1.6v8z"/><circle class="gd" cx="530" cy="139.6" r="1.7"/><rect class="wl" x="326" y="352" width="252" height="68"/><rect class="wl2" x="322" y="348" width="260" height="5"/><rect class="wl" x="360" y="312" width="184" height="42"/><rect class="wl2" x="357" y="309" width="190" height="4"/><path class="dm" d="M331 349a17 15 0 0 1 34 0z"/><path class="gd" d="M347.2 335v-7h1.6v7z"/><circle class="gd" cx="348" cy="331.1" r="1.7"/><path class="dm" d="M539 349a17 15 0 0 1 34 0z"/><path class="gd" d="M555.2 335v-7h1.6v7z"/><circle class="gd" cx="556" cy="331.1" r="1.7"/><path class="dm" d="M356 310a22 20 0 0 1 44 0z"/><path class="gd" d="M377.2 291v-8h1.6v8z"/><circle class="gd" cx="378" cy="286.6" r="1.7"/><path class="dm" d="M504 310a22 20 0 0 1 44 0z"/><path class="gd" d="M525.2 291v-8h1.6v8z"/><circle class="gd" cx="526" cy="286.6" r="1.7"/><rect class="wl" x="374" y="272" width="12" height="38"/><path class="dm" d="M372 272a8 9 0 0 1 16 0z"/><rect class="wl" x="518" y="272" width="12" height="38"/><path class="dm" d="M516 272a8 9 0 0 1 16 0z"/><path class="dm" d="M370 310a82 46 0 0 1 164 0z"/><rect class="wl" x="400" y="262" width="104" height="20"/><rect class="wl2" x="396" y="259" width="112" height="4"/><path class="dm" d="M400 260a52 48 0 0 1 104 0z"/><path class="gd" d="M451.2 213v-16h1.6v16z"/><circle class="gd" cx="452" cy="204.2" r="1.7"/><path class="lit" d="M406 277v-7.8a2.2 2.2 0 0 1 4.5 0v7.8z"/><path class="lit" d="M416.6 277v-7.8a2.2 2.2 0 0 1 4.5 0v7.8z"/><path class="lit" d="M427.2 277v-7.8a2.2 2.2 0 0 1 4.5 0v7.8z"/><path class="lit" d="M437.8 277v-7.8a2.2 2.2 0 0 1 4.5 0v7.8z"/><path class="lit" d="M448.4 277v-7.8a2.2 2.2 0 0 1 4.5 0v7.8z"/><path class="lit" d="M459 277v-7.8a2.2 2.2 0 0 1 4.5 0v7.8z"/><path class="lit" d="M469.6 277v-7.8a2.2 2.2 0 0 1 4.5 0v7.8z"/><path class="lit" d="M480.2 277v-7.8a2.2 2.2 0 0 1 4.5 0v7.8z"/><path class="lit" d="M490.8 277v-7.8a2.2 2.2 0 0 1 4.5 0v7.8z"/><path class="lit" d="M416 301v-8.5a2.5 2.5 0 0 1 5 0v8.5z"/><path class="lit tw" style="--t:0.5" d="M427 301v-8.5a2.5 2.5 0 0 1 5 0v8.5z"/><path class="lit" d="M438 301v-8.5a2.5 2.5 0 0 1 5 0v8.5z"/><path class="lit tw" style="--t:1.5" d="M449 301v-8.5a2.5 2.5 0 0 1 5 0v8.5z"/><path class="lit" d="M460 301v-8.5a2.5 2.5 0 0 1 5 0v8.5z"/><path class="lit tw" style="--t:2.5" d="M471 301v-8.5a2.5 2.5 0 0 1 5 0v8.5z"/><path class="lit" d="M482 301v-8.5a2.5 2.5 0 0 1 5 0v8.5z"/><path class="lit" d="M368 339v-12a3 3 0 0 1 6 0v12z"/><path class="lit" d="M384 339v-12a3 3 0 0 1 6 0v12z"/><path class="lit" d="M400 339v-12a3 3 0 0 1 6 0v12z"/><path class="lit" d="M416 339v-12a3 3 0 0 1 6 0v12z"/><path class="lit" d="M432 339v-12a3 3 0 0 1 6 0v12z"/><path class="lit" d="M448 339v-12a3 3 0 0 1 6 0v12z"/><path class="lit" d="M464 339v-12a3 3 0 0 1 6 0v12z"/><path class="lit" d="M480 339v-12a3 3 0 0 1 6 0v12z"/><path class="lit" d="M496 339v-12a3 3 0 0 1 6 0v12z"/><path class="lit" d="M512 339v-12a3 3 0 0 1 6 0v12z"/><path class="lit" d="M528 339v-12a3 3 0 0 1 6 0v12z"/><path class="lit tw" style="--t:0" d="M334 386v-16a4 4 0 0 1 8 0v16z"/><path class="lit" d="M352.8 386v-16a4 4 0 0 1 8 0v16z"/><path class="lit" d="M371.6 386v-16a4 4 0 0 1 8 0v16z"/><path class="lit" d="M390.4 386v-16a4 4 0 0 1 8 0v16z"/><path class="lit tw" style="--t:1.2" d="M409.2 386v-16a4 4 0 0 1 8 0v16z"/><path class="lit" d="M428 386v-16a4 4 0 0 1 8 0v16z"/><path class="lit" d="M446.8 386v-16a4 4 0 0 1 8 0v16z"/><path class="lit" d="M465.6 386v-16a4 4 0 0 1 8 0v16z"/><path class="lit tw" style="--t:2.4" d="M484.4 386v-16a4 4 0 0 1 8 0v16z"/><path class="lit" d="M503.2 386v-16a4 4 0 0 1 8 0v16z"/><path class="lit" d="M522 386v-16a4 4 0 0 1 8 0v16z"/><path class="lit" d="M540.8 386v-16a4 4 0 0 1 8 0v16z"/><path class="lit tw" style="--t:3.6" d="M559.6 386v-16a4 4 0 0 1 8 0v16z"/><path class="tr" d="M292 420q-10.9 -28.8 0 -64q10.9 35.2 0 64z"/><path class="tr" d="M304 420q-8.5 -22.5 0 -50q8.5 27.5 0 50z"/><path class="tr" d="M612 420q-11.2 -29.7 0 -66q11.2 36.3 0 66z"/><path class="tr" d="M624 420q-8.8 -23.4 0 -52q8.8 28.6 0 52z"/><path class="tr" d="M112 420q-9.9 -26.1 0 -58q9.9 31.9 0 58z"/><path class="tr" d="M330 420q-6.8 -18 0 -40q6.8 22 0 40z"/><rect class="ho" x="-60" y="394.9" width="44.2" height="25.1"/><path class="rf" d="M-62 394.9L-50.4 386.9H-25.9L-14.3 394.9z"/><rect class="lit" style="--t:1.7" x="-55" y="401.9" width="4" height="6"/><rect class="lit" style="--t:2.8" x="-35" y="401.9" width="4" height="6"/><rect class="ho2" x="-16.3" y="380.8" width="23.8" height="39.2"/><path class="rf" d="M-18.3 380.8L-11.2 372.8H1.9L9 380.8z"/><rect class="ho3" x="7" y="378.5" width="33.9" height="41.5"/><path class="rf" d="M5 378.5L14.4 370.5H33.1L42.4 378.5z"/><rect class="lit tw" style="--t:1.7" x="12" y="385.5" width="4" height="6"/><rect class="ho" x="40.4" y="396.1" width="39.6" height="23.9"/><path class="rf" d="M38.4 396.1L49 388.1H70.9L81.5 396.1z"/><rect class="ho3" x="79.5" y="386.5" width="29.7" height="33.5"/><path class="rf" d="M77.5 386.5L85.9 378.5H102.2L110.7 386.5z"/><rect class="ho" x="108.7" y="398.5" width="41.9" height="21.5"/><path class="rf" d="M106.7 398.5L117.8 390.5H141L152.1 398.5z"/><rect class="ho3" x="150.1" y="379.9" width="28.6" height="40.1"/><path class="rf" d="M148.1 379.9L156.3 371.9H172L180.2 379.9z"/><rect class="lit" style="--t:0.2" x="165.1" y="386.9" width="4" height="6"/><rect class="lit" style="--t:2.1" x="155.1" y="400.9" width="4" height="6"/><rect class="lit" style="--t:1.7" x="165.1" y="400.9" width="4" height="6"/><rect class="ho" x="178.2" y="386.8" width="40.3" height="33.2"/><path class="rf" d="M176.2 386.8L186.9 378.8H209.2L219.9 386.8z"/><rect class="ho" x="217.9" y="385.5" width="28.2" height="34.5"/><path class="rf" d="M215.9 385.5L224 377.5H239.6L247.7 385.5z"/><rect class="lit tw" style="--t:1.5" x="232.9" y="392.5" width="4" height="6"/><rect class="ho" x="245.7" y="393.7" width="24.1" height="26.3"/><path class="rf" d="M243.7 393.7L250.8 385.7H264.1L271.2 393.7z"/><rect class="lit" style="--t:0.4" x="250.7" y="400.7" width="4" height="6"/><rect class="ho3" x="269.2" y="375.6" width="39.6" height="44.4"/><path class="rf" d="M267.2 375.6L277.8 367.6H299.7L310.3 375.6z"/><rect class="lit" style="--t:3.3" x="284.2" y="382.6" width="4" height="6"/><rect class="lit" style="--t:1.4" x="294.2" y="382.6" width="4" height="6"/><rect class="ho3" x="308.3" y="388.8" width="26.1" height="31.2"/><path class="rf" d="M306.3 388.8L314 380.8H328.3L335.9 388.8z"/><rect class="lit" style="--t:1.2" x="313.3" y="395.8" width="4" height="6"/><rect class="ho2" x="333.9" y="390.5" width="24.5" height="29.5"/><path class="rf" d="M331.9 390.5L339.2 382.5H352.6L359.9 390.5z"/><rect class="ho2" x="357.9" y="399.5" width="32.2" height="20.5"/><path class="rf" d="M355.9 399.5L364.9 391.5H382.6L391.6 399.5z"/><rect class="ho" x="389.6" y="392.3" width="33.9" height="27.7"/><path class="rf" d="M387.6 392.3L397 384.3H415.7L425 392.3z"/><rect class="lit" style="--t:0.8" x="394.6" y="399.3" width="4" height="6"/><rect class="ho" x="423" y="392.9" width="24.3" height="27.1"/><path class="rf" d="M421 392.9L428.2 384.9H441.6L448.8 392.9z"/><rect class="lit tw" style="--t:1.4" x="428" y="399.9" width="4" height="6"/><rect class="ho2" x="446.8" y="378.7" width="42.6" height="41.3"/><path class="rf" d="M444.8 378.7L456.1 370.7H479.6L490.9 378.7z"/><rect class="lit" style="--t:1.8" x="451.8" y="385.7" width="4" height="6"/><rect class="lit" style="--t:2.7" x="471.8" y="385.7" width="4" height="6"/><rect class="lit" style="--t:0.9" x="451.8" y="399.7" width="4" height="6"/><rect class="lit tw" style="--t:0.9" x="461.8" y="399.7" width="4" height="6"/><rect class="ho" x="488.9" y="393.1" width="27.4" height="26.9"/><path class="rf" d="M486.9 393.1L494.8 385.1H509.9L517.8 393.1z"/><rect class="lit" style="--t:3.2" x="503.9" y="400.1" width="4" height="6"/><rect class="ho3" x="515.8" y="396.6" width="28.4" height="23.4"/><path class="rf" d="M513.8 396.6L521.9 388.6H537.5L545.7 396.6z"/><rect class="ho" x="543.7" y="393.2" width="43.8" height="26.8"/><path class="rf" d="M541.7 393.2L553.2 385.2H577.5L589 393.2z"/><rect class="lit" style="--t:1" x="548.7" y="400.2" width="4" height="6"/><rect class="lit" style="--t:0.6" x="568.7" y="400.2" width="4" height="6"/><rect class="ho2" x="587" y="399.5" width="30.1" height="20.5"/><path class="rf" d="M585 399.5L593.5 391.5H610.1L618.6 399.5z"/><rect class="ho3" x="616.6" y="399.5" width="23.3" height="20.5"/><path class="rf" d="M614.6 399.5L621.7 391.5H634.4L641.5 399.5z"/><rect class="ho2" x="639.5" y="395.1" width="34.6" height="24.9"/><path class="rf" d="M637.5 395.1L647 387.1H666.1L675.6 395.1z"/><rect class="lit" style="--t:2.2" x="644.5" y="402.1" width="4" height="6"/><rect class="ho2" x="673.6" y="385.8" width="36.9" height="34.2"/><path class="rf" d="M671.6 385.8L681.6 377.8H702L712 385.8z"/><rect class="lit" style="--t:0.8" x="688.6" y="392.8" width="4" height="6"/><rect class="lit" style="--t:2.5" x="698.6" y="392.8" width="4" height="6"/><rect class="ho" x="710" y="374.3" width="25.6" height="45.7"/><path class="rf" d="M708 374.3L715.5 366.3H729.6L737.1 374.3z"/><rect class="lit" style="--t:3" x="715" y="395.3" width="4" height="6"/><rect class="ho3" x="735.1" y="398.6" width="32" height="21.4"/><path class="rf" d="M733.1 398.6L742 390.6H759.6L768.6 398.6z"/><path class="tr" d="M-72 420q-5.8 -15.3 0 -34q5.8 18.7 0 34z"/><path class="tr" d="M-84 420q-4.4 -11.7 0 -26q4.4 14.3 0 26z"/><path class="tr" d="M150 420q-6.8 -18 0 -40q6.8 22 0 40z"/><path class="tr" d="M160 420q-5.1 -13.5 0 -30q5.1 16.5 0 30z"/><rect class="quay" x="-1900" y="415" width="2700" height="8"/></g>
+    </svg>
+    <div class="sea"><div class="glint"></div><div class="streaks"><i style="left:85%;top:6%;width:71.3px;--t:1.9"></i><i style="left:45.2%;top:9.4%;width:54.2px;--t:1.6"></i><i style="left:77.8%;top:12.8%;width:42.7px;--t:0.6"></i><i style="left:59%;top:16.2%;width:45.4px;--t:1.6"></i><i style="left:75%;top:19.6%;width:52.9px;--t:0.9"></i><i style="left:3.3%;top:23%;width:87.1px;--t:0.6"></i><i style="left:58.8%;top:26.4%;width:79.1px;--t:2.2"></i><i style="left:76.4%;top:29.8%;width:84.9px;--t:1.8"></i><i style="left:5.9%;top:33.2%;width:71.7px;--t:0.5"></i><i style="left:54.1%;top:36.6%;width:45.4px;--t:3.1"></i><i style="left:2.1%;top:40%;width:34.8px;--t:3.5"></i><i style="left:88.5%;top:43.4%;width:47.8px;--t:1.4"></i><i style="left:5.5%;top:46.8%;width:87.6px;--t:1.8"></i><i style="left:18.5%;top:50.2%;width:88.6px;--t:1.6"></i><i style="left:73.9%;top:53.6%;width:81.3px;--t:1.6"></i><i style="left:5.7%;top:57%;width:84.9px;--t:3.2"></i><i style="left:34.6%;top:60.4%;width:90px;--t:1.7"></i><i style="left:69.1%;top:63.8%;width:56.7px;--t:2.5"></i><i style="left:92.1%;top:67.2%;width:68.2px;--t:3.7"></i><i style="left:45.9%;top:70.6%;width:37.1px;--t:2.2"></i><i style="left:35.2%;top:74%;width:39.8px;--t:2.8"></i><i style="left:30.7%;top:77.4%;width:81.6px;--t:1"></i><i style="left:95.4%;top:80.8%;width:30.3px;--t:0.7"></i><i style="left:62.8%;top:84.2%;width:37.3px;--t:0.4"></i><i style="left:76.6%;top:87.6%;width:66.1px;--t:2.1"></i><i style="left:50.1%;top:91%;width:54.7px;--t:1.2"></i></div><svg class="kiz" viewBox="0 0 90 70"><path class="rock" d="M4 66q10-12 24-12h36q14 0 22 12z"/><g class="m"><rect x="18" y="40" width="50" height="16"/><rect x="36" y="20" width="16" height="24"/></g><path class="rf" d="M15 41l6-8h44l6 8zM33 21L44 4l11 17z"/><rect class="lit" x="41" y="26" width="5" height="8"/><rect class="lit" x="24" y="46" width="4" height="6"/><rect class="lit" x="58" y="46" width="4" height="6"/></svg><svg class="boat" viewBox="0 0 90 26"><path class="hull" d="M2 15h86l-7 9H10z"/><rect class="deck" x="16" y="8" width="54" height="7"/><rect class="deck" x="24" y="2" width="28" height="6"/><rect class="fun" x="54" y="0" width="7" height="8"/></svg></div>
+  </div>
   <h1 data-split>
     <span class="en" data-hl="bilingual">Frontend developer building bilingual products, from idea to launch.</span>
     <span class="ar" data-hl="ثنائية اللغة">مطوّر واجهات أمامية أبني منتجات ثنائية اللغة، من الفكرة حتى الإطلاق.</span>
   </h1>
+  <!-- Latest launch: change the text and link here when something new ships -->
+  <a class="launch" href="#p/xshot">
+    <svg viewBox="0 0 264 50" aria-hidden="true"><rect class="deck" x="18" y="28" width="226" height="22"/><rect class="deck" x="56" y="10" width="134" height="18"/><rect class="deck" x="88" y="2" width="42" height="8"/><rect class="trim" x="14" y="26" width="234" height="2.5"/><rect class="trim" x="52" y="8.5" width="142" height="2"/><path class="fun" d="M146 10V-8h20v18z"/><path class="band" d="M146 0v-4h20v4z"/><rect class="lit" x="30" y="35" width="8" height="8" rx="1"/><rect class="lit" x="43" y="35" width="8" height="8" rx="1"/><rect class="lit" x="56" y="35" width="8" height="8" rx="1"/><rect class="lit" x="69" y="35" width="8" height="8" rx="1"/><rect class="lit" x="82" y="35" width="8" height="8" rx="1"/><rect class="lit" x="95" y="35" width="8" height="8" rx="1"/><rect class="lit" x="108" y="35" width="8" height="8" rx="1"/><rect class="lit" x="121" y="35" width="8" height="8" rx="1"/><rect class="lit" x="134" y="35" width="8" height="8" rx="1"/><rect class="lit" x="147" y="35" width="8" height="8" rx="1"/><rect class="lit" x="160" y="35" width="8" height="8" rx="1"/><rect class="lit" x="173" y="35" width="8" height="8" rx="1"/><rect class="lit" x="186" y="35" width="8" height="8" rx="1"/><rect class="lit" x="199" y="35" width="8" height="8" rx="1"/><rect class="lit" x="212" y="35" width="8" height="8" rx="1"/><rect class="lit" x="225" y="35" width="8" height="8" rx="1"/><rect class="lit" x="66" y="16" width="8" height="7" rx="1"/><rect class="lit" x="79" y="16" width="8" height="7" rx="1"/><rect class="lit" x="92" y="16" width="8" height="7" rx="1"/><rect class="lit" x="105" y="16" width="8" height="7" rx="1"/><rect class="lit" x="118" y="16" width="8" height="7" rx="1"/><rect class="lit" x="131" y="16" width="8" height="7" rx="1"/><rect class="lit" x="144" y="16" width="8" height="7" rx="1"/><rect class="lit" x="157" y="16" width="8" height="7" rx="1"/><rect class="lit" x="170" y="16" width="8" height="7" rx="1"/><g class="smoke"><circle cx="156" cy="-14" r="4"/><circle cx="156" cy="-14" r="5" style="--t:1.3"/><circle cx="156" cy="-14" r="4" style="--t:2.6"/></g></svg>
+    <span class="hull"><small><span class="en">Latest launch</span><span class="ar">أحدث إطلاق</span></small><b><span class="en">xshot is on TestFlight</span><span class="ar">xshot على TestFlight</span></b></span>
+  </a>
   <div class="hero-meta">
     <div class="who">
       <b><span class="en">Mohamad Dersani</span><span class="ar">محمد الدرساني</span></b>
@@ -843,7 +1083,7 @@
     </article>
 
     <!-- ERP -->
-    <article class="wcard" style="--tone: var(--tone-plum)" data-reveal data-open="erp" tabindex="0" role="link" aria-label="Cloud ERP">
+    <article class="wcard" style="--tone: var(--tone-iznik)" data-reveal data-open="erp" tabindex="0" role="link" aria-label="Cloud ERP">
       <div class="visual" data-play>
         <div class="panel">
           <div class="lm-top">
@@ -894,7 +1134,7 @@
     </article>
 
     <!-- xshot -->
-    <article class="wcard" style="--tone: var(--tone-plum)" data-reveal data-open="xshot" tabindex="0" role="link" aria-label="xshot">
+    <article class="wcard" style="--tone: var(--tone-iznik)" data-reveal data-open="xshot" tabindex="0" role="link" aria-label="xshot">
       <div class="visual">
         <img class="xs-logo" src="assets/xshot/logo.png" alt="xshot app icon" width="140" height="140" loading="lazy" decoding="async">
       </div>
@@ -934,7 +1174,7 @@
     </article>
 
     <!-- Flex -->
-    <article class="wcard" style="--tone: var(--tone-rose)" data-reveal data-open="flex" tabindex="0" role="link" aria-label="Flex">
+    <article class="wcard" style="--tone: var(--tone-brick)" data-reveal data-open="flex" tabindex="0" role="link" aria-label="Flex">
       <div class="visual" data-play>
         <div class="panel">
           <div class="ph"><span>Flex</span><span>XP</span></div>
@@ -1091,22 +1331,22 @@
     <a class="row-link" href="#p/flex" data-reveal><span class="num">07</span><span class="nm">Flex</span><span class="ds"><span class="en">Gamified fitness social platform</span><span class="ar">منصة لياقة اجتماعية</span></span><span class="role"><span class="en">Graduation project</span><span class="ar">مشروع التخرج</span></span><i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
 
     <details data-reveal>
-      <summary><span class="num">07</span><span class="nm"><span class="en">Hospital Management System</span><span class="ar">نظام إدارة مستشفى</span></span><span class="ds"><span class="en">Software Construction course</span><span class="ar">مقرر بناء البرمجيات</span></span><span class="role"><span class="en">Team lead</span><span class="ar">قائد الفريق</span></span><i class="plus"></i></summary>
+      <summary><span class="num">08</span><span class="nm"><span class="en">Hospital Management System</span><span class="ar">نظام إدارة مستشفى</span></span><span class="ds"><span class="en">Software Construction course</span><span class="ar">مقرر بناء البرمجيات</span></span><span class="role"><span class="en">Team lead</span><span class="ar">قائد الفريق</span></span><i class="plus"></i></summary>
       <div class="more"><span></span><div><ul><li><span class="en">Led a team building the system from the ground up with modular, maintainable code.</span><span class="ar">قدت فريقًا لبناء النظام من الصفر بكود معياري وسهل الصيانة.</span></li></ul></div></div>
     </details>
 
     <details data-reveal>
-      <summary><span class="num">08</span><span class="nm"><span class="en">Problem-Solving App</span><span class="ar">تطبيق حل المسائل</span></span><span class="ds"><span class="en">Software Requirements course</span><span class="ar">مقرر متطلبات البرمجيات</span></span><span class="role"><span class="en">Requirements &amp; UI</span><span class="ar">المتطلبات والواجهة</span></span><i class="plus"></i></summary>
+      <summary><span class="num">09</span><span class="nm"><span class="en">Problem-Solving App</span><span class="ar">تطبيق حل المسائل</span></span><span class="ds"><span class="en">Software Requirements course</span><span class="ar">مقرر متطلبات البرمجيات</span></span><span class="role"><span class="en">Requirements &amp; UI</span><span class="ar">المتطلبات والواجهة</span></span><i class="plus"></i></summary>
       <div class="more"><span></span><div><ul><li><span class="en">Gathered requirements and planned the UI for a dual-role app (problem uploaders and solvers).</span><span class="ar">جمعت المتطلبات وخططت الواجهة لتطبيق بدورين: رافعو المسائل وحلّالوها.</span></li></ul></div></div>
     </details>
 
     <details data-reveal>
-      <summary><span class="num">09</span><span class="nm"><span class="en">OOP System</span><span class="ar">نظام كائني التوجه</span></span><span class="ds">C++</span><span class="role"><span class="en">Design &amp; build</span><span class="ar">التصميم والبناء</span></span><i class="plus"></i></summary>
+      <summary><span class="num">10</span><span class="nm"><span class="en">OOP System</span><span class="ar">نظام كائني التوجه</span></span><span class="ds">C++</span><span class="role"><span class="en">Design &amp; build</span><span class="ar">التصميم والبناء</span></span><i class="plus"></i></summary>
       <div class="more"><span></span><div><ul><li><span class="en">Applied inheritance, polymorphism and encapsulation in a full object-oriented design.</span><span class="ar">طبّقت الوراثة وتعدد الأشكال والتغليف في تصميم كائني كامل.</span></li></ul></div></div>
     </details>
 
     <details data-reveal>
-      <summary><span class="num">10</span><span class="nm"><span class="en">.NET Web Platform</span><span class="ar">منصة ويب .NET</span></span><span class="ds">C# / .NET</span><span class="role"><span class="en">Full stack</span><span class="ar">الواجهة والخادم</span></span><i class="plus"></i></summary>
+      <summary><span class="num">11</span><span class="nm"><span class="en">.NET Web Platform</span><span class="ar">منصة ويب .NET</span></span><span class="ds">C# / .NET</span><span class="role"><span class="en">Full stack</span><span class="ar">الواجهة والخادم</span></span><i class="plus"></i></summary>
       <div class="more"><span></span><div><ul><li><span class="en">Built backend logic and front-end interface, focused on reliability and responsiveness.</span><span class="ar">بنيت منطق الخادم والواجهة مع التركيز على الموثوقية والتجاوب.</span></li></ul></div></div>
     </details>
 
@@ -1375,7 +1615,7 @@
   <div class="phone mk rise">
     <div class="scr">
       <div class="notch"></div>
-      <div class="prof"><span class="av" style="background:#a8456f">MD</span><div><b style="font-weight:500; font-size:16px"><span class="en">Your profile</span><span class="ar">ملفك الشخصي</span></b><div style="font-size:12px; color:#ffffff90"><span class="en">Level 12 · Athlete</span><span class="ar">المستوى 12 · رياضي</span></div></div></div>
+      <div class="prof"><span class="av" style="background:#b0563f">MD</span><div><b style="font-weight:500; font-size:16px"><span class="en">Your profile</span><span class="ar">ملفك الشخصي</span></b><div style="font-size:12px; color:#ffffff90"><span class="en">Level 12 · Athlete</span><span class="ar">المستوى 12 · رياضي</span></div></div></div>
       <div style="display:flex; justify-content:space-between; font-size:12px; color:#ffffffa0"><span>XP</span><span>1,640 / 2,000</span></div>
       <div class="xp-bar" style="margin:0"><i></i></div>
       <div class="p-stats"><div><b>7</b><span><span class="en">Day streak</span><span class="ar">أيام متتالية</span></span></div><div><b>14</b><span><span class="en">PRs</span><span class="ar">أرقام قياسية</span></span></div><div><b>96</b><span><span class="en">Workouts</span><span class="ar">تمرين</span></span></div></div>
@@ -1423,8 +1663,23 @@
   function onScroll() { header.classList.toggle('scrolled', scrollY > 20); }
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  /* Hero glow follows the cursor */
+  /* Hero glow follows the cursor; the skyline layers shift with the cursor and scroll (parallax) */
   var hero = document.querySelector('[data-hero]');
+  var metaRow = hero.querySelector('.hero-meta');
+  function waterline() { hero.style.setProperty('--sea-h', (metaRow.offsetHeight + parseFloat(getComputedStyle(hero).paddingBottom) + 46) + 'px'); }
+  waterline();
+  if ('ResizeObserver' in window) new ResizeObserver(waterline).observe(metaRow);
+  addEventListener('resize', waterline);
+  if (!reduce) {
+    var sTick = false;
+    addEventListener('scroll', function () {
+      if (sTick) return; sTick = true;
+      requestAnimationFrame(function () { sTick = false; hero.style.setProperty('--sy', Math.min(scrollY, innerHeight).toFixed(1)); });
+    }, { passive: true });
+    hero.addEventListener('pointermove', function (e) {
+      hero.style.setProperty('--px', ((e.clientX / innerWidth) * 2 - 1).toFixed(3));
+    });
+  }
   hero.addEventListener('pointermove', function (e) {
     var r = hero.getBoundingClientRect();
     hero.style.setProperty('--mx', (e.clientX - r.left + (innerWidth - r.width) / 2) + 'px');
@@ -1498,7 +1753,7 @@
   /* Theme toggle */
   var tbtn = document.querySelector('[data-theme-toggle]');
   tbtn.addEventListener('click', function () {
-    d.dataset.theme = d.dataset.theme === 'light' ? 'dark' : 'light';
+    setSky(d.dataset.theme === 'light' ? 'dark' : 'light');
     tbtn.classList.toggle('spin');
     try { localStorage.setItem('theme', d.dataset.theme); } catch (e) {}
   });
@@ -1586,7 +1841,7 @@
       stack: ['Python 3.12', 'FastAPI', 'Claude API', 'BM25', 'Embeddings', 'Next.js', 'Tailwind', 'PWA']
     },
     erp: {
-      n: '03', tone: 'var(--tone-plum)', icon: 'assets/erp/erp-icon.svg',
+      n: '03', tone: 'var(--tone-iznik)', icon: 'assets/erp/erp-icon.svg',
       title: { en: 'Cloud ERP', ar: 'نظام ERP سحابي' }, alt: { en: 'نظام سحابي', ar: 'Cloud ERP' },
       one: { en: 'A multi-tenant ERP for Saudi businesses: accounting, sales, purchases, inventory, POS, CRM, payroll, manufacturing and projects in one system, bilingual from day one.', ar: 'نظام ERP متعدد العملاء للمنشآت السعودية: محاسبة ومبيعات ومشتريات ومخزون ونقاط بيع وCRM ورواتب وتصنيع ومشاريع في نظام واحد، بالعربية والإنجليزية من اليوم الأول.' },
       meta: [
@@ -1672,7 +1927,7 @@
       stack: ['React Native', 'Expo', 'Expo Router', 'TypeScript', 'Reanimated', 'SVG', 'Supabase', 'Postgres', 'Edge Functions', 'Sightengine', 'EAS']
     },
     xshot: {
-      n: '05', tone: 'var(--tone-plum)', icon: 'assets/xshot/xshot-icon.png',
+      n: '05', tone: 'var(--tone-iznik)', icon: 'assets/xshot/xshot-icon.png',
       title: { en: 'xshot', ar: 'xshot' }, alt: { en: 'Screenshot tool for Mac', ar: 'أداة لقطات شاشة لماك' },
       one: { en: 'A fast, private screenshot tool that lives in the Mac menu bar: capture, annotate, and copy text out of anything on screen.', ar: 'أداة لقطات شاشة سريعة وخاصة تعيش في شريط قوائم الماك: التقط، علّق، وانسخ النص من أي شيء على الشاشة.' },
       meta: [
@@ -1743,7 +1998,7 @@
       stack: ['React 19', 'Vite', 'React Router', 'Framer Motion', 'Leaflet', 'SVG', 'Cloudflare Workers']
     },
     flex: {
-      n: '07', tone: 'var(--tone-rose)',
+      n: '07', tone: 'var(--tone-brick)',
       title: { en: 'Flex', ar: 'Flex' }, alt: { en: 'Graduation project', ar: 'مشروع التخرج' },
       one: { en: 'A full-stack gamified fitness social platform — share workouts, log PRs, earn XP and get an AI-generated weekly program.', ar: 'منصة لياقة اجتماعية متكاملة بنظام نقاط — شارك تمارينك، سجّل أرقامك القياسية، اكسب XP، واحصل على برنامج أسبوعي بالذكاء الاصطناعي.' },
       meta: [
