@@ -300,6 +300,62 @@
   .theme-btn.spin { rotate: 180deg; }
   .theme-btn svg { width: 20px; height: 20px; }
 
+  /* Language switch: the new language sweeps in along its own reading direction */
+  :root { --lang-sweep: .7s; }
+  ::view-transition-group(root) { animation-duration: var(--lang-sweep); }
+  ::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+  ::view-transition-new(root) {
+    mix-blend-mode: normal; animation: lang-sweep var(--lang-sweep) cubic-bezier(.6, 0, .2, 1) both;
+    -webkit-mask: linear-gradient(to right, #000 45%, transparent 55%) 0 0 / 220% 100% no-repeat; mask: linear-gradient(to right, #000 45%, transparent 55%) 0 0 / 220% 100% no-repeat;
+  }
+  html[dir="rtl"]::view-transition-new(root) {
+    animation-name: lang-sweep-rtl;
+    -webkit-mask-image: linear-gradient(to left, #000 45%, transparent 55%); mask-image: linear-gradient(to left, #000 45%, transparent 55%);
+  }
+  @keyframes lang-sweep { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+  @keyframes lang-sweep-rtl { from { -webkit-mask-position: 0 0; mask-position: 0 0; } to { -webkit-mask-position: 100% 0; mask-position: 100% 0; } }
+  /* Light / dark: the new sky spreads out from the button you pressed */
+  @property --sky-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+  :root { --sky-spread: .8s; }
+  html[data-swap="theme"]::view-transition-group(root) { animation-duration: var(--sky-spread); }
+  html[data-swap="theme"]::view-transition-new(root) {
+    animation: sky-spread var(--sky-spread) cubic-bezier(.5, 0, .3, 1) both;
+    -webkit-mask: radial-gradient(circle at var(--sky-x) var(--sky-y), #000 calc(var(--sky-r) - 110px), transparent var(--sky-r)); mask: radial-gradient(circle at var(--sky-x) var(--sky-y), #000 calc(var(--sky-r) - 110px), transparent var(--sky-r));
+  }
+  @keyframes sky-spread { from { --sky-r: 0px; } to { --sky-r: var(--sky-max); } }
+  /* Colours change at once underneath; only the spread is animated */
+  [data-swap] *, [data-swap] *::before, [data-swap] *::after, [data-swap] body { transition: none !important; }
+  /* Browsers without view transitions get a short fade */
+  .swap-fade body { opacity: 0; transition: opacity .16s ease-out; }
+  .swap-fade-in body { transition: opacity .26s ease-out; }
+  /* The intro plays once per visit, not on every switch */
+  .js.settled .word { opacity: 1; translate: none; filter: none; animation: none; }
+  .js.settled .word.hl { animation: shimmer 6s linear infinite; }
+  html.js.settled .launch { animation: ist-bob 5s ease-in-out infinite alternate; }
+
+  /* Phone menu: drops down under the header */
+  .menu-btn, .menu { display: none; }
+  @media (max-width: 860px) {
+    .links { gap: 10px; }
+    .links button { min-width: 44px; height: 44px; }
+    .theme-btn { width: 44px; }
+    .js .menu-btn { display: grid; place-content: center; gap: 7px; margin-inline-end: -10px; }
+    .menu-btn i { width: 22px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .3s var(--ease); }
+    .menu-btn[aria-expanded="true"] i:first-child { transform: translateY(4.5px) rotate(45deg); }
+    .menu-btn[aria-expanded="true"] i:last-child { transform: translateY(-4.5px) rotate(-45deg); }
+    .site-header.open { background: var(--bg); border-color: var(--line); }
+    .js .menu {
+      display: grid; position: absolute; inset: 100% 0 auto; padding: 6px var(--gutter) 22px; max-height: calc(100svh - 76px); overflow-y: auto;
+      background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 24px 40px -24px #0006;
+      visibility: hidden; opacity: 0; translate: 0 -10px; transition: opacity .25s var(--ease), translate .3s var(--ease), visibility 0s .3s;
+    }
+    .js .open .menu { visibility: visible; opacity: 1; translate: 0 0; transition-delay: 0s; }
+    .menu a { padding: 13px 0; font-size: 26px; font-weight: 300; line-height: 1.5; border-bottom: 1px solid var(--line); opacity: 0; translate: 0 8px; transition: opacity .35s var(--ease), translate .35s var(--ease), color .2s; }
+    .menu a:last-child { border: 0; }
+    .menu a:active { color: var(--accent); }
+    .open .menu a { opacity: 1; translate: 0 0; transition-delay: calc(var(--i) * 45ms + 60ms), calc(var(--i) * 45ms + 60ms), 0s; }
+  }
+
   /* ---------- Hero ---------- */
   .hero {
     position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end;
@@ -956,7 +1012,7 @@
   }
 
   @media print {
-    .site-header, .controls, .hero::before, .acts, .ist, .launch { display: none !important; }
+    .site-header, .menu, .controls, .hero::before, .acts, .ist, .launch { display: none !important; }
     .hero { min-height: auto; padding-block: 20px; }
     .js [data-reveal], .js .word { opacity: 1 !important; translate: none !important; filter: none !important; }
     .track { flex-wrap: wrap; overflow: visible; padding-inline: var(--gutter); }
@@ -979,7 +1035,14 @@
       <button type="button" class="theme-btn" data-theme-toggle aria-label="Toggle light / dark">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
       </button>
+      <button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-controls="menu" aria-label="Menu · القائمة"><i></i><i></i></button>
     </div>
+  </nav>
+  <nav class="menu" id="menu" aria-label="Sections · الأقسام">
+    <a href="#work" style="--i:0"><span class="en">Work</span><span class="ar">الأعمال</span></a>
+    <a href="#about" style="--i:1"><span class="en">About</span><span class="ar">عنّي</span></a>
+    <a href="#experience" style="--i:2"><span class="en">Experience</span><span class="ar">الخبرة</span></a>
+    <a href="#contact" style="--i:3"><span class="en">Contact</span><span class="ar">تواصل</span></a>
   </nav>
 </header>
 
@@ -1663,6 +1726,17 @@
   function onScroll() { header.classList.toggle('scrolled', scrollY > 20); }
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+  /* Phone menu: closes on a link, Escape, a tap outside, or when the screen gets wide */
+  var menuBtn = document.querySelector('[data-menu-toggle]');
+  function setMenu(open) { header.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); }
+  menuBtn.addEventListener('click', function () { setMenu(!header.classList.contains('open')); });
+  document.getElementById('menu').addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', function (e) { if (!header.contains(e.target)) setMenu(false); });
+  addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && header.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
+  });
+  matchMedia('(min-width: 861px)').addEventListener('change', function () { setMenu(false); });
+
   /* Hero glow follows the cursor; the skyline layers shift with the cursor and scroll (parallax) */
   var hero = document.querySelector('[data-hero]');
   var metaRow = hero.querySelector('.hero-meta');
@@ -1738,24 +1812,62 @@
   addEventListener('pointerup', function () { if (!down) return; down = false; track.style.scrollSnapType = ''; track.style.scrollBehavior = ''; });
   track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
 
-  /* Language toggle */
-  document.querySelector('[data-lang-toggle]').addEventListener('click', function () {
-    var ar = d.lang !== 'ar';
+  /* Language toggle: keeps your place on the page and in the carousel */
+  function swapLang() {
+    var ar = d.lang !== 'ar', y = scrollY, anchor = null, was = 0;
+    if (y > 0) {
+      document.querySelectorAll('main [data-reveal], main section').forEach(function (el) {
+        var t = el.getBoundingClientRect();
+        if (t.height && t.bottom > 90 && t.top < innerHeight && (!anchor || Math.abs(t.top - 90) < Math.abs(was - 90))) { anchor = el; was = t.top; }
+      });
+    }
+    var card = track.firstElementChild, step = card.offsetWidth + (parseFloat(getComputedStyle(track).columnGap) || 0);
+    var at = Math.round(Math.abs(track.scrollLeft) / step);
+    d.classList.add('settled');
     d.lang = ar ? 'ar' : 'en'; d.dir = ar ? 'rtl' : 'ltr';
+    track.style.scrollBehavior = 'auto';
+    track.scrollLeft = (ar ? -1 : 1) * at * step;
+    track.style.scrollBehavior = '';
+    updateBar(); waterline();
+    if (anchor) scrollTo({ top: scrollY + anchor.getBoundingClientRect().top - was, behavior: 'instant' });
     try { localStorage.setItem('lang', d.lang); } catch (e) {}
     try {
       var u = new URL(location.href);
       if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }
     } catch (e) {}
-    track.scrollLeft = 0; updateBar();
-  });
+  }
+  /* Runs a page-wide change behind one animation: kind is "lang" or "theme" */
+  var swapId = 0, fading = false;
+  function animateSwap(kind, change) {
+    if (reduce) return change();
+    if (document.startViewTransition) {
+      var id = ++swapId;
+      var vt = document.startViewTransition(function () { d.dataset.swap = kind; change(); });
+      vt.ready.catch(function () {});
+      vt.finished.finally(function () { if (id === swapId) delete d.dataset.swap; });
+      return;
+    }
+    if (fading) return; fading = true;
+    d.classList.add('swap-fade');
+    setTimeout(function () {
+      change(); d.classList.add('swap-fade-in'); d.classList.remove('swap-fade');
+      setTimeout(function () { d.classList.remove('swap-fade-in'); fading = false; }, 280);
+    }, 170);
+  }
+  document.querySelector('[data-lang-toggle]').addEventListener('click', function () { animateSwap('lang', swapLang); });
 
   /* Theme toggle */
   var tbtn = document.querySelector('[data-theme-toggle]');
   tbtn.addEventListener('click', function () {
-    setSky(d.dataset.theme === 'light' ? 'dark' : 'light');
-    tbtn.classList.toggle('spin');
-    try { localStorage.setItem('theme', d.dataset.theme); } catch (e) {}
+    var b = tbtn.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+    d.style.setProperty('--sky-x', x + 'px'); d.style.setProperty('--sky-y', y + 'px');
+    d.style.setProperty('--sky-max', Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 120) + 'px');
+    animateSwap('theme', function () {
+      setSky(d.dataset.theme === 'light' ? 'dark' : 'light');
+      tbtn.classList.toggle('spin');
+      if (!reduce && tbtn.animate) tbtn.firstElementChild.animate([{ transform: 'rotate(-180deg)' }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.2, .7, .1, 1)' });
+      try { localStorage.setItem('theme', d.dataset.theme); } catch (e) {}
+    });
   });
 
   /* Copy email */
