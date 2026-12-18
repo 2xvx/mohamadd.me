@@ -487,6 +487,34 @@
   .js [data-reveal] { opacity: 0; translate: 0 28px; transition: opacity .9s var(--ease), translate .9s var(--ease); transition-delay: calc(var(--d, 0) * 120ms); }
   .js [data-reveal].in { opacity: 1; translate: 0 0; }
 
+  /* ---------- One screen, two languages ---------- */
+  .flip-sec { padding-block: 0 clamp(60px, 8vw, 100px); }
+  .flip-sec .head { margin-bottom: 36px; }
+  .flip-sec .head p { color: var(--fg-soft); margin-top: 14px; max-width: 56ch; }
+  .flip {
+    --p: 50%; position: relative; direction: ltr; aspect-ratio: 1200 / 750; overflow: hidden; border-radius: var(--radius);
+    border: 1px solid var(--line); box-shadow: 0 40px 80px -50px #0008; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; background: #f3f5f5;
+  }
+  .flip picture, .flip img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+  .flip .flip-ar { clip-path: inset(0 0 0 var(--p)); }
+  .flip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+  .flip .bar { position: absolute; inset-block: 0; left: var(--p); width: 3px; margin-left: -1.5px; background: #12476b; pointer-events: none; }
+  .flip .knob {
+    position: absolute; top: 50%; left: 50%; translate: -50% -50%; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
+    background: #12476b; color: #fff; border: 3px solid #fff; box-shadow: 0 8px 24px #0005; transition: scale .25s var(--ease);
+  }
+  .flip .knob svg { width: 24px; height: 24px; }
+  .flip.drag .knob { scale: .9; }
+  .flip input:focus-visible ~ .bar .knob { outline: 3px solid #e0ae3e; outline-offset: 3px; }
+  .flip .side { position: absolute; bottom: 16px; padding: 6px 16px; border-radius: 999px; background: #12476b; color: #fff; font-size: 14px; font-weight: 500; line-height: 1.5; pointer-events: none; transition: opacity .25s var(--ease); }
+  .flip .side.l { left: 16px; } .flip .side.r { right: 16px; }
+  .flip .side.off { opacity: 0; }
+  .flip-box { max-width: max(640px, calc((100svh - 190px) * 1.6)); margin-inline: auto; }
+  .flip-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; margin-top: 18px; }
+  .flip-foot .tag { margin: 0; font-size: 13px; color: var(--fg-soft); padding: 4px 12px; }
+  .flip-foot .open-link { margin: 0; }
+  @media (max-width: 640px) { .flip { aspect-ratio: 390 / 600; } .flip .knob { width: 46px; height: 46px; } }
+
   /* ---------- Section heads ---------- */
   section { scroll-margin-top: 80px; }
   .block { padding-block: clamp(80px, 11vw, 140px); }
@@ -1012,7 +1040,7 @@
   }
 
   @media print {
-    .site-header, .menu, .controls, .hero::before, .acts, .ist, .launch { display: none !important; }
+    .site-header, .menu, .controls, .flip-sec, .hero::before, .acts, .ist, .launch { display: none !important; }
     .hero { min-height: auto; padding-block: 20px; }
     .js [data-reveal], .js .word { opacity: 1 !important; translate: none !important; filter: none !important; }
     .track { flex-wrap: wrap; overflow: visible; padding-inline: var(--gutter); }
@@ -1266,6 +1294,30 @@
       <button class="arrow" type="button" data-prev aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
       <button class="arrow" type="button" data-next aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
       <div class="progress"><i data-progress></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ONE SCREEN, TWO LANGUAGES ===== -->
+<section class="flip-sec wrap" id="bilingual">
+  <div class="head" data-reveal>
+    <div class="label"><span class="en">Bilingual</span><span class="ar">ثنائي اللغة</span></div>
+    <div>
+      <h2><span class="en">One screen, two languages.</span><span class="ar">شاشة واحدة، بلغتين.</span></h2>
+      <p><span class="en">Drag across my Cloud ERP. The text, the menu and the whole layout change direction, not just the words.</span><span class="ar">اسحب على شاشة نظامي السحابي ERP. لا تتغيّر الكلمات فقط، بل ينعكس اتجاه النص والقائمة والتصميم كاملًا.</span></p>
+    </div>
+  </div>
+  <div class="flip-box" data-reveal>
+    <div class="flip" data-flip>
+      <picture><source media="(max-width: 640px)" srcset="assets/erp/flip-phone-en.webp"><img class="flip-en" src="assets/erp/flip-wide-en.webp" alt="Cloud ERP sales invoices in English, laid out left to right" loading="lazy" decoding="async" draggable="false"></picture>
+      <picture><source media="(max-width: 640px)" srcset="assets/erp/flip-phone-ar.webp"><img class="flip-ar" src="assets/erp/flip-wide-ar.webp" alt="The same sales invoices in Arabic, laid out right to left" loading="lazy" decoding="async" draggable="false"></picture>
+      <span class="side l" lang="en">English</span><span class="side r" lang="ar">العربية</span>
+      <input type="range" min="0" max="100" step="5" value="50" aria-label="English / العربية" aria-valuetext="50% English, 50% العربية">
+      <div class="bar"><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>
+    </div>
+    <div class="flip-foot">
+      <span class="tag real"><span class="en">Real screens · demo company data</span><span class="ar">شاشات حقيقية · بيانات شركة تجريبية</span></span>
+      <a class="open-link" href="#p/erp"><span><span class="en">See the full project</span><span class="ar">شاهد المشروع كاملًا</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </section>
@@ -1836,6 +1888,46 @@
       if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }
     } catch (e) {}
   }
+  /* One screen, two languages: drag, tap or use the arrow keys */
+  (function () {
+    var box = document.querySelector('[data-flip]'), range = box.querySelector('input'), sides = box.querySelectorAll('.side'), hint = 0;
+    function set(v) {
+      v = Math.max(0, Math.min(100, v));
+      box.style.setProperty('--p', v + '%');
+      range.value = v;
+      var en = Math.round(v);
+      range.setAttribute('aria-valuetext', en + '% English, ' + (100 - en) + '% العربية');
+      sides[0].classList.toggle('off', v < 22); sides[1].classList.toggle('off', v > 78);
+    }
+    function stopHint() { cancelAnimationFrame(hint); hint = 0; seen.disconnect(); }
+    function at(e) { var r = box.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); }
+    box.addEventListener('pointerdown', function (e) {
+      if (e.button) return;
+      stopHint(); box.classList.add('drag');
+      try { box.setPointerCapture(e.pointerId); } catch (x) {}
+      if (e.pointerType === 'mouse') { e.preventDefault(); at(e); }
+    });
+    box.addEventListener('pointermove', function (e) { if (box.classList.contains('drag')) at(e); });
+    box.addEventListener('pointerup', function (e) { if (box.classList.contains('drag')) at(e); box.classList.remove('drag'); });
+    box.addEventListener('pointercancel', function () { box.classList.remove('drag'); });
+    range.addEventListener('input', function () { stopHint(); set(+range.value); });
+    /* A single slow sweep the first time it is seen, to show that it moves */
+    var seen = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return;
+      seen.disconnect();
+      if (reduce) return;
+      var t0 = 0;
+      hint = requestAnimationFrame(function step(t) {
+        t0 = t0 || t; var k = Math.min(1, Math.max(0, t - t0 - 500) / 2600);
+        set(50 + Math.sin(k * Math.PI * 2) * 26 * (1 - k * .3));
+        hint = k < 1 ? requestAnimationFrame(step) : 0;
+        if (k === 1) set(50);
+      });
+    }, { threshold: .5 });
+    seen.observe(box);
+    set(50);
+  })();
+
   /* Runs a page-wide change behind one animation: kind is "lang" or "theme" */
   var swapId = 0, fading = false;
   function animateSwap(kind, change) {
