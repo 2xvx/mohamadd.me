@@ -6,9 +6,14 @@
 <title>Mohamad Dersani — Frontend Developer</title>
 <meta name="description" content="Mohamad Dersani — frontend developer in Jeddah building accessible, bilingual React and TypeScript products in English and Arabic.">
 <link rel="canonical" href="https://mohamadd.me/">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://mohamadd.me/">
+<link rel="alternate" hreflang="ar" href="https://mohamadd.me/ar/">
+<link rel="alternate" hreflang="x-default" href="https://mohamadd.me/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#050d17">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_SA">
 <meta property="og:url" content="https://mohamadd.me/">
 <meta property="og:title" content="Mohamad Dersani — Frontend Developer">
 <meta property="og:description" content="Frontend developer (React & TypeScript) building accessible, bilingual products. Projects: Flex, Cloud ERP, Kafu, Madda.">
@@ -22,6 +27,27 @@
 <meta name="twitter:image" content="https://mohamadd.me/og-image.png">
 <meta name="twitter:title" content="Mohamad Dersani — Frontend Developer">
 <meta name="twitter:description" content="Frontend developer (React & TypeScript) building accessible, bilingual products.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://mohamadd.me/",
+  "inLanguage": "en",
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://mohamadd.me/#me",
+    "name": "Mohamad Dersani",
+    "alternateName": "محمد الدرساني",
+    "jobTitle": "Frontend Developer",
+    "url": "https://mohamadd.me/",
+    "address": { "@type": "PostalAddress", "addressLocality": "Jeddah", "addressCountry": "SA" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Uskudar University" },
+    "knowsLanguage": ["ar", "en", "tr"],
+    "knowsAbout": ["React", "TypeScript", "React Native", "Next.js", "Web accessibility", "Right-to-left interfaces", "Design tokens"],
+    "sameAs": ["https://github.com/2xvx", "https://www.linkedin.com/in/mohamad-dersani"]
+  }
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200..700&display=swap" rel="stylesheet">
@@ -30,10 +56,23 @@
   (function () {
     var d = document.documentElement;
     d.classList.add('js');
+    var titles = { en: 'Mohamad Dersani — Frontend Developer', ar: 'محمد الدرساني — مطوّر واجهات أمامية في جدة' };
+    window.pageTitle = function () { return titles[d.lang]; };
+    /* Sets the language, the title and the matching address together */
+    window.setPageLang = function (lang) {
+      d.lang = lang; d.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.title = titles[lang];
+      try {
+        var u = new URL(location.href); u.searchParams.delete('lang');
+        history.replaceState(history.state, '', (lang === 'ar' ? '/ar/' : '/') + u.search + u.hash);
+      } catch (e) {}
+    };
     try {
+      /* English lives at /, Arabic at /ar/. A saved choice of Arabic also applies at /. */
+      var here = /^\/ar(\/|$)/.test(location.pathname) ? 'ar' : 'en';
       var q = new URLSearchParams(location.search).get('lang');
-      var lang = q || localStorage.getItem('lang');
-      if (lang === 'ar') { d.lang = 'ar'; d.dir = 'rtl'; }
+      var lang = q === 'ar' || q === 'en' ? q : here === 'ar' || localStorage.getItem('lang') === 'ar' ? 'ar' : 'en';
+      if (lang !== here) setPageLang(lang);
       var theme = localStorage.getItem('theme');
       if (theme !== 'light' && theme !== 'dark') theme = null;
     } catch (e) {}
@@ -1135,7 +1174,7 @@
       <div class="visual" data-play>
         <div class="panel">
           <div class="lm-top">
-            <img class="lm-icon" src="assets/lamaa/lamaa-icon.svg" alt="" width="46" height="46">
+            <img class="lm-icon" src="/assets/lamaa/lamaa-icon.svg" alt="" width="46" height="46">
             <div><b>لمعة</b><small><span class="en">Loyalty · 2 branches</span><span class="ar">نقاط الولاء · فرعان</span></small></div>
           </div>
           <div class="lm-bal"><span><span class="en">Balance</span><span class="ar">الرصيد</span></span><b>120</b></div>
@@ -1178,7 +1217,7 @@
       <div class="visual" data-play>
         <div class="panel">
           <div class="lm-top">
-            <img class="lm-icon" src="assets/erp/erp-icon.svg" alt="" width="46" height="46">
+            <img class="lm-icon" src="/assets/erp/erp-icon.svg" alt="" width="46" height="46">
             <div><b><span class="en">Cloud ERP</span><span class="ar">نظام ERP سحابي</span></b><small><span class="en">12 modules · Arabic and English</span><span class="ar">12 وحدة · عربي وإنجليزي</span></small></div>
           </div>
           <div class="ph"><span><span class="en">Journal entry</span><span class="ar">قيد يومية</span> #1042</span><span>SAR</span></div>
@@ -1227,10 +1266,10 @@
     <!-- xshot -->
     <article class="wcard" style="--tone: var(--tone-iznik)" data-reveal data-open="xshot" tabindex="0" role="link" aria-label="xshot">
       <div class="visual">
-        <img class="xs-logo" src="assets/xshot/logo.png" alt="xshot app icon" width="140" height="140" loading="lazy" decoding="async">
+        <img class="xs-logo" src="/assets/xshot/logo.png" alt="xshot app icon" width="140" height="140" loading="lazy" decoding="async">
       </div>
       <div class="wbody">
-        <div class="wtop"><h3><img class="row-icon" src="assets/xshot/xshot-icon.png" alt="" width="22" height="22">xshot</h3><span class="badge"><span class="en">TestFlight beta</span><span class="ar">تجريبي على TestFlight</span></span></div>
+        <div class="wtop"><h3><img class="row-icon" src="/assets/xshot/xshot-icon.png" alt="" width="22" height="22">xshot</h3><span class="badge"><span class="en">TestFlight beta</span><span class="ar">تجريبي على TestFlight</span></span></div>
         <p><span class="en">A fast, private screenshot tool that lives in the Mac menu bar: capture an area, window or screen, annotate it, or copy the text out of anything on screen. No account, no internet.</span><span class="ar">أداة لقطات شاشة سريعة وخاصة تعيش في شريط قوائم الماك: التقط منطقة أو نافذة أو الشاشة، علّق عليها، أو انسخ النص من أي شيء على الشاشة. بلا حساب وبلا إنترنت.</span></p>
         <ul class="chips"><li>Swift</li><li>SwiftUI</li><li>ScreenCaptureKit</li><li>Vision</li></ul>
         <a class="open-link" href="#p/xshot"><span><span class="en">View project</span><span class="ar">عرض المشروع</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -1309,8 +1348,8 @@
   </div>
   <div class="flip-box" data-reveal>
     <div class="flip" data-flip>
-      <picture><source media="(max-width: 640px)" srcset="assets/erp/flip-phone-en.webp"><img class="flip-en" src="assets/erp/flip-wide-en.webp" alt="Cloud ERP sales invoices in English, laid out left to right" loading="lazy" decoding="async" draggable="false"></picture>
-      <picture><source media="(max-width: 640px)" srcset="assets/erp/flip-phone-ar.webp"><img class="flip-ar" src="assets/erp/flip-wide-ar.webp" alt="The same sales invoices in Arabic, laid out right to left" loading="lazy" decoding="async" draggable="false"></picture>
+      <picture><source media="(max-width: 640px)" srcset="/assets/erp/flip-phone-en.webp"><img class="flip-en" src="/assets/erp/flip-wide-en.webp" alt="Cloud ERP sales invoices in English, laid out left to right" loading="lazy" decoding="async" draggable="false"></picture>
+      <picture><source media="(max-width: 640px)" srcset="/assets/erp/flip-phone-ar.webp"><img class="flip-ar" src="/assets/erp/flip-wide-ar.webp" alt="The same sales invoices in Arabic, laid out right to left" loading="lazy" decoding="async" draggable="false"></picture>
       <span class="side l" lang="en">English</span><span class="side r" lang="ar">العربية</span>
       <input type="range" min="0" max="100" step="5" value="50" aria-label="English / العربية" aria-valuetext="50% English, 50% العربية">
       <div class="bar"><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>
@@ -1431,15 +1470,15 @@
   </div>
   <div class="list">
 
-    <a class="row-link" href="#p/lamaa" data-reveal><span class="num">01</span><span class="nm"><img class="row-icon" src="assets/lamaa/lamaa-icon.svg" alt="" width="22" height="22">Lamaa · لمعة</span><span class="ds"><span class="en">Loyalty platform for a car wash chain</span><span class="ar">منصة ولاء لسلسلة مغاسل سيارات</span></span><span class="role"><span class="en">Whole product · pre-launch</span><span class="ar">المنتج كاملًا · قبل الإطلاق</span></span><i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+    <a class="row-link" href="#p/lamaa" data-reveal><span class="num">01</span><span class="nm"><img class="row-icon" src="/assets/lamaa/lamaa-icon.svg" alt="" width="22" height="22">Lamaa · لمعة</span><span class="ds"><span class="en">Loyalty platform for a car wash chain</span><span class="ar">منصة ولاء لسلسلة مغاسل سيارات</span></span><span class="role"><span class="en">Whole product · pre-launch</span><span class="ar">المنتج كاملًا · قبل الإطلاق</span></span><i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
 
     <a class="row-link" href="#p/madda" data-reveal><span class="num">02</span><span class="nm">Madda · مادة</span><span class="ds"><span class="en">AI assistant for Saudi Labor Law</span><span class="ar">مساعد ذكي لنظام العمل السعودي</span></span><span class="role"><span class="en">Whole product</span><span class="ar">المنتج كاملًا</span></span><i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
 
-    <a class="row-link" href="#p/erp" data-reveal><span class="num">03</span><span class="nm"><img class="row-icon" src="assets/erp/erp-icon.svg" alt="" width="22" height="22"><span class="en">Cloud ERP</span><span class="ar">نظام ERP سحابي</span></span><span class="ds"><span class="en">Multi-tenant ERP for Saudi businesses</span><span class="ar">نظام ERP متعدد العملاء للمنشآت السعودية</span></span><span class="role"><span class="en">Whole product · pre-launch</span><span class="ar">المنتج كاملًا · قبل الإطلاق</span></span><i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+    <a class="row-link" href="#p/erp" data-reveal><span class="num">03</span><span class="nm"><img class="row-icon" src="/assets/erp/erp-icon.svg" alt="" width="22" height="22"><span class="en">Cloud ERP</span><span class="ar">نظام ERP سحابي</span></span><span class="ds"><span class="en">Multi-tenant ERP for Saudi businesses</span><span class="ar">نظام ERP متعدد العملاء للمنشآت السعودية</span></span><span class="role"><span class="en">Whole product · pre-launch</span><span class="ar">المنتج كاملًا · قبل الإطلاق</span></span><i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
 
     <a class="row-link" href="#p/kafu" data-reveal><span class="num">04</span><span class="nm">Kafu · كفو</span><span class="ds"><span class="en">Social workout-accountability app</span><span class="ar">تطبيق اجتماعي للالتزام بالتمرين</span></span><span class="role"><span class="en">App &amp; website · testing</span><span class="ar">التطبيق والموقع · قيد الاختبار</span></span><i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
 
-    <a class="row-link" href="#p/xshot" data-reveal><span class="num">05</span><span class="nm"><img class="row-icon" src="assets/xshot/xshot-icon.png" alt="" width="22" height="22">xshot</span><span class="ds"><span class="en">Menu-bar screenshot tool for macOS</span><span class="ar">أداة لقطات شاشة لماك في شريط القوائم</span></span><span class="role"><span class="en">Whole app · TestFlight</span><span class="ar">التطبيق كاملًا · TestFlight</span></span><i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+    <a class="row-link" href="#p/xshot" data-reveal><span class="num">05</span><span class="nm"><img class="row-icon" src="/assets/xshot/xshot-icon.png" alt="" width="22" height="22">xshot</span><span class="ds"><span class="en">Menu-bar screenshot tool for macOS</span><span class="ar">أداة لقطات شاشة لماك في شريط القوائم</span></span><span class="role"><span class="en">Whole app · TestFlight</span><span class="ar">التطبيق كاملًا · TestFlight</span></span><i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
 
     <a class="row-link" href="#p/coffee" data-reveal><span class="num">06</span><span class="nm"><span class="en">Coffee Shop Website</span><span class="ar">موقع مقهى</span></span><span class="ds"><span class="en">Website for a coffee-shop chain</span><span class="ar">موقع سلسلة مقاهٍ</span></span><span class="role"><span class="en">Whole site · concept</span><span class="ar">الموقع كاملًا · مقترح</span></span><i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
 
@@ -1537,8 +1576,8 @@
         <span class="k"><span class="en">CV</span><span class="ar">السيرة الذاتية</span></span>
         <span class="v"><span class="en">PDF · 1 page</span><span class="ar">PDF · صفحة واحدة</span></span>
         <span class="acts">
-          <a class="pill dark" href="Mohamad_Dersani_CV.pdf" download><span class="en">Download</span><span class="ar">تنزيل</span></a>
-          <a class="pill" href="Mohamad_Dersani_CV.pdf" target="_blank" rel="noopener"><span class="en">View</span><span class="ar">عرض</span></a>
+          <a class="pill dark" href="/Mohamad_Dersani_CV.pdf" download><span class="en">Download</span><span class="ar">تنزيل</span></a>
+          <a class="pill" href="/Mohamad_Dersani_CV.pdf" target="_blank" rel="noopener"><span class="en">View</span><span class="ar">عرض</span></a>
         </span>
       </div>
     </div>
@@ -1567,28 +1606,28 @@
 <!-- Layout mockups, one per project (copied into the project page) -->
 <template id="lay-lamaa">
   <figure class="shot rise" style="--i:0">
-    <div class="frame"><img src="assets/lamaa/shot-dash-overview.jpg" alt="Lamaa owner dashboard overview: washes, distinct cars, new customers, points held and a daily washes chart" loading="lazy" decoding="async"></div>
+    <div class="frame"><img src="/assets/lamaa/shot-dash-overview.jpg" alt="Lamaa owner dashboard overview: washes, distinct cars, new customers, points held and a daily washes chart" loading="lazy" decoding="async"></div>
     <figcaption><span class="tag real"><span class="en">Running build · test data</span><span class="ar">نسخة تعمل · بيانات تجريبية</span></span><br><span class="en">Owner dashboard · overview</span><span class="ar">لوحة المالك · نظرة عامة</span></figcaption>
   </figure>
   <figure class="shot rise" style="--i:1">
-    <div class="frame"><img src="assets/lamaa/shot-dash-services.jpg" alt="Lamaa owner dashboard services catalog with points per service and the branches each one is enabled in" loading="lazy" decoding="async"></div>
+    <div class="frame"><img src="/assets/lamaa/shot-dash-services.jpg" alt="Lamaa owner dashboard services catalog with points per service and the branches each one is enabled in" loading="lazy" decoding="async"></div>
     <figcaption><span class="tag real"><span class="en">Running build · test data</span><span class="ar">نسخة تعمل · بيانات تجريبية</span></span><br><span class="en">Owner dashboard · services</span><span class="ar">لوحة المالك · الخدمات</span></figcaption>
   </figure>
   <figure class="shot rise" style="--i:2">
-    <div class="frame"><img src="assets/lamaa/shot-dash-audit.jpg" alt="Lamaa owner dashboard audit log listing who changed what and when, with filters and a CSV export" loading="lazy" decoding="async"></div>
+    <div class="frame"><img src="/assets/lamaa/shot-dash-audit.jpg" alt="Lamaa owner dashboard audit log listing who changed what and when, with filters and a CSV export" loading="lazy" decoding="async"></div>
     <figcaption><span class="tag real"><span class="en">Running build · test data</span><span class="ar">نسخة تعمل · بيانات تجريبية</span></span><br><span class="en">Owner dashboard · audit log</span><span class="ar">لوحة المالك · سجل العمليات</span></figcaption>
   </figure>
   <figure class="shot rise" style="--i:3">
-    <div class="frame"><img src="assets/lamaa/shot-branches-ar.jpg" alt="Lamaa customer web page: nearest branch with a map, opening hours and queue status" loading="lazy" decoding="async"></div>
+    <div class="frame"><img src="/assets/lamaa/shot-branches-ar.jpg" alt="Lamaa customer web page: nearest branch with a map, opening hours and queue status" loading="lazy" decoding="async"></div>
     <figcaption><span class="tag real"><span class="en">Running build · test data</span><span class="ar">نسخة تعمل · بيانات تجريبية</span></span><br><span class="en">Customer web · branch finder</span><span class="ar">صفحة الزبون · أقرب فرع</span></figcaption>
   </figure>
   <p class="stage-sub"><span class="en">UI designs from the project</span><span class="ar">تصاميم واجهات من المشروع</span></p>
   <figure class="shot rise" style="--i:4">
-    <div class="frame"><img src="assets/lamaa/design-login.jpg" alt="Design of the Lamaa customer app sign-in screen with phone number and SMS code" loading="lazy" decoding="async"></div>
+    <div class="frame"><img src="/assets/lamaa/design-login.jpg" alt="Design of the Lamaa customer app sign-in screen with phone number and SMS code" loading="lazy" decoding="async"></div>
     <figcaption><span class="tag"><span class="en">UI design · sample data</span><span class="ar">تصميم · بيانات تجريبية</span></span><br><span class="en">Customer sign-in (app)</span><span class="ar">تسجيل دخول الزبون (التطبيق)</span></figcaption>
   </figure>
   <figure class="shot rise" style="--i:5">
-    <div class="frame"><img src="assets/lamaa/design-queue.jpg" alt="Design of the Lamaa staff app live queue with wash timers and car notes" loading="lazy" decoding="async"></div>
+    <div class="frame"><img src="/assets/lamaa/design-queue.jpg" alt="Design of the Lamaa staff app live queue with wash timers and car notes" loading="lazy" decoding="async"></div>
     <figcaption><span class="tag"><span class="en">UI design · sample data</span><span class="ar">تصميم · بيانات تجريبية</span></span><br><span class="en">Live queue (staff app)</span><span class="ar">قائمة الدور المباشرة (تطبيق الموظف)</span></figcaption>
   </figure>
   <p class="stage-cap"><span class="en">Top: real screens from the running build, with test data. Bottom: UI designs with sample data.</span><span class="ar">في الأعلى: شاشات حقيقية من النسخة التي تعمل ببيانات تجريبية. في الأسفل: تصاميم واجهات ببيانات تجريبية.</span></p>
@@ -1632,19 +1671,19 @@
 
 <template id="lay-erp">
   <figure class="shot rise" style="--i:0">
-    <div class="frame"><img src="assets/erp/shot-erp-home.jpg" alt="Cloud ERP home screen with a setup checklist and a list of what needs attention: overdue customer and supplier invoices, leave requests and open production orders" loading="lazy" decoding="async"></div>
+    <div class="frame"><img src="/assets/erp/shot-erp-home.jpg" alt="Cloud ERP home screen with a setup checklist and a list of what needs attention: overdue customer and supplier invoices, leave requests and open production orders" loading="lazy" decoding="async"></div>
     <figcaption><span class="tag real"><span class="en">Running build · demo company</span><span class="ar">نسخة تعمل · شركة تجريبية</span></span><br><span class="en">Home · setup checklist and alerts</span><span class="ar">الرئيسية · قائمة الإعداد والتنبيهات</span></figcaption>
   </figure>
   <figure class="shot rise" style="--i:1">
-    <div class="frame"><img src="assets/erp/shot-erp-reports.jpg" alt="Cloud ERP reports page listing trial balance, account statement, income statement, balance sheet, VAT return and ageing reports" loading="lazy" decoding="async"></div>
+    <div class="frame"><img src="/assets/erp/shot-erp-reports.jpg" alt="Cloud ERP reports page listing trial balance, account statement, income statement, balance sheet, VAT return and ageing reports" loading="lazy" decoding="async"></div>
     <figcaption><span class="tag real"><span class="en">Running build · demo company</span><span class="ar">نسخة تعمل · شركة تجريبية</span></span><br><span class="en">Reports · statements and VAT return</span><span class="ar">التقارير · القوائم والإقرار الضريبي</span></figcaption>
   </figure>
   <figure class="shot rise" style="--i:2">
-    <div class="frame"><img src="assets/erp/shot-erp-income.jpg" alt="Cloud ERP income statement with revenue accounts, totals and net profit, with PDF and Excel export" loading="lazy" decoding="async"></div>
+    <div class="frame"><img src="/assets/erp/shot-erp-income.jpg" alt="Cloud ERP income statement with revenue accounts, totals and net profit, with PDF and Excel export" loading="lazy" decoding="async"></div>
     <figcaption><span class="tag real"><span class="en">Running build · demo company</span><span class="ar">نسخة تعمل · شركة تجريبية</span></span><br><span class="en">Income statement · live from the ledger</span><span class="ar">قائمة الدخل · مباشرة من الدفتر</span></figcaption>
   </figure>
   <figure class="shot rise" style="--i:3">
-    <div class="frame"><img src="assets/erp/shot-erp-invoice.jpg" alt="Cloud ERP sales invoice with customer, warehouse, Gregorian and Hijri dates, line items and totals with VAT" loading="lazy" decoding="async"></div>
+    <div class="frame"><img src="/assets/erp/shot-erp-invoice.jpg" alt="Cloud ERP sales invoice with customer, warehouse, Gregorian and Hijri dates, line items and totals with VAT" loading="lazy" decoding="async"></div>
     <figcaption><span class="tag real"><span class="en">Running build · demo company</span><span class="ar">نسخة تعمل · شركة تجريبية</span></span><br><span class="en">Sales invoice · totals with VAT</span><span class="ar">فاتورة مبيعات · الإجماليات مع الضريبة</span></figcaption>
   </figure>
   <p class="stage-cap"><span class="en">Real screens from the running build with a fictitious demo company, shown at phone width. The app also has a desktop layout.</span><span class="ar">شاشات حقيقية من النسخة التي تعمل بشركة تجريبية وهمية، بعرض الجوال. للتطبيق أيضًا تخطيط لسطح المكتب.</span></p>
@@ -1652,35 +1691,35 @@
 
 <template id="lay-kafu">
   <figure class="shot rise" style="--i:0">
-    <div class="frame"><img src="assets/kafu/kafu-signin.jpg" alt="Kafu sign-in screen with the flame mascot and an email code login" loading="lazy" decoding="async"></div>
+    <div class="frame"><img src="/assets/kafu/kafu-signin.jpg" alt="Kafu sign-in screen with the flame mascot and an email code login" loading="lazy" decoding="async"></div>
     <figcaption><span class="tag real"><span class="en">Running build</span><span class="ar">نسخة تعمل</span></span><br><span class="en">Sign in · email code, no password</span><span class="ar">تسجيل الدخول · رمز بالبريد دون كلمة سر</span></figcaption>
   </figure>
   <figure class="shot rise" style="--i:1">
-    <div class="frame"><img src="assets/kafu/kafu-home.jpg" alt="Kafu home screen with the weekly goal ring, day dots, a checked-in-today message and a countdown to the end of the week" loading="lazy" decoding="async"></div>
+    <div class="frame"><img src="/assets/kafu/kafu-home.jpg" alt="Kafu home screen with the weekly goal ring, day dots, a checked-in-today message and a countdown to the end of the week" loading="lazy" decoding="async"></div>
     <figcaption><span class="tag real"><span class="en">Running build</span><span class="ar">نسخة تعمل</span></span><br><span class="en">Home · weekly goal and countdown</span><span class="ar">الرئيسية · الهدف الأسبوعي والعدّ التنازلي</span></figcaption>
   </figure>
   <figure class="shot rise" style="--i:2">
-    <div class="frame"><img src="assets/kafu/kafu-me.jpg" alt="Kafu profile screen with level progress, streaks, points and shortcuts to the flame, stats, records, progress photos, exercises, plate calculator, badges, leagues and recap" loading="lazy" decoding="async"></div>
+    <div class="frame"><img src="/assets/kafu/kafu-me.jpg" alt="Kafu profile screen with level progress, streaks, points and shortcuts to the flame, stats, records, progress photos, exercises, plate calculator, badges, leagues and recap" loading="lazy" decoding="async"></div>
     <figcaption><span class="tag real"><span class="en">Running build</span><span class="ar">نسخة تعمل</span></span><br><span class="en">Me · level, stats and tools</span><span class="ar">أنا · المستوى والإحصاءات والأدوات</span></figcaption>
   </figure>
   <figure class="shot rise" style="--i:3">
-    <div class="frame"><img src="assets/kafu/kafu-flame.jpg" alt="Kafu flame screen showing the mascot at its Spark form and colours that unlock as you level up" loading="lazy" decoding="async"></div>
+    <div class="frame"><img src="/assets/kafu/kafu-flame.jpg" alt="Kafu flame screen showing the mascot at its Spark form and colours that unlock as you level up" loading="lazy" decoding="async"></div>
     <figcaption><span class="tag real"><span class="en">Running build</span><span class="ar">نسخة تعمل</span></span><br><span class="en">My flame · grows with your level</span><span class="ar">لهبي · ينمو مع مستواك</span></figcaption>
   </figure>
   <figure class="shot rise" style="--i:4">
-    <div class="frame"><img src="assets/kafu/kafu-learn.jpg" alt="Kafu exercise library with a beginner path, search and muscle-group filters" loading="lazy" decoding="async"></div>
+    <div class="frame"><img src="/assets/kafu/kafu-learn.jpg" alt="Kafu exercise library with a beginner path, search and muscle-group filters" loading="lazy" decoding="async"></div>
     <figcaption><span class="tag real"><span class="en">Running build</span><span class="ar">نسخة تعمل</span></span><br><span class="en">Learn the exercises · library</span><span class="ar">تعلّم التمارين · المكتبة</span></figcaption>
   </figure>
   <figure class="shot rise" style="--i:5">
-    <div class="frame"><img src="assets/kafu/kafu-guide.jpg" alt="Kafu bench press guide with an animated figure that can be viewed from the side, front, behind and above" loading="lazy" decoding="async"></div>
+    <div class="frame"><img src="/assets/kafu/kafu-guide.jpg" alt="Kafu bench press guide with an animated figure that can be viewed from the side, front, behind and above" loading="lazy" decoding="async"></div>
     <figcaption><span class="tag real"><span class="en">Running build</span><span class="ar">نسخة تعمل</span></span><br><span class="en">Exercise guide · animated form</span><span class="ar">دليل التمرين · أداء متحرك</span></figcaption>
   </figure>
   <figure class="shot rise" style="--i:6">
-    <div class="frame"><img src="assets/kafu/kafu-muscles.jpg" alt="Kafu muscles-worked diagram highlighting chest and shoulders for the bench press, with a front and back toggle" loading="lazy" decoding="async"></div>
+    <div class="frame"><img src="/assets/kafu/kafu-muscles.jpg" alt="Kafu muscles-worked diagram highlighting chest and shoulders for the bench press, with a front and back toggle" loading="lazy" decoding="async"></div>
     <figcaption><span class="tag real"><span class="en">Running build</span><span class="ar">نسخة تعمل</span></span><br><span class="en">Muscles worked · front and back</span><span class="ar">العضلات العاملة · أمام وخلف</span></figcaption>
   </figure>
   <figure class="shot rise" style="--i:7">
-    <div class="frame"><img src="assets/kafu/kafu-plates.jpg" alt="Kafu plate calculator showing how to load a 60 kilogram bar with a pair of 20 kilogram plates per side" loading="lazy" decoding="async"></div>
+    <div class="frame"><img src="/assets/kafu/kafu-plates.jpg" alt="Kafu plate calculator showing how to load a 60 kilogram bar with a pair of 20 kilogram plates per side" loading="lazy" decoding="async"></div>
     <figcaption><span class="tag real"><span class="en">Running build</span><span class="ar">نسخة تعمل</span></span><br><span class="en">Plate calculator · kg and lb</span><span class="ar">حاسبة الأقراص · كجم وباوند</span></figcaption>
   </figure>
   <p class="stage-cap"><span class="en">Real screens captured from the running app on an iPhone simulator, with my own test account. Crew and bet screens need other people, so they are not shown here.</span><span class="ar">شاشات حقيقية من التطبيق وهو يعمل على محاكي iPhone بحسابي التجريبي. شاشات الفرق والرهانات تحتاج مستخدمين آخرين فلم أعرضها هنا.</span></p>
@@ -1688,19 +1727,19 @@
 
 <template id="lay-xshot">
   <figure class="win rise" style="--i:0">
-    <img src="assets/xshot/editor.png" alt="xshot editor showing a sample image with a red arrow, a highlight box and pixelated text, with colour, size, undo, Copy and Save controls" loading="lazy" decoding="async">
+    <img src="/assets/xshot/editor.png" alt="xshot editor showing a sample image with a red arrow, a highlight box and pixelated text, with colour, size, undo, Copy and Save controls" loading="lazy" decoding="async">
     <figcaption><span class="tag real"><span class="en">Running build</span><span class="ar">نسخة تعمل</span></span><br><span class="en">Editor · arrow, box, text, pixelate</span><span class="ar">المحرر · سهم، مربع، نص، تمويه</span></figcaption>
   </figure>
   <figure class="win rise" style="--i:1">
-    <img src="assets/xshot/shortcuts.png" alt="xshot shortcuts screen listing capture an area, capture a window, capture the screen and copy text" loading="lazy" decoding="async">
+    <img src="/assets/xshot/shortcuts.png" alt="xshot shortcuts screen listing capture an area, capture a window, capture the screen and copy text" loading="lazy" decoding="async">
     <figcaption><span class="tag real"><span class="en">Running build</span><span class="ar">نسخة تعمل</span></span><br><span class="en">Four shortcuts · area, window, screen, text</span><span class="ar">أربعة اختصارات · منطقة، نافذة، شاشة، نص</span></figcaption>
   </figure>
   <figure class="win rise" style="--i:2">
-    <img src="assets/xshot/settings.png" alt="xshot settings with launch at login, copy to clipboard, save to folder, thumbnail and sound options" loading="lazy" decoding="async">
+    <img src="/assets/xshot/settings.png" alt="xshot settings with launch at login, copy to clipboard, save to folder, thumbnail and sound options" loading="lazy" decoding="async">
     <figcaption><span class="tag real"><span class="en">Running build</span><span class="ar">نسخة تعمل</span></span><br><span class="en">Settings · what happens after a capture</span><span class="ar">الإعدادات · ما يحدث بعد اللقطة</span></figcaption>
   </figure>
   <figure class="win rise" style="--i:3">
-    <img src="assets/xshot/welcome.png" alt="xshot welcome screen with the app icon and a note that it never connects to the internet" loading="lazy" decoding="async">
+    <img src="/assets/xshot/welcome.png" alt="xshot welcome screen with the app icon and a note that it never connects to the internet" loading="lazy" decoding="async">
     <figcaption><span class="tag real"><span class="en">Running build</span><span class="ar">نسخة تعمل</span></span><br><span class="en">First run · guided setup</span><span class="ar">أول تشغيل · إعداد موجّه</span></figcaption>
   </figure>
   <p class="stage-cap"><span class="en">Real windows captured from the app’s test build, using a sample image I made. The macOS capture overlay can’t be photographed by another app, so it isn’t shown.</span><span class="ar">نوافذ حقيقية من نسخة الاختبار للتطبيق باستخدام صورة تجريبية صنعتها. طبقة الالتقاط في macOS لا يمكن لتطبيق آخر تصويرها، لذلك لم أعرضها.</span></p>
@@ -1708,19 +1747,19 @@
 
 <template id="lay-coffee">
   <figure class="shot rise" style="--i:0">
-    <div class="frame"><img src="assets/coffee/home-ar-dark.jpg" alt="Coffee shop website home page in Arabic, dark theme, with headline, menu and branch buttons, city chips and key numbers" loading="lazy" decoding="async"></div>
+    <div class="frame"><img src="/assets/coffee/home-ar-dark.jpg" alt="Coffee shop website home page in Arabic, dark theme, with headline, menu and branch buttons, city chips and key numbers" loading="lazy" decoding="async"></div>
     <figcaption><span class="tag real"><span class="en">Running build</span><span class="ar">نسخة تعمل</span></span><br><span class="en">Home · Arabic, dark</span><span class="ar">الرئيسية · عربي، داكن</span></figcaption>
   </figure>
   <figure class="shot rise" style="--i:1">
-    <div class="frame"><img src="assets/coffee/home-en-light.jpg" alt="Coffee shop website home page in English, light theme, with the same content flipped to left-to-right" loading="lazy" decoding="async"></div>
+    <div class="frame"><img src="/assets/coffee/home-en-light.jpg" alt="Coffee shop website home page in English, light theme, with the same content flipped to left-to-right" loading="lazy" decoding="async"></div>
     <figcaption><span class="tag real"><span class="en">Running build</span><span class="ar">نسخة تعمل</span></span><br><span class="en">Home · English, light</span><span class="ar">الرئيسية · إنجليزي، فاتح</span></figcaption>
   </figure>
   <figure class="shot rise" style="--i:2">
-    <div class="frame"><img src="assets/coffee/menu-categories.jpg" alt="Menu page in Arabic with six category cards and a sticky category switcher and search" loading="lazy" decoding="async"></div>
+    <div class="frame"><img src="/assets/coffee/menu-categories.jpg" alt="Menu page in Arabic with six category cards and a sticky category switcher and search" loading="lazy" decoding="async"></div>
     <figcaption><span class="tag real"><span class="en">Running build</span><span class="ar">نسخة تعمل</span></span><br><span class="en">Menu · categories and search</span><span class="ar">القائمة · الأقسام والبحث</span></figcaption>
   </figure>
   <figure class="shot rise" style="--i:3">
-    <div class="frame"><img src="assets/coffee/menu-prices.jpg" alt="Menu list in Arabic with each drink name in both languages, calories and price in riyals, and size chips" loading="lazy" decoding="async"></div>
+    <div class="frame"><img src="/assets/coffee/menu-prices.jpg" alt="Menu list in Arabic with each drink name in both languages, calories and price in riyals, and size chips" loading="lazy" decoding="async"></div>
     <figcaption><span class="tag real"><span class="en">Running build</span><span class="ar">نسخة تعمل</span></span><br><span class="en">Menu · prices, calories, sizes</span><span class="ar">القائمة · الأسعار والسعرات والأحجام</span></figcaption>
   </figure>
   <p class="stage-cap"><span class="en">Real screens from the running site at phone width. The brand name and branch data are made up for this concept; the code and design are mine.</span><span class="ar">شاشات حقيقية من الموقع وهو يعمل بعرض الجوال. اسم العلامة وبيانات الفروع مختلقة لهذا المشروع المقترح؛ أما الكود والتصميم فمن عملي.</span></p>
@@ -1876,17 +1915,13 @@
     var card = track.firstElementChild, step = card.offsetWidth + (parseFloat(getComputedStyle(track).columnGap) || 0);
     var at = Math.round(Math.abs(track.scrollLeft) / step);
     d.classList.add('settled');
-    d.lang = ar ? 'ar' : 'en'; d.dir = ar ? 'rtl' : 'ltr';
+    setPageLang(ar ? 'ar' : 'en');
     track.style.scrollBehavior = 'auto';
     track.scrollLeft = (ar ? -1 : 1) * at * step;
     track.style.scrollBehavior = '';
     updateBar(); waterline();
     if (anchor) scrollTo({ top: scrollY + anchor.getBoundingClientRect().top - was, behavior: 'instant' });
     try { localStorage.setItem('lang', d.lang); } catch (e) {}
-    try {
-      var u = new URL(location.href);
-      if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }
-    } catch (e) {}
   }
   /* One screen, two languages: drag, tap or use the arrow keys */
   (function () {
@@ -1977,7 +2012,7 @@
   /* ---------- Project pages ---------- */
   var P = {
     lamaa: {
-      n: '01', tone: 'var(--tone-gold)', icon: 'assets/lamaa/lamaa-icon.svg',
+      n: '01', tone: 'var(--tone-gold)', icon: '/assets/lamaa/lamaa-icon.svg',
       title: { en: 'Lamaa', ar: 'لمعة' }, alt: { en: 'لمعة', ar: 'Lamaa' },
       one: { en: 'A loyalty-points platform for a multi-branch car wash in Saudi Arabia: staff scan a QR sticker, customers earn and redeem points, owners see every number.', ar: 'منصة نقاط ولاء لمغسلة سيارات متعددة الفروع في السعودية: الموظف يمسح ستيكر QR، والزبون يجمع النقاط ويصرفها، والمالك يرى كل الأرقام.' },
       meta: [
@@ -2045,7 +2080,7 @@
       stack: ['Python 3.12', 'FastAPI', 'Claude API', 'BM25', 'Embeddings', 'Next.js', 'Tailwind', 'PWA']
     },
     erp: {
-      n: '03', tone: 'var(--tone-iznik)', icon: 'assets/erp/erp-icon.svg',
+      n: '03', tone: 'var(--tone-iznik)', icon: '/assets/erp/erp-icon.svg',
       title: { en: 'Cloud ERP', ar: 'نظام ERP سحابي' }, alt: { en: 'نظام سحابي', ar: 'Cloud ERP' },
       one: { en: 'A multi-tenant ERP for Saudi businesses: accounting, sales, purchases, inventory, POS, CRM, payroll, manufacturing and projects in one system, bilingual from day one.', ar: 'نظام ERP متعدد العملاء للمنشآت السعودية: محاسبة ومبيعات ومشتريات ومخزون ونقاط بيع وCRM ورواتب وتصنيع ومشاريع في نظام واحد، بالعربية والإنجليزية من اليوم الأول.' },
       meta: [
@@ -2131,7 +2166,7 @@
       stack: ['React Native', 'Expo', 'Expo Router', 'TypeScript', 'Reanimated', 'SVG', 'Supabase', 'Postgres', 'Edge Functions', 'Sightengine', 'EAS']
     },
     xshot: {
-      n: '05', tone: 'var(--tone-iznik)', icon: 'assets/xshot/xshot-icon.png',
+      n: '05', tone: 'var(--tone-iznik)', icon: '/assets/xshot/xshot-icon.png',
       title: { en: 'xshot', ar: 'xshot' }, alt: { en: 'Screenshot tool for Mac', ar: 'أداة لقطات شاشة لماك' },
       one: { en: 'A fast, private screenshot tool that lives in the Mac menu bar: capture, annotate, and copy text out of anything on screen.', ar: 'أداة لقطات شاشة سريعة وخاصة تعيش في شريط قوائم الماك: التقط، علّق، وانسخ النص من أي شيء على الشاشة.' },
       meta: [
@@ -2283,7 +2318,7 @@
       d.classList.add('modal-open');
     }
     current = id;
-    document.title = P[id].title.en + ' — Mohamad Dersani';
+    document.title = P[id].title[d.lang] + (d.lang === 'ar' ? ' — محمد الدرساني' : ' — Mohamad Dersani');
   }
   function closeCase() {
     if (!dlg.open || closing) return;
@@ -2292,7 +2327,7 @@
     setTimeout(function () {
       dlg.close(); dlg.classList.remove('closing'); closing = false;
       d.classList.remove('modal-open');
-      document.title = 'Mohamad Dersani — Frontend Developer';
+      document.title = pageTitle();
       if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
     }, reduce ? 0 : 280);
   }
