@@ -276,9 +276,10 @@
     --tone-brick: #b0563f;
     --tone-gold: #a8842c;
     --ok: #3ccf8e;
-    --cream: #06181d;
-    --cream-fg: #06181d;
-    --cream-soft: #20343c;
+    --talk-bg: #0f3f5c;
+    --talk-fg: #f7f4ec;
+    --talk-soft: #bcd3dd;
+    --talk-line: #ffffff2e;
     --gutter: clamp(1rem, 3vw, 2.5rem);
     --max: 1240px;
     --ease: cubic-bezier(.2, .7, .1, 1);
@@ -744,35 +745,37 @@
   .langs { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px 36px; color: var(--fg-soft); font-size: 15px; }
   .langs b { color: var(--fg); font-weight: 500; }
 
-  /* ---------- Contact band ---------- */
-  .contact-band {
-    color: var(--cream-fg); padding-block: clamp(80px, 11vw, 140px);
-    background:
-      radial-gradient(60% 80% at 10% 20%, #a8dfe0, transparent 70%),
-      radial-gradient(50% 70% at 90% 30%, #ffd3a6, transparent 70%),
-      radial-gradient(60% 80% at 60% 100%, #bfe3f5, transparent 70%),
-      #f4ead6;
-    background-size: 140% 140%;
-    animation: aurora 18s ease-in-out infinite alternate;
+  /* ---------- Contact ---------- */
+  .contact-band { position: relative; margin-top: 28px; padding-block: clamp(72px, 9vw, 120px) 36px; background: var(--talk-bg); color: var(--talk-fg); }
+  .contact-band::before {
+    content: ""; position: absolute; inset: -27px 0 auto; height: 28px; background: var(--talk-bg); pointer-events: none;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='28' viewBox='0 0 240 28'%3E%3Cpath d='M0 14C40 14 40 4 80 4s40 16 80 16 40-6 80-6v14H0z'/%3E%3C/svg%3E") 0 0 / 240px 28px repeat-x;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='28' viewBox='0 0 240 28'%3E%3Cpath d='M0 14C40 14 40 4 80 4s40 16 80 16 40-6 80-6v14H0z'/%3E%3C/svg%3E") 0 0 / 240px 28px repeat-x;
+    animation: talk-wave 14s linear infinite;
   }
-  @keyframes aurora { 0% { background-position: 0% 0%; } 100% { background-position: 100% 100%; } }
-  .contact-band h2 { font-size: clamp(40px, 6.4vw, 84px); font-weight: 400; line-height: 1.08; letter-spacing: -.02em; margin-bottom: 56px; max-width: 16ch; }
-  html[lang="ar"] .contact-band h2 { letter-spacing: 0; line-height: 1.25; }
-  .crow { display: grid; grid-template-columns: 220px 1fr auto; gap: 24px; align-items: center; padding: 18px 0; border-top: 1px solid #00000018; }
-  .crow:last-child { border-bottom: 1px solid #00000018; }
-  .crow .k { color: var(--cream-soft); font-size: 14px; }
-  .crow .v { font-size: clamp(17px, 2vw, 22px); direction: ltr; text-align: start; }
-  html[dir="rtl"] .crow .v { text-align: right; }
-  .crow .v a { background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px; transition: background-size .35s var(--ease); }
-  .crow .v a:hover { background-size: 100% 1px; }
-  .crow .acts { display: flex; gap: 8px; }
-  .pill { font-size: 13.5px; padding: 7px 16px; border-radius: 999px; border: 1px solid #00000024; transition: background-color .2s var(--ease), scale .15s var(--ease); white-space: nowrap; }
-  .pill:hover { background: #0000000c; }
-  .pill:active { scale: .95; }
-  .pill.dark { background: #0b1c26; color: #eef4f5; border-color: #0b1c26; }
-  .pill.dark:hover { background: #333; }
-  .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 64px; color: var(--cream-soft); font-size: 13.5px; }
-
+  @keyframes talk-wave { to { -webkit-mask-position: 240px 0; mask-position: 240px 0; } }
+  .talk-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 56px 80px; align-items: end; }
+  .contact-band h2 { font-size: clamp(56px, 9vw, 120px); font-weight: 400; line-height: 1; letter-spacing: -.03em; }
+  html[lang="ar"] .contact-band h2 { letter-spacing: 0; line-height: 1.3; }
+  .talk-lead { margin-top: 24px; font-size: clamp(17px, 1.6vw, 20px); color: var(--talk-soft); max-width: 44ch; text-wrap: balance; }
+  .talk-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+  .talk-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 60px; padding: 14px 30px; border-radius: 999px;
+    border: 1px solid var(--talk-line); font-size: 18px; font-weight: 500; transition: background-color .2s var(--ease), border-color .2s var(--ease), scale .15s var(--ease);
+  }
+  .talk-btn svg { width: 22px; height: 22px; flex: none; }
+  .talk-btn:hover { border-color: var(--talk-fg); }
+  .talk-btn:active { scale: .97; }
+  .talk-btn.main { background: var(--talk-fg); border-color: var(--talk-fg); color: var(--talk-bg); }
+  .talk-btn.main:hover { background: #fff; }
+  .contact-band :is(a, button):focus-visible { outline: 2px solid var(--talk-fg); outline-offset: 4px; }
+  .talk-list { display: grid; gap: 18px; }
+  .talk-list dt { font-size: 14px; color: var(--talk-soft); }
+  .talk-list dd { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 18px; font-size: 17px; }
+  .talk-list :is(a, button) { display: inline-block; padding-block: 5px; text-decoration: underline; text-decoration-color: var(--talk-line); text-underline-offset: 5px; transition: text-decoration-color .2s var(--ease); }
+  .talk-list :is(a, button):hover { text-decoration-color: currentColor; }
+  .talk-list button { color: var(--talk-soft); font-size: 15px; }
+  .foot { display: flex; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; margin-top: clamp(56px, 7vw, 88px); padding-top: 24px; border-top: 1px solid var(--talk-line); color: var(--talk-soft); font-size: 13.5px; }
 
   /* ---------- Clickable projects ---------- */
   .wcard { cursor: pointer; }
@@ -1056,7 +1059,8 @@
     .list .ds, .list .role { display: none; }
     .more { grid-template-columns: 1fr; padding-inline-start: 0; }
     .more > span { display: none; }
-    .crow { grid-template-columns: 1fr; gap: 6px; }
+    .talk-grid { grid-template-columns: 1fr; }
+    .talk-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
     .links a { display: none; }
     .visual { height: 280px; }
     .hero { --land-w: min(92vw, 56svh); padding-block: 100px 32px; }
@@ -1065,6 +1069,7 @@
     .launch .hull { padding-inline: 24px 26px; }
     .hero .cta-row { gap: 12px 18px; } .hero .hero-meta { gap: 14px; }
   }
+  @media (max-width: 560px) { .talk-cta { flex-direction: column; } .talk-btn { padding-inline: 16px; font-size: 17px; } }
   @media (max-width: 420px) {
     .kafu { flex-direction: column; align-items: stretch; }
     .ring { margin-inline: auto; width: 96px; height: 96px; }
@@ -1080,11 +1085,12 @@
   }
 
   @media print {
-    .site-header, .menu, .controls, .flip-sec, .hero::before, .acts, .ist, .launch { display: none !important; }
+    .site-header, .menu, .controls, .flip-sec, .hero::before, .talk-cta, .talk-list button, .contact-band::before, .ist, .launch { display: none !important; }
     .hero { min-height: auto; padding-block: 20px; }
     .js [data-reveal], .js .word { opacity: 1 !important; translate: none !important; filter: none !important; }
     .track { flex-wrap: wrap; overflow: visible; padding-inline: var(--gutter); }
     details .more { display: grid; }
+    .contact-band, .contact-band :is(dt, .talk-lead, .foot) { background: none; color: #000; }
   }
 </style>
 </head>
@@ -1550,37 +1556,21 @@
 <!-- ===== CONTACT ===== -->
 <section class="contact-band" id="contact">
   <div class="wrap">
-    <h2 data-reveal><span class="en">Building something? Let's talk.</span><span class="ar">تبني شيئًا جديدًا؟ لنتحدث.</span></h2>
-
-    <div data-reveal>
-      <div class="crow">
-        <span class="k"><span class="en">Email</span><span class="ar">البريد</span></span>
-        <span class="v"><a href="mailto:mohammaddarsani@gmail.com">mohammaddarsani@gmail.com</a></span>
-        <span class="acts"><button class="pill" type="button" data-copy="mohammaddarsani@gmail.com"><span class="en">Copy</span><span class="ar">نسخ</span></button></span>
+    <div class="talk-grid">
+      <div data-reveal>
+        <h2><span class="en">Let's talk.</span><span class="ar">لنتحدث.</span></h2>
+        <p class="talk-lead"><span class="en">Have a role or a project in mind? Send me a message on WhatsApp, or write me an email.</span><span class="ar">لديك فرصة عمل أو مشروع؟ راسلني عبر واتساب أو البريد.</span></p>
+        <div class="talk-cta">
+          <a class="talk-btn main" href="https://wa.me/966561504054" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4A8.2 8.2 0 1 1 8.300 19z"/><path d="M9.200 8.600c-.3 3.200 2.900 6.400 6.200 6.200l.6-1.700-2-1-.9.9a5 5 0 0 1-2-2l.9-.9-1-2z"/></svg><span class="en">Message me on WhatsApp</span><span class="ar">راسلني عبر واتساب</span></a>
+          <a class="talk-btn" href="mailto:mohammaddarsani@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.500" width="18" height="13" rx="2.500"/><path d="M4 7.500l8 6 8-6"/></svg><span class="en">Send an email</span><span class="ar">أرسل بريدًا</span></a>
+        </div>
       </div>
-      <div class="crow">
-        <span class="k"><span class="en">Phone</span><span class="ar">الجوال</span></span>
-        <span class="v"><a href="tel:+966561504054">+966 56 150 4054</a></span>
-        <span class="acts"><a class="pill" href="https://wa.me/966561504054" target="_blank" rel="noopener">WhatsApp</a></span>
-      </div>
-      <div class="crow">
-        <span class="k">GitHub</span>
-        <span class="v"><a href="https://github.com/2xvx" target="_blank" rel="noopener">github.com/2xvx</a></span>
-        <span class="acts"></span>
-      </div>
-      <div class="crow">
-        <span class="k">LinkedIn</span>
-        <span class="v"><a href="https://www.linkedin.com/in/mohamad-dersani" target="_blank" rel="noopener">linkedin.com/in/mohamad-dersani</a></span>
-        <span class="acts"></span>
-      </div>
-      <div class="crow">
-        <span class="k"><span class="en">CV</span><span class="ar">السيرة الذاتية</span></span>
-        <span class="v"><span class="en">PDF · 1 page</span><span class="ar">PDF · صفحة واحدة</span></span>
-        <span class="acts">
-          <a class="pill dark" href="/Mohamad_Dersani_CV.pdf" download><span class="en">Download</span><span class="ar">تنزيل</span></a>
-          <a class="pill" href="/Mohamad_Dersani_CV.pdf" target="_blank" rel="noopener"><span class="en">View</span><span class="ar">عرض</span></a>
-        </span>
-      </div>
+      <dl class="talk-list" data-reveal style="--d:1">
+        <div><dt><span class="en">Email</span><span class="ar">البريد</span></dt><dd><a href="mailto:mohammaddarsani@gmail.com" dir="ltr">mohammaddarsani@gmail.com</a><button type="button" data-copy="mohammaddarsani@gmail.com"><span class="en">Copy</span><span class="ar">نسخ</span></button></dd></div>
+        <div><dt><span class="en">Phone</span><span class="ar">الجوال</span></dt><dd><a href="tel:+966561504054" dir="ltr">+966 56 150 4054</a></dd></div>
+        <div><dt><span class="en">CV</span><span class="ar">السيرة الذاتية</span></dt><dd><a href="/Mohamad_Dersani_CV.pdf" download><span class="en">Download PDF</span><span class="ar">تنزيل PDF</span></a><a href="/Mohamad_Dersani_CV.pdf" target="_blank" rel="noopener"><span class="en">View</span><span class="ar">عرض</span></a></dd></div>
+        <div><dt><span class="en">Profiles</span><span class="ar">الحسابات</span></dt><dd><a href="https://www.linkedin.com/in/mohamad-dersani" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/2xvx" target="_blank" rel="noopener">GitHub</a></dd></div>
+      </dl>
     </div>
 
     <div class="foot">
