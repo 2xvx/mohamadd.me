@@ -280,6 +280,13 @@
     --talk-fg: #f7f4ec;
     --talk-soft: #bcd3dd;
     --talk-line: #ffffff2e;
+    --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='28' viewBox='0 0 240 28'%3E%3Cpath d='M0 14C40 14 40 4 80 4s40 16 80 16 40-6 80-6v14H0z'/%3E%3C/svg%3E") 0 0 / 240px 28px repeat-x;
+    --route-bg: #d3e8ea;
+    --route-line: #12476b;
+    --route-soft: #35566a;
+    --route-hull: #12476b;
+    --route-deck: #ffffff;
+    --route-funnel: #e0ae3e;
     --gutter: clamp(1rem, 3vw, 2.5rem);
     --max: 1240px;
     --ease: cubic-bezier(.2, .7, .1, 1);
@@ -293,6 +300,13 @@
     --ist-bridge-speed: 2.4s;
     --ist-arrive: 5s;
     --ist-parallax: 1;
+  }
+
+  [data-theme="dark"] {
+    --route-bg: #0d2a3a;
+    --route-line: #8fd0da;
+    --route-soft: #b4cdd6;
+    --route-hull: #2f7f9c;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -559,9 +573,9 @@
   /* ---------- Section heads ---------- */
   section { scroll-margin-top: 80px; }
   .block { padding-block: clamp(80px, 11vw, 140px); }
-  .head { display: grid; grid-template-columns: 220px 1fr; gap: 32px; margin-bottom: 56px; align-items: baseline; }
-  .head h2 { font-size: clamp(28px, 3.6vw, 44px); font-weight: 400; line-height: 1.2; letter-spacing: -.01em; max-width: 22ch; }
-  html[lang="ar"] .head h2 { letter-spacing: 0; }
+  .head { margin-bottom: clamp(32px, 4vw, 52px); }
+  .head h2 { font-size: clamp(32px, 4.6vw, 60px); font-weight: 400; line-height: 1.12; letter-spacing: -.02em; max-width: 18ch; text-wrap: balance; }
+  html[lang="ar"] .head h2 { letter-spacing: 0; line-height: 1.35; }
 
   /* ---------- Work carousel ---------- */
   .work { padding-block: 40px clamp(80px, 10vw, 120px); }
@@ -580,7 +594,7 @@
   }
   .wcard:hover { translate: 0 -4px; border-color: color-mix(in srgb, var(--tone) 60%, var(--line)); }
   .visual {
-    position: relative; height: 320px; display: grid; place-items: center; overflow: hidden;
+    position: relative; height: 360px; display: grid; place-items: center; overflow: hidden;
     background:
       radial-gradient(120% 90% at 85% 0%, color-mix(in srgb, var(--tone) 55%, transparent), transparent 70%),
       linear-gradient(160deg, color-mix(in srgb, var(--tone) 30%, var(--card)), var(--card));
@@ -608,6 +622,31 @@
   html[dir="rtl"] .arrow svg { rotate: 180deg; }
   .progress { flex: 1; height: 2px; background: var(--line); position: relative; border-radius: 2px; overflow: hidden; }
   .progress i { position: absolute; inset-block: 0; inset-inline-start: 0; width: var(--p, 20%); background: var(--grad); transition: width .3s var(--ease); }
+
+  /* Wide screens show every project at once; small ones swipe */
+  @media (min-width: 861px) {
+    .track { display: grid; grid-template-columns: repeat(12, 1fr); overflow: visible; padding-block: 0; }
+    .wcard { grid-column: span 6; }
+    .wcard:first-child { grid-column: span 12; }
+    .wbody { flex: 1; display: flex; flex-direction: column; }
+    .wbody .open-link { margin-top: auto; padding-top: 18px; width: fit-content; }
+    .controls { display: none; }
+  }
+  @media (min-width: 1100px) {
+    .wcard, .wcard:first-child { grid-column: span 5; }
+    .wcard.wide, .wcard.wide:first-child { grid-column: span 7; }
+    .wcard.third { grid-column: span 4; }
+  }
+  .earlier { margin-top: clamp(48px, 6vw, 72px); }
+  .earlier > h3 { font-size: 21px; font-weight: 500; margin-bottom: 18px; }
+
+  /* Real screens standing in the card */
+  .screens { display: flex; justify-content: center; align-items: flex-start; gap: clamp(10px, 1.6vw, 22px); position: absolute; inset: 36px 0 0; }
+  .screens img { display: block; width: clamp(92px, 27%, 168px); height: auto; border-radius: 18px; border: 3px solid #14171b; box-shadow: 0 18px 40px -18px #000000a6; transition: translate .6s var(--ease); }
+  .screens img:nth-child(odd) { translate: 0 26px; }
+  .screens.two img { width: clamp(112px, 37%, 168px); }
+  .wcard:hover .screens img { translate: 0 8px; }
+  .wcard:hover .screens img:nth-child(odd) { translate: 0 14px; }
 
   /* ---------- Mock UIs (inside .visual) ---------- */
   .panel {
@@ -642,37 +681,6 @@
   .balanced b { color: #7fe3b4; font-weight: 500; }
   [data-theme="light"] .balanced b { color: #10734a; }
 
-  /* Kafu — weekly ring + crew */
-  .kafu { display: flex; align-items: center; gap: 22px; }
-  .ring { width: 112px; height: 112px; flex: none; position: relative; }
-  .ring svg { width: 100%; height: 100%; rotate: -90deg; }
-  .ring circle { fill: none; stroke-width: 10; }
-  .ring .bgc { stroke: #ffffff1f; }
-  [data-theme="light"] .ring .bgc { stroke: #0000001a; }
-  .ring .fg { stroke: #7fe3b4; stroke-linecap: round; stroke-dasharray: 289; stroke-dashoffset: 289; animation: ring-fill 1.6s var(--ease) .3s forwards; }
-  [data-theme="light"] .ring .fg { stroke: #17786a; }
-  @keyframes ring-fill { to { stroke-dashoffset: var(--off, 58); } }
-  .ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 22px; font-weight: 500; }
-  .crew { display: grid; gap: 8px; flex: 1; }
-  .mate { display: flex; align-items: center; gap: 10px; font-size: 13.5px; animation: entry-in .5s var(--ease) both; animation-delay: calc(var(--i) * 220ms + 600ms); }
-  .av { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 600; color: #fff; flex: none; }
-  .mate em { margin-inline-start: auto; font-style: normal; font-size: 12px; opacity: .75; }
-
-  /* Coffee shop — map with pins */
-  .map {
-    position: relative; width: min(86%, 440px); height: 230px; border-radius: 14px; overflow: hidden;
-    background: #ffffff0d; border: 1px solid #ffffff1a;
-    background-image: linear-gradient(#ffffff0d 1px, transparent 1px), linear-gradient(90deg, #ffffff0d 1px, transparent 1px);
-    background-size: 28px 28px;
-  }
-  [data-theme="light"] .map { background-color: #ffffffa0; border-color: #0000001a; background-image: linear-gradient(#0000000a 1px, transparent 1px), linear-gradient(90deg, #0000000a 1px, transparent 1px); }
-  .map svg.coast { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .pin { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #f0c27a; translate: -50% -50%; animation: chip-in .5s var(--ease) both; animation-delay: calc(var(--i) * 90ms + 200ms); }
-  .pin::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid #f0c27a; opacity: 0; animation: ping 2.6s var(--ease) infinite; animation-delay: calc(var(--i) * 300ms + 1.2s); }
-  @keyframes chip-in { from { opacity: 0; scale: 0; } }
-  @keyframes ping { 0% { opacity: .9; scale: .6; } 80%, 100% { opacity: 0; scale: 2.2; } }
-  .map .legend { position: absolute; inset-inline-start: 14px; inset-block-end: 12px; font-size: 13px; background: #110f0dcc; color: #f5efe6; padding: 5px 12px; border-radius: 999px; }
-
   /* Flex — XP + level */
   .xp-bar { height: 10px; border-radius: 999px; background: #ffffff1a; overflow: hidden; margin: 6px 0 16px; }
   [data-theme="light"] .xp-bar { background: #0000001a; }
@@ -685,43 +693,57 @@
   .lvl { position: absolute; inset-block-start: 22px; inset-inline-end: 22px; font-size: 12.5px; padding: 6px 12px; border-radius: 999px; background: #f5d06b; color: #2a1d05; font-weight: 600; animation: stamp-in .5s var(--ease) 2.2s both; }
 
   /* ---------- About ---------- */
-  .about-text { font-size: clamp(22px, 2.6vw, 32px); line-height: 1.45; font-weight: 400; max-width: 30ch; }
-  .about-grid { display: grid; grid-template-columns: 220px 1fr; gap: 32px; }
-  .about-more { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 40px; color: var(--fg-soft); max-width: 820px; }
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 64px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-  .stat { background: var(--bg); padding: 26px 22px; transition: background-color .4s var(--ease); }
-  .stat b { display: block; font-size: clamp(30px, 3.4vw, 42px); font-weight: 300; width: fit-content; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1.1; font-variant-numeric: tabular-nums; }
-  .stat b { direction: ltr; unicode-bidi: isolate; }
-  html[dir="rtl"] .stat b { text-align: right; }
-  .stat span { font-size: 13.5px; color: var(--fg-soft); }
+  #about { padding-top: clamp(24px, 4vw, 56px); }
+  .about-text { font-size: clamp(28px, 3.7vw, 48px); line-height: 1.22; font-weight: 400; letter-spacing: -.015em; text-wrap: balance; }
+  html[lang="ar"] .about-text { letter-spacing: 0; line-height: 1.45; }
+  .about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: start; }
+  .about-more { display: grid; gap: 20px; color: var(--fg-soft); font-size: 17px; line-height: 1.7; }
+  .proof b { display: block; font-size: clamp(48px, 5.6vw, 76px); font-weight: 300; width: fit-content; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .proof b { direction: ltr; unicode-bidi: isolate; }
+  html[dir="rtl"] .proof b { text-align: right; }
 
   /* ---------- Approach ---------- */
-  .principles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 48px 56px; }
+  .principles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 56px clamp(32px, 6vw, 88px); }
   .principle { border-top: 1px solid var(--line); padding-top: 22px; }
-  .principle .n { font-size: 13px; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .proof { margin-bottom: 18px; }
+  .proof span { font-size: 14px; color: var(--fg-soft); }
   .principle h3 { font-size: 21px; font-weight: 500; margin: 8px 0 8px; }
   .principle p { color: var(--fg-soft); font-size: 15.5px; max-width: 46ch; }
 
-  /* ---------- Experience ---------- */
-  .tl { border-top: 1px solid var(--line); }
-  .tl-row { display: grid; grid-template-columns: 220px 1fr 1fr; gap: 32px; padding: 26px 0; border-bottom: 1px solid var(--line); }
-  .tl-row .when { color: var(--fg-soft); font-size: 14.5px; font-variant-numeric: tabular-nums; }
-  .tl-row h3 { font-size: 19px; font-weight: 500; }
-  .tl-row .where { color: var(--fg-soft); font-size: 14.5px; }
-  .tl-row ul { color: var(--fg-soft); font-size: 14.5px; padding-inline-start: 18px; }
-  .tl-row li + li { margin-top: 6px; }
+  /* ---------- Experience: the sea route ---------- */
+  .route-band { position: relative; margin-block: 28px clamp(80px, 11vw, 140px); padding-block: clamp(56px, 7vw, 96px); background: var(--route-bg); transition: background-color .4s var(--ease); }
+  .route-band::before, .route-band::after { content: ""; position: absolute; inset: -27px 0 auto; height: 28px; background: inherit; pointer-events: none; -webkit-mask: var(--wave); mask: var(--wave); animation: talk-wave 18s linear infinite; }
+  .route-band::after { inset: auto 0 -27px; rotate: 180deg; }
+  .route { position: relative; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); height: 600px; }
+  .route-sea { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .route-sea path { fill: none; stroke: var(--route-line); stroke-width: 2.5; stroke-linecap: round; }
+  .route-sea .ahead { stroke-dasharray: 1 9; opacity: .6; }
+  .route-sea .hull { fill: var(--route-hull); } .route-sea .deck { fill: var(--route-deck); } .route-sea .funnel { fill: var(--route-funnel); }
+  .stop { position: relative; display: flex; flex-direction: column; gap: 18px; padding-inline: 0 40px; }
+  .stop:nth-of-type(even) { flex-direction: column-reverse; }
+  .port { width: 96px; height: 96px; flex: none; overflow: visible; }
+  .stop .when { font-size: 15px; color: var(--route-soft); font-variant-numeric: tabular-nums; }
+  .stop h3 { font-size: 20px; font-weight: 500; line-height: 1.3; margin-block: 2px; }
+  .stop :is(.where, ul) { font-size: 15px; color: var(--route-soft); }
+  .stop ul { list-style: disc; padding-inline-start: 18px; margin-top: 10px; }
+  .stop li + li { margin-top: 4px; }
+  @media (max-width: 1099px) {
+    .route { grid-template-columns: 1fr; height: auto; gap: 44px; }
+    .stop, .stop:nth-of-type(even) { flex-direction: row; gap: 22px; padding-inline: 0; min-height: 132px; }
+    .stop:last-of-type { min-height: 0; }
+    .port { width: 72px; height: 72px; }
+  }
 
   /* ---------- All work list ---------- */
   .list { border-top: 1px solid var(--line); }
   .list details { border-bottom: 1px solid var(--line); }
   .list summary {
-    list-style: none; cursor: pointer; display: grid; grid-template-columns: 56px 1.1fr 1.6fr 1fr 28px; gap: 20px;
-    align-items: baseline; padding: 22px 0; transition: color .2s var(--ease);
+    list-style: none; cursor: pointer; display: grid; grid-template-columns: 1.1fr 1.6fr 1fr 28px; gap: 20px;
+    align-items: baseline; padding: 20px 0; transition: color .2s var(--ease);
   }
   .list summary::-webkit-details-marker { display: none; }
   .list summary:hover .nm { translate: 6px 0; color: var(--accent); }
   html[dir="rtl"] .list summary:hover .nm { translate: -6px 0; }
-  .list .num { color: var(--fg-soft); font-size: 13px; font-variant-numeric: tabular-nums; }
   .list .nm { font-size: 19px; font-weight: 500; transition: translate .35s var(--ease), color .25s var(--ease); }
   .list .ds, .list .role { color: var(--fg-soft); font-size: 14.5px; }
   .plus { width: 22px; height: 22px; position: relative; justify-self: end; transition: rotate .35s var(--ease); }
@@ -729,28 +751,24 @@
   html[dir="rtl"] .plus::before, html[dir="rtl"] .plus::after { translate: 50% -50%; }
   .plus::after { rotate: 90deg; }
   details[open] .plus { rotate: 45deg; }
-  .more { display: grid; grid-template-columns: 56px 1fr; gap: 20px; padding: 0 0 26px; color: var(--fg-soft); font-size: 15px; }
+  .more { padding: 0 0 26px; color: var(--fg-soft); font-size: 15px; }
   .more ul { padding-inline-start: 18px; max-width: 70ch; }
   .more li + li { margin-top: 6px; }
   .more .chips { margin-top: 14px; }
   details[open] .more { animation: entry-in .5s var(--ease); }
 
   /* ---------- Skills ---------- */
-  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .skill { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 26px; transition: translate .35s var(--ease), border-color .3s; }
-  .skill:hover { translate: 0 -4px; border-color: var(--accent); }
-  .skill h3 { font-size: 19px; font-weight: 500; margin-bottom: 6px; }
-  .skill p { color: var(--fg-soft); font-size: 14.5px; margin-bottom: 18px; }
-  .skill .chips li { color: var(--fg); }
-  .langs { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px 36px; color: var(--fg-soft); font-size: 15px; }
-  .langs b { color: var(--fg); font-weight: 500; }
+  .skills { border-top: 1px solid var(--line); }
+  .skill { display: grid; grid-template-columns: 260px 1fr; gap: 32px; align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--line); }
+  .skill h3 { font-size: 16px; font-weight: 400; color: var(--fg-soft); }
+  .skill ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: clamp(18px, 1.9vw, 24px); line-height: 1.5; }
+  .skill small { font-size: 15px; color: var(--fg-soft); margin-inline-start: 4px; }
 
   /* ---------- Contact ---------- */
   .contact-band { position: relative; margin-top: 28px; padding-block: clamp(72px, 9vw, 120px) 36px; background: var(--talk-bg); color: var(--talk-fg); }
   .contact-band::before {
     content: ""; position: absolute; inset: -27px 0 auto; height: 28px; background: var(--talk-bg); pointer-events: none;
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='28' viewBox='0 0 240 28'%3E%3Cpath d='M0 14C40 14 40 4 80 4s40 16 80 16 40-6 80-6v14H0z'/%3E%3C/svg%3E") 0 0 / 240px 28px repeat-x;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='28' viewBox='0 0 240 28'%3E%3Cpath d='M0 14C40 14 40 4 80 4s40 16 80 16 40-6 80-6v14H0z'/%3E%3C/svg%3E") 0 0 / 240px 28px repeat-x;
+    -webkit-mask: var(--wave); mask: var(--wave);
     animation: talk-wave 14s linear infinite;
   }
   @keyframes talk-wave { to { -webkit-mask-position: 240px 0; mask-position: 240px 0; } }
@@ -779,22 +797,13 @@
 
   /* ---------- Clickable projects ---------- */
   .wcard { cursor: pointer; }
-  .wcard:focus-visible, .row-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .wcard:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   .open-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 14px; font-weight: 500; }
   .open-link span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .open-link svg { width: 16px; height: 16px; color: var(--accent); transition: translate .35s var(--ease); }
-  .wcard:hover .open-link svg, .row-link:hover .go svg { translate: 5px 0; }
-  html[dir="rtl"] .open-link svg, html[dir="rtl"] .go svg, html[dir="rtl"] .case-nav svg { rotate: 180deg; }
-  html[dir="rtl"] .wcard:hover .open-link svg, html[dir="rtl"] .row-link:hover .go svg { translate: -5px 0; }
-
-  .row-link {
-    display: grid; grid-template-columns: 56px 1.1fr 1.6fr 1fr 28px; gap: 20px; align-items: baseline;
-    padding: 22px 0; border-bottom: 1px solid var(--line);
-  }
-  .row-link:hover .nm { translate: 6px 0; color: var(--accent); }
-  html[dir="rtl"] .row-link:hover .nm { translate: -6px 0; }
-  .go { justify-self: end; color: var(--accent); }
-  .go svg { width: 18px; height: 18px; transition: translate .35s var(--ease); }
+  .wcard:hover .open-link svg { translate: 5px 0; }
+  html[dir="rtl"] .open-link svg, html[dir="rtl"] .case-nav svg { rotate: 180deg; }
+  html[dir="rtl"] .wcard:hover .open-link svg { translate: -5px 0; }
 
   /* ---------- Project page (dialog) ---------- */
   html.modal-open { overflow: hidden; }
@@ -966,8 +975,6 @@
   .phone .ev b { color: #f5d06b; }
 
   @media (max-width: 860px) {
-    .row-link { grid-template-columns: 40px 1fr 24px; }
-    .row-link .ds, .row-link .role { display: none; }
     .meta { grid-template-columns: repeat(2, 1fr); }
     .case-sec { grid-template-columns: 1fr; gap: 14px; padding: 36px 0; }
     .flow { flex-direction: column; }
@@ -1016,16 +1023,6 @@
   [data-theme="light"] .tag { border-color: #00000026; }
   .tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #e7b34a; }
   .tag.real::before { background: var(--ok); }
-  .kf-days { display: flex; gap: 6px; margin: 12px 0 14px; }
-  .kf-days i { width: 24px; height: 24px; border-radius: 50%; border: 1px solid #ffffff33; display: grid; place-items: center; font-size: 10px; font-style: normal; opacity: .9; }
-  .kf-days i.on { background: #d9bc86; border-color: #d9bc86; color: #2a1d05; font-weight: 600; }
-  [data-theme="light"] .kf-days i { border-color: #00000030; }
-  .kf-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-  .kf-top .ring { width: 78px; height: 78px; margin: 0; }
-  .kf-top .ring b { font-size: 17px; }
-  .kf-lv { flex: 1; font-size: 13px; }
-  .kf-lv b { display: block; font-size: 16px; font-weight: 500; color: #f0d9a8; }
-  [data-theme="light"] .kf-lv b { color: #7a5c14; }
 
   .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 20px; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
   .facts div { background: var(--bg); padding: 16px 18px; }
@@ -1051,18 +1048,15 @@
 
   /* ---------- Responsive ---------- */
   @media (max-width: 860px) {
-    .head, .about-grid { grid-template-columns: 1fr; gap: 14px; }
-    .about-more, .principles, .skills { grid-template-columns: 1fr; }
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .tl-row { grid-template-columns: 1fr; gap: 6px; }
-    .list summary { grid-template-columns: 40px 1fr 24px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .principles { grid-template-columns: 1fr; }
+    .skill { grid-template-columns: 1fr; gap: 8px; }
+    .skill ul { gap: 2px 20px; }
+    .list summary { grid-template-columns: 1fr 24px; }
     .list .ds, .list .role { display: none; }
-    .more { grid-template-columns: 1fr; padding-inline-start: 0; }
-    .more > span { display: none; }
     .talk-grid { grid-template-columns: 1fr; }
     .talk-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
     .links a { display: none; }
-    .visual { height: 280px; }
     .hero { --land-w: min(92vw, 56svh); padding-block: 100px 32px; }
     .ist .orb { left: 76%; top: 41%; } .ist .glint { left: 62%; width: 30vw; }
     .launch { width: 232px; margin-top: clamp(140px, 18svh, 220px); margin-bottom: 18px; }
@@ -1071,7 +1065,7 @@
   }
   @media (max-width: 560px) { .talk-cta { flex-direction: column; } .talk-btn { padding-inline: 16px; font-size: 17px; } }
   @media (max-width: 420px) {
-    .kafu { flex-direction: column; align-items: stretch; }
+    .visual .panel { padding: 16px 18px; }
     .ring { margin-inline: auto; width: 96px; height: 96px; }
     .jrow { grid-template-columns: 1fr 70px 70px; font-size: 12.5px; }
   }
@@ -1085,7 +1079,7 @@
   }
 
   @media print {
-    .site-header, .menu, .controls, .flip-sec, .hero::before, .talk-cta, .talk-list button, .contact-band::before, .ist, .launch { display: none !important; }
+    .site-header, .menu, .controls, .flip-sec, .hero::before, .talk-cta, .talk-list button, .contact-band::before, .route-band::before, .route-band::after, .route-sea, .port, .ist, .launch { display: none !important; }
     .hero { min-height: auto; padding-block: 20px; }
     .js [data-reveal], .js .word { opacity: 1 !important; translate: none !important; filter: none !important; }
     .track { flex-wrap: wrap; overflow: visible; padding-inline: var(--gutter); }
@@ -1169,7 +1163,6 @@
 <section class="work" id="work">
   <div class="wrap">
     <div class="head" data-reveal>
-      <div class="label"><span class="en">Selected work</span><span class="ar">أعمال مختارة</span></div>
       <h2><span class="en">Products I'm designing and building now.</span><span class="ar">منتجات أصمّمها وأبنيها الآن.</span></h2>
     </div>
   </div>
@@ -1177,7 +1170,7 @@
   <div class="track" data-track>
 
     <!-- Lamaa -->
-    <article class="wcard" style="--tone: var(--tone-gold)" data-reveal data-open="lamaa" tabindex="0" role="link" aria-label="Lamaa">
+    <article class="wcard wide" style="--tone: var(--tone-gold)" data-reveal data-open="lamaa" tabindex="0" role="link" aria-label="Lamaa">
       <div class="visual" data-play>
         <div class="panel">
           <div class="lm-top">
@@ -1231,7 +1224,7 @@
           <div class="jrow h"><span><span class="en">Account</span><span class="ar">الحساب</span></span><span><span class="en">Debit</span><span class="ar">مدين</span></span><span><span class="en">Credit</span><span class="ar">دائن</span></span></div>
           <div class="jrow e anim" style="--i:0"><span><span class="en">Cash</span><span class="ar">النقدية</span></span><span>11,500.00</span><span>—</span></div>
           <div class="jrow e anim" style="--i:1"><span><span class="en">Sales</span><span class="ar">المبيعات</span></span><span>—</span><span>10,000.00</span></div>
-          <div class="jrow e anim" style="--i:2"><span><span class="en">VAT 15%</span><span class="ar">ضريبة القيمة المضافة 15%</span></span><span>—</span><span>1,500.00</span></div>
+          <div class="jrow e anim" style="--i:2"><span><span class="en">VAT 15%</span><span class="ar">الضريبة 15%</span></span><span>—</span><span>1,500.00</span></div>
           <div class="balanced anim"><span><span class="en">Balance</span><span class="ar">الرصيد</span></span><b>0.00 ✓</b></div>
         </div>
       </div>
@@ -1244,22 +1237,12 @@
     </article>
 
     <!-- Kafu -->
-    <article class="wcard" style="--tone: var(--tone-teal)" data-reveal data-open="kafu" tabindex="0" role="link" aria-label="Kafu">
-      <div class="visual" data-play>
-        <div class="panel">
-          <div class="ph"><span><span class="en">This week</span><span class="ar">هذا الأسبوع</span></span><span>كفو</span></div>
-          <div class="kf-top">
-            <div class="ring">
-              <svg viewBox="0 0 112 112"><circle class="bgc" cx="56" cy="56" r="46"/><circle class="fg anim" cx="56" cy="56" r="46" style="--off:173"/></svg>
-              <b>2/5</b>
-            </div>
-            <div class="kf-lv"><b>🌱 <span class="en">Rookie</span><span class="ar">مبتدئ</span></b><span class="en">170 pts to Fired up</span><span class="ar">170 نقطة للمستوى التالي</span></div>
-          </div>
-          <div class="kf-days" aria-hidden="true"><i>S</i><i class="on">M</i><i>T</i><i>W</i><i class="on">T</i><i>F</i><i>S</i></div>
-          <div class="events">
-            <div class="ev anim" style="--i:0"><span><span class="en">Checked in today ✓</span><span class="ar">سجّلت حضورك اليوم ✓</span></span><b>+10</b></div>
-            <div class="ev anim" style="--i:1"><span><span class="en">Bronze league · #1</span><span class="ar">الدوري البرونزي · الأول</span></span><b>🥉</b></div>
-          </div>
+    <article class="wcard wide" style="--tone: var(--tone-teal)" data-reveal data-open="kafu" tabindex="0" role="link" aria-label="Kafu">
+      <div class="visual">
+        <div class="screens">
+          <img src="/assets/kafu/kafu-flame.jpg" alt="Kafu flame mascot screen" width="460" height="1000" loading="lazy" decoding="async">
+          <img src="/assets/kafu/kafu-home.jpg" alt="Kafu home screen with the weekly goal ring" width="460" height="1000" loading="lazy" decoding="async">
+          <img src="/assets/kafu/kafu-me.jpg" alt="Kafu profile screen with streaks and points" width="460" height="1000" loading="lazy" decoding="async">
         </div>
       </div>
       <div class="wbody">
@@ -1271,7 +1254,7 @@
     </article>
 
     <!-- xshot -->
-    <article class="wcard" style="--tone: var(--tone-iznik)" data-reveal data-open="xshot" tabindex="0" role="link" aria-label="xshot">
+    <article class="wcard third" style="--tone: var(--tone-iznik)" data-reveal data-open="xshot" tabindex="0" role="link" aria-label="xshot">
       <div class="visual">
         <img class="xs-logo" src="/assets/xshot/logo.png" alt="xshot app icon" width="140" height="140" loading="lazy" decoding="async">
       </div>
@@ -1284,22 +1267,11 @@
     </article>
 
     <!-- Coffee shop -->
-    <article class="wcard" style="--tone: var(--tone-terracotta)" data-reveal data-open="coffee" tabindex="0" role="link" aria-label="Coffee Shop Website">
-      <div class="visual" data-play>
-        <div class="map">
-          <svg class="coast" viewBox="0 0 440 230" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M40 20 C90 60 110 120 150 160 S240 210 300 222" fill="none" stroke="#f0c27a55" stroke-width="2" stroke-dasharray="4 6"/>
-          </svg>
-          <i class="pin anim" style="--i:0; left:22%; top:30%"></i>
-          <i class="pin anim" style="--i:1; left:30%; top:44%"></i>
-          <i class="pin anim" style="--i:2; left:36%; top:58%"></i>
-          <i class="pin anim" style="--i:3; left:52%; top:40%"></i>
-          <i class="pin anim" style="--i:4; left:58%; top:48%"></i>
-          <i class="pin anim" style="--i:5; left:62%; top:36%"></i>
-          <i class="pin anim" style="--i:6; left:72%; top:62%"></i>
-          <i class="pin anim" style="--i:7; left:80%; top:28%"></i>
-          <i class="pin anim" style="--i:8; left:46%; top:72%"></i>
-          <span class="legend"><span class="en">Find your nearest branch</span><span class="ar">أقرب فرع لك</span></span>
+    <article class="wcard third" style="--tone: var(--tone-terracotta)" data-reveal data-open="coffee" tabindex="0" role="link" aria-label="Coffee Shop Website">
+      <div class="visual">
+        <div class="screens two">
+          <img src="/assets/coffee/home-en-light.jpg" alt="Coffee shop home page in English, light theme" width="860" height="1720" loading="lazy" decoding="async">
+          <img src="/assets/coffee/home-ar-dark.jpg" alt="Coffee shop home page in Arabic, dark theme" width="860" height="1720" loading="lazy" decoding="async">
         </div>
       </div>
       <div class="wbody">
@@ -1311,7 +1283,7 @@
     </article>
 
     <!-- Flex -->
-    <article class="wcard" style="--tone: var(--tone-brick)" data-reveal data-open="flex" tabindex="0" role="link" aria-label="Flex">
+    <article class="wcard third" style="--tone: var(--tone-brick)" data-reveal data-open="flex" tabindex="0" role="link" aria-label="Flex">
       <div class="visual" data-play>
         <div class="panel">
           <div class="ph"><span>Flex</span><span>XP</span></div>
@@ -1341,13 +1313,33 @@
       <button class="arrow" type="button" data-next aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
       <div class="progress"><i data-progress></i></div>
     </div>
+    <div class="earlier">
+      <h3 data-reveal><span class="en">Earlier builds</span><span class="ar">أعمال سابقة</span></h3>
+      <div class="list">
+    <details data-reveal>
+      <summary><span class="nm"><span class="en">Hospital Management System</span><span class="ar">نظام إدارة مستشفى</span></span><span class="ds"><span class="en">Software Construction course</span><span class="ar">مقرر بناء البرمجيات</span></span><span class="role"><span class="en">Team lead</span><span class="ar">قائد الفريق</span></span><i class="plus"></i></summary>
+      <div class="more"><div><ul><li><span class="en">Led a team building the system from the ground up with modular, maintainable code.</span><span class="ar">قدت فريقًا لبناء النظام من الصفر بكود معياري وسهل الصيانة.</span></li></ul></div></div>
+    </details>
+    <details data-reveal>
+      <summary><span class="nm"><span class="en">Problem-Solving App</span><span class="ar">تطبيق حل المسائل</span></span><span class="ds"><span class="en">Software Requirements course</span><span class="ar">مقرر متطلبات البرمجيات</span></span><span class="role"><span class="en">Requirements &amp; UI</span><span class="ar">المتطلبات والواجهة</span></span><i class="plus"></i></summary>
+      <div class="more"><div><ul><li><span class="en">Gathered requirements and planned the UI for a dual-role app (problem uploaders and solvers).</span><span class="ar">جمعت المتطلبات وخططت الواجهة لتطبيق بدورين: رافعو المسائل وحلّالوها.</span></li></ul></div></div>
+    </details>
+    <details data-reveal>
+      <summary><span class="nm"><span class="en">OOP System</span><span class="ar">نظام كائني التوجه</span></span><span class="ds">C++</span><span class="role"><span class="en">Design &amp; build</span><span class="ar">التصميم والبناء</span></span><i class="plus"></i></summary>
+      <div class="more"><div><ul><li><span class="en">Applied inheritance, polymorphism and encapsulation in a full object-oriented design.</span><span class="ar">طبّقت الوراثة وتعدد الأشكال والتغليف في تصميم كائني كامل.</span></li></ul></div></div>
+    </details>
+    <details data-reveal>
+      <summary><span class="nm"><span class="en">.NET Web Platform</span><span class="ar">منصة ويب .NET</span></span><span class="ds">C# / .NET</span><span class="role"><span class="en">Full stack</span><span class="ar">الواجهة والخادم</span></span><i class="plus"></i></summary>
+      <div class="more"><div><ul><li><span class="en">Built backend logic and front-end interface, focused on reliability and responsiveness.</span><span class="ar">بنيت منطق الخادم والواجهة مع التركيز على الموثوقية والتجاوب.</span></li></ul></div></div>
+    </details>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- ===== ONE SCREEN, TWO LANGUAGES ===== -->
 <section class="flip-sec wrap" id="bilingual">
   <div class="head" data-reveal>
-    <div class="label"><span class="en">Bilingual</span><span class="ar">ثنائي اللغة</span></div>
     <div>
       <h2><span class="en">One screen, two languages.</span><span class="ar">شاشة واحدة، بلغتين.</span></h2>
       <p><span class="en">Drag across my Cloud ERP. The text, the menu and the whole layout change direction, not just the words.</span><span class="ar">اسحب على شاشة نظامي السحابي ERP. لا تتغيّر الكلمات فقط، بل ينعكس اتجاه النص والقائمة والتصميم كاملًا.</span></p>
@@ -1371,10 +1363,8 @@
 <!-- ===== ABOUT ===== -->
 <section class="block wrap" id="about">
   <div class="about-grid">
-    <div class="label" data-reveal><span class="en">About</span><span class="ar">عنّي</span></div>
-    <div>
       <p class="about-text" data-reveal>
-        <span class="en">I turn ideas into products that actually run — end-to-end, from architecture to deployment.</span>
+        <span class="en">I turn ideas into products that actually run, from architecture to deployment.</span>
         <span class="ar">أحوّل الأفكار إلى منتجات تعمل فعلًا، من البنية حتى النشر.</span>
       </p>
       <div class="about-more" data-reveal style="--d:1">
@@ -1387,167 +1377,116 @@
           <span class="ar">أساسي الخوارزميات: 256 مسألة محلولة على Codeforces وLeetCode وتصنيف Specialist. وخلف الواجهة لدي خبرة متكاملة (Node.js وFirebase وPostgreSQL)، وأستخدم الذكاء الاصطناعي لأنجز أسرع. ولأنني أحمل الإقامة المميزة، أستطيع الانضمام فورًا دون كفالة أو نقل إقامة.</span>
         </p>
       </div>
-    </div>
   </div>
+</section>
 
-  <div class="stats" data-reveal>
-    <div class="stat"><b data-count="1430">1430</b><span><span class="en">Codeforces rating · Specialist</span><span class="ar">تصنيف Codeforces · Specialist</span></span></div>
-    <div class="stat"><b data-count="256">256</b><span><span class="en">Problems solved</span><span class="ar">مسألة محلولة</span></span></div>
-    <div class="stat"><b data-count="20" data-suffix="/20">20/20</b><span><span class="en">Requirements shipped on Flex</span><span class="ar">متطلبًا منجزًا في Flex</span></span></div>
-    <div class="stat"><b data-count="300" data-prefix="&lt;" data-suffix="ms">&lt;300ms</b><span><span class="en">Average API response</span><span class="ar">متوسط استجابة الـAPI</span></span></div>
+<!-- ===== EXPERIENCE (Istanbul and Jeddah, joined by a ferry) ===== -->
+<section class="route-band" id="experience">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="port-maiden" viewBox="0 0 96 96"><path fill="var(--ist-dome-2)" d="M10 84q38-16 76 0v4H10z"/><path fill="var(--ist-stone-1)" d="M22 60h52v20H22z"/><path fill="var(--ist-roof)" d="M18 60l6-9h48l6 9z"/><path fill="var(--ist-stone-2)" d="M38 28h20v24H38z"/><path fill="var(--ist-trim)" d="M35 26h26v5H35z"/><path fill="var(--ist-dome-1)" d="M39 26q9-18 18 0z"/><path fill="var(--ist-gold)" d="M47 6h2v11h-2z"/><path fill="var(--ist-window)" d="M45 36h6v9h-6zM30 66h6v8h-6zM45 66h6v8h-6zM60 66h6v8h-6z"/></symbol>
+    <symbol id="port-balad" viewBox="0 0 96 96"><path fill="var(--ist-stone-1)" d="M14 26h32v62H14z"/><path fill="var(--ist-stone-2)" d="M46 12h36v76H46z"/><path fill="var(--ist-trim)" d="M12 23h34v4H12zM44 9h40v4H44z"/><g fill="var(--ist-roof)"><path d="M20 36h20v16H20zM20 60h20v12H20zM53 22h22v18H53zM53 48h22v18H53z"/></g><g fill="var(--ist-tree)"><path d="M18 34h24v3H18zM51 20h26v3H51zM51 46h26v3H51z"/></g><g fill="var(--ist-trim)" opacity=".75"><path d="M23 41h3v8h-3zM29 41h3v8h-3zM35 41h3v8h-3zM57 27h3v10h-3zM63 27h3v10h-3zM69 27h3v10h-3zM57 53h3v10h-3zM63 53h3v10h-3zM69 53h3v10h-3z"/></g><path fill="var(--ist-window)" d="M25 88V78q5-6 10 0v10zM58 88V76q6-7 12 0v12z"/></symbol>
+    <symbol id="port-mosque" viewBox="0 0 96 96"><path fill="var(--ist-stone-2)" d="M10 28h5v60h-5zM81 28h5v60h-5z"/><path fill="var(--ist-dome-2)" d="M9 28l3.500-18L16 28zM80 28l3.500-18L87 28z"/><path fill="var(--ist-trim)" d="M8 44h9v3H8zM79 44h9v3h-9z"/><path fill="var(--ist-stone-1)" d="M20 62h56v26H20z"/><path fill="var(--ist-dome-2)" d="M20 62q8-14 18 0zM58 62q10-14 18 0z"/><path fill="var(--ist-stone-2)" d="M32 50h32v12H32z"/><path fill="var(--ist-dome-1)" d="M31 50q17-36 34 0z"/><path fill="var(--ist-gold)" d="M47 22h2v11h-2z"/><path fill="var(--ist-window)" d="M36 53h4v6h-4zM46 53h4v6h-4zM56 53h4v6h-4zM43 88V74q5-7 10 0v14zM27 70h6v9h-6zM63 70h6v9h-6z"/></symbol>
+    <symbol id="port-fountain" viewBox="0 0 96 96"><path fill="var(--route-deck)" opacity=".55" d="M48 4c-12 8-22 30-24 66 6-24 12-40 24-50 12 10 18 26 24 50C70 34 60 12 48 4z"/><path fill="var(--route-deck)" d="M48 4c-4 10-5 40-4 74h8c1-34 0-64-4-74z"/><path fill="var(--ist-gold)" d="M36 78q2-9 12-9t12 9z"/><path fill="var(--ist-stone-1)" d="M24 77h48v6H24z"/><path fill="var(--ist-stone-2)" d="M14 83h68v5H14z"/></symbol>
+  </svg>
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <h2><span class="en">Between Istanbul and Jeddah.</span><span class="ar">بين إسطنبول وجدة.</span></h2>
+    </div>
+    <ol class="route" data-route>
+      <li class="stop">
+        <svg class="port" viewBox="0 0 96 96" aria-hidden="true"><use href="#port-maiden"/></svg>
+        <div data-reveal>
+          <div class="when">2022</div>
+          <h3><span class="en">Started Software Engineering</span><span class="ar">بداية هندسة البرمجيات</span></h3>
+          <div class="where"><span class="en">Uskudar University, Istanbul</span><span class="ar">جامعة أسكودار، إسطنبول</span></div>
+        </div>
+      </li>
+      <li class="stop">
+        <svg class="port" viewBox="0 0 96 96" aria-hidden="true"><use href="#port-balad"/></svg>
+        <div data-reveal>
+          <div class="when"><span class="en">2024 · 2 months</span><span class="ar">2024 · شهران</span></div>
+          <h3><span class="en">Software Development Intern</span><span class="ar">متدرب تطوير برمجيات</span></h3>
+          <div class="where"><span class="en">Wasel Alkhair, Jeddah</span><span class="ar">واصل الخير، جدة</span></div>
+          <ul><li><span class="en">Designed and built 20+ pages for the company website and managed its content and on-page SEO.</span><span class="ar">صمّمت وبنيت أكثر من 20 صفحة لموقع الشركة، وأدرت محتواه وتحسينه لمحركات البحث.</span></li><li><span class="en">Created the brand identity and logo used across the website.</span><span class="ar">صمّمت الهوية والشعار المستخدمين في الموقع.</span></li><li><span class="en">Fixed or built ~5 bugs and features in C++, C# and Java projects with the development team, testing and debugging each change before release.</span><span class="ar">أصلحت أو بنيت نحو 5 أخطاء وميزات في مشاريع C++‎ وC#‎ وJava مع فريق التطوير، مع اختبار كل تغيير قبل إصداره.</span></li></ul>
+        </div>
+      </li>
+      <li class="stop">
+        <svg class="port" viewBox="0 0 96 96" aria-hidden="true"><use href="#port-mosque"/></svg>
+        <div data-reveal>
+          <div class="when">2026</div>
+          <h3><span class="en">Graduated, B.Sc. Software Engineering</span><span class="ar">التخرج، بكالوريوس هندسة البرمجيات</span></h3>
+          <div class="where"><span class="en">Uskudar University, Istanbul</span><span class="ar">جامعة أسكودار، إسطنبول</span></div>
+          <ul><li><span class="en">Graduation project: Flex, a live full-stack fitness platform.</span><span class="ar">مشروع التخرج: Flex، منصة لياقة متكاملة منشورة.</span></li><li><span class="en">Team lead on a hospital management system.</span><span class="ar">قائد فريق في مشروع نظام إدارة مستشفى.</span></li></ul>
+        </div>
+      </li>
+      <li class="stop">
+        <svg class="port" viewBox="0 0 96 96" aria-hidden="true"><use href="#port-fountain"/></svg>
+        <div data-reveal>
+          <div class="when"><span class="en">Now</span><span class="ar">الآن</span></div>
+          <h3><span class="en">Building products, open to work</span><span class="ar">أبني منتجات ومتاح للعمل</span></h3>
+          <div class="where"><span class="en">Jeddah · Saudi Premium Residency</span><span class="ar">جدة · الإقامة المميزة</span></div>
+
+        </div>
+      </li>
+    </ol>
   </div>
 </section>
 
 <!-- ===== APPROACH ===== -->
 <section class="block wrap" style="padding-top:0">
   <div class="head" data-reveal>
-    <div class="label"><span class="en">How I work</span><span class="ar">طريقتي</span></div>
     <h2><span class="en">Four rules I build by.</span><span class="ar">أربع قواعد أبني بها.</span></h2>
   </div>
   <div class="principles">
     <div class="principle" data-reveal>
-      <div class="n">01</div>
+      <div class="proof"><b data-count="20" data-suffix="/20">20/20</b><span><span class="en">requirements shipped on Flex</span><span class="ar">متطلبًا منجزًا في Flex</span></span></div>
       <h3><span class="en">Shipped, not just demoed</span><span class="ar">منشور، لا مجرد عرض</span></h3>
       <p><span class="en">I deliver things that work with real users: auth, roles, testing and deployment — not a prototype thrown away after the demo.</span><span class="ar">أسلّم ما يعمل مع مستخدمين حقيقيين: تسجيل دخول وصلاحيات واختبار ونشر، لا نموذجًا يُرمى بعد العرض.</span></p>
     </div>
     <div class="principle" data-reveal style="--d:1">
-      <div class="n">02</div>
+      <div class="proof"><b data-count="256">256</b><span><span class="en">problems solved · Codeforces Specialist, 1430</span><span class="ar">مسألة محلولة · Codeforces Specialist، 1430</span></span></div>
       <h3><span class="en">Algorithms first</span><span class="ar">الخوارزميات أولًا</span></h3>
       <p><span class="en">Competitive programming taught me to think about the right data structure before the framework. It keeps systems fast and simple.</span><span class="ar">علّمتني البرمجة التنافسية التفكير في هيكل البيانات المناسب قبل إطار العمل، وهذا يُبقي الأنظمة سريعة وبسيطة.</span></p>
     </div>
     <div class="principle" data-reveal>
-      <div class="n">03</div>
+      <div class="proof"><b data-count="42">42</b><span><span class="en">Kafu screens, in Arabic and English</span><span class="ar">شاشة في كفو، بالعربية والإنجليزية</span></span></div>
       <h3><span class="en">Built for both languages</span><span class="ar">مصمَّم للغتين</span></h3>
       <p><span class="en">English and Arabic, left-to-right and right-to-left, are designed together from day one — neither one is an afterthought.</span><span class="ar">الإنجليزية والعربية، من اليسار ومن اليمين، تُصمَّمان معًا من أول يوم — ولا تكون أيٌّ منهما فكرة لاحقة.</span></p>
     </div>
     <div class="principle" data-reveal style="--d:1">
-      <div class="n">04</div>
+      <div class="proof"><b data-count="20" data-suffix="+">20+</b><span><span class="en">workout journeys tested on Flex with 5 users</span><span class="ar">رحلة تمرين اختُبرت في Flex مع 5 مستخدمين</span></span></div>
       <h3><span class="en">AI speeds me up, I verify</span><span class="ar">الذكاء الاصطناعي يسرّع، وأنا أتحقّق</span></h3>
       <p><span class="en">I build with Claude as a pair-programmer, split work into stages, and nothing reaches users before I've reviewed, tested and run it myself.</span><span class="ar">أبني مع Claude كشريك برمجة، وأقسّم العمل إلى مراحل، ولا يصل شيء إلى المستخدم قبل أن أراجعه وأختبره وأشغّله بنفسي.</span></p>
     </div>
   </div>
 </section>
 
-<!-- ===== EXPERIENCE & EDUCATION ===== -->
-<section class="block wrap" id="experience" style="padding-top:0">
-  <div class="head" data-reveal>
-    <div class="label"><span class="en">Experience</span><span class="ar">الخبرة</span></div>
-    <h2><span class="en">Where I've worked and studied.</span><span class="ar">أين عملت ودرست.</span></h2>
-  </div>
-  <div class="tl">
-    <div class="tl-row" data-reveal>
-      <div class="when"><span class="en">2024 · 2 months</span><span class="ar">2024 · شهران</span></div>
-      <div>
-        <h3><span class="en">Software Development Intern</span><span class="ar">متدرب تطوير برمجيات</span></h3>
-        <div class="where"><span class="en">Wasel Alkhair — Jeddah</span><span class="ar">واصل الخير — جدة</span></div>
-      </div>
-      <ul>
-        <li><span class="en">Designed and built 20+ pages for the company website and managed its content and on-page SEO.</span><span class="ar">صمّمت وبنيت أكثر من 20 صفحة لموقع الشركة، وأدرت محتواه وتحسينه لمحركات البحث.</span></li>
-        <li><span class="en">Created the brand identity and logo used across the website.</span><span class="ar">صمّمت الهوية والشعار المستخدمين في الموقع.</span></li>
-        <li><span class="en">Fixed or built ~5 bugs and features in C++, C# and Java projects with the development team, testing and debugging each change before release.</span><span class="ar">أصلحت أو بنيت نحو 5 أخطاء وميزات في مشاريع C++‎ وC#‎ وJava مع فريق التطوير، مع اختبار كل تغيير قبل إصداره.</span></li>
-      </ul>
-    </div>
-    <div class="tl-row" data-reveal>
-      <div class="when">2022 — 2026</div>
-      <div>
-        <h3><span class="en">B.Sc. Software Engineering</span><span class="ar">بكالوريوس هندسة البرمجيات</span></h3>
-        <div class="where"><span class="en">Uskudar University — Istanbul</span><span class="ar">جامعة أسكودار — إسطنبول</span></div>
-      </div>
-      <ul>
-        <li><span class="en">Graduation project: Flex, a live full-stack fitness platform.</span><span class="ar">مشروع التخرج: Flex، منصة لياقة متكاملة منشورة.</span></li>
-        <li><span class="en">Team lead on a hospital management system.</span><span class="ar">قائد فريق في مشروع نظام إدارة مستشفى.</span></li>
-      </ul>
-    </div>
-    <div class="tl-row" data-reveal>
-      <div class="when"><span class="en">Certification</span><span class="ar">شهادة</span></div>
-      <div>
-        <h3>Scrimba</h3>
-        <div class="where">HTML, CSS, JavaScript &amp; React</div>
-      </div>
-      <ul><li><span class="en">4 completed courses.</span><span class="ar">4 دورات مكتملة.</span></li></ul>
-    </div>
-  </div>
-</section>
-
-<!-- ===== ALL WORK (projects open a page, academic ones expand) ===== -->
-<section class="block wrap" style="padding-top:0">
-  <div class="head" data-reveal>
-    <div class="label"><span class="en">All work</span><span class="ar">كل الأعمال</span></div>
-    <h2><span class="en">Every project, in detail.</span><span class="ar">كل مشروع بالتفصيل.</span></h2>
-  </div>
-  <div class="list">
-
-    <a class="row-link" href="#p/lamaa" data-reveal><span class="num">01</span><span class="nm"><img class="row-icon" src="/assets/lamaa/lamaa-icon.svg" alt="" width="22" height="22">Lamaa · لمعة</span><span class="ds"><span class="en">Loyalty platform for a car wash chain</span><span class="ar">منصة ولاء لسلسلة مغاسل سيارات</span></span><span class="role"><span class="en">Whole product · pre-launch</span><span class="ar">المنتج كاملًا · قبل الإطلاق</span></span><i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
-
-    <a class="row-link" href="#p/madda" data-reveal><span class="num">02</span><span class="nm">Madda · مادة</span><span class="ds"><span class="en">AI assistant for Saudi Labor Law</span><span class="ar">مساعد ذكي لنظام العمل السعودي</span></span><span class="role"><span class="en">Whole product</span><span class="ar">المنتج كاملًا</span></span><i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
-
-    <a class="row-link" href="#p/erp" data-reveal><span class="num">03</span><span class="nm"><img class="row-icon" src="/assets/erp/erp-icon.svg" alt="" width="22" height="22"><span class="en">Cloud ERP</span><span class="ar">نظام ERP سحابي</span></span><span class="ds"><span class="en">Multi-tenant ERP for Saudi businesses</span><span class="ar">نظام ERP متعدد العملاء للمنشآت السعودية</span></span><span class="role"><span class="en">Whole product · pre-launch</span><span class="ar">المنتج كاملًا · قبل الإطلاق</span></span><i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
-
-    <a class="row-link" href="#p/kafu" data-reveal><span class="num">04</span><span class="nm">Kafu · كفو</span><span class="ds"><span class="en">Social workout-accountability app</span><span class="ar">تطبيق اجتماعي للالتزام بالتمرين</span></span><span class="role"><span class="en">App &amp; website · testing</span><span class="ar">التطبيق والموقع · قيد الاختبار</span></span><i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
-
-    <a class="row-link" href="#p/xshot" data-reveal><span class="num">05</span><span class="nm"><img class="row-icon" src="/assets/xshot/xshot-icon.png" alt="" width="22" height="22">xshot</span><span class="ds"><span class="en">Menu-bar screenshot tool for macOS</span><span class="ar">أداة لقطات شاشة لماك في شريط القوائم</span></span><span class="role"><span class="en">Whole app · TestFlight</span><span class="ar">التطبيق كاملًا · TestFlight</span></span><i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
-
-    <a class="row-link" href="#p/coffee" data-reveal><span class="num">06</span><span class="nm"><span class="en">Coffee Shop Website</span><span class="ar">موقع مقهى</span></span><span class="ds"><span class="en">Website for a coffee-shop chain</span><span class="ar">موقع سلسلة مقاهٍ</span></span><span class="role"><span class="en">Whole site · concept</span><span class="ar">الموقع كاملًا · مقترح</span></span><i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
-
-    <a class="row-link" href="#p/flex" data-reveal><span class="num">07</span><span class="nm">Flex</span><span class="ds"><span class="en">Gamified fitness social platform</span><span class="ar">منصة لياقة اجتماعية</span></span><span class="role"><span class="en">Graduation project</span><span class="ar">مشروع التخرج</span></span><i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
-
-    <details data-reveal>
-      <summary><span class="num">08</span><span class="nm"><span class="en">Hospital Management System</span><span class="ar">نظام إدارة مستشفى</span></span><span class="ds"><span class="en">Software Construction course</span><span class="ar">مقرر بناء البرمجيات</span></span><span class="role"><span class="en">Team lead</span><span class="ar">قائد الفريق</span></span><i class="plus"></i></summary>
-      <div class="more"><span></span><div><ul><li><span class="en">Led a team building the system from the ground up with modular, maintainable code.</span><span class="ar">قدت فريقًا لبناء النظام من الصفر بكود معياري وسهل الصيانة.</span></li></ul></div></div>
-    </details>
-
-    <details data-reveal>
-      <summary><span class="num">09</span><span class="nm"><span class="en">Problem-Solving App</span><span class="ar">تطبيق حل المسائل</span></span><span class="ds"><span class="en">Software Requirements course</span><span class="ar">مقرر متطلبات البرمجيات</span></span><span class="role"><span class="en">Requirements &amp; UI</span><span class="ar">المتطلبات والواجهة</span></span><i class="plus"></i></summary>
-      <div class="more"><span></span><div><ul><li><span class="en">Gathered requirements and planned the UI for a dual-role app (problem uploaders and solvers).</span><span class="ar">جمعت المتطلبات وخططت الواجهة لتطبيق بدورين: رافعو المسائل وحلّالوها.</span></li></ul></div></div>
-    </details>
-
-    <details data-reveal>
-      <summary><span class="num">10</span><span class="nm"><span class="en">OOP System</span><span class="ar">نظام كائني التوجه</span></span><span class="ds">C++</span><span class="role"><span class="en">Design &amp; build</span><span class="ar">التصميم والبناء</span></span><i class="plus"></i></summary>
-      <div class="more"><span></span><div><ul><li><span class="en">Applied inheritance, polymorphism and encapsulation in a full object-oriented design.</span><span class="ar">طبّقت الوراثة وتعدد الأشكال والتغليف في تصميم كائني كامل.</span></li></ul></div></div>
-    </details>
-
-    <details data-reveal>
-      <summary><span class="num">11</span><span class="nm"><span class="en">.NET Web Platform</span><span class="ar">منصة ويب .NET</span></span><span class="ds">C# / .NET</span><span class="role"><span class="en">Full stack</span><span class="ar">الواجهة والخادم</span></span><i class="plus"></i></summary>
-      <div class="more"><span></span><div><ul><li><span class="en">Built backend logic and front-end interface, focused on reliability and responsiveness.</span><span class="ar">بنيت منطق الخادم والواجهة مع التركيز على الموثوقية والتجاوب.</span></li></ul></div></div>
-    </details>
-
-  </div>
-</section>
-
 <!-- ===== SKILLS ===== -->
 <section class="block wrap" style="padding-top:0">
   <div class="head" data-reveal>
-    <div class="label"><span class="en">Skills</span><span class="ar">المهارات</span></div>
     <h2><span class="en">What I bring to a team.</span><span class="ar">ما أضيفه للفريق.</span></h2>
   </div>
   <div class="skills">
     <div class="skill" data-reveal>
       <h3><span class="en">Frontend</span><span class="ar">الواجهات الأمامية</span></h3>
-      <p><span class="en">Accessible, bilingual interfaces in React and TypeScript.</span><span class="ar">واجهات سهلة الاستخدام وثنائية اللغة بـReact وTypeScript.</span></p>
-      <ul class="chips"><li>React</li><li>TypeScript</li><li>JavaScript</li><li>HTML / CSS</li><li>React Native</li><li>Mantine</li><li>TanStack Query</li><li>Framer Motion</li><li>i18n / RTL</li><li><span class="en">Accessibility</span><span class="ar">إتاحة الوصول</span></li><li><span class="en">Design tokens</span><span class="ar">متغيرات التصميم</span></li></ul>
+      <ul><li>React</li><li>TypeScript</li><li>JavaScript</li><li>HTML / CSS</li><li>React Native</li><li>Mantine</li><li>TanStack Query</li><li>Framer Motion</li><li>i18n / RTL</li><li><span class="en">Accessibility</span><span class="ar">إتاحة الوصول</span></li><li><span class="en">Design tokens</span><span class="ar">متغيرات التصميم</span></li></ul>
     </div>
-    <div class="skill" data-reveal style="--d:1">
+    <div class="skill" data-reveal>
       <h3><span class="en">Backend &amp; engineering</span><span class="ar">الخادم والأساسيات</span></h3>
-      <p><span class="en">The full stack behind the interface, on strong fundamentals.</span><span class="ar">كل ما خلف الواجهة، على أساس متين.</span></p>
-      <ul class="chips"><li>Node.js</li><li>Express.js</li><li>Firebase</li><li>Supabase</li><li>PostgreSQL</li><li>.NET</li><li>C++</li><li>C#</li><li>Java</li><li><span class="en">Data Structures &amp; Algorithms</span><span class="ar">الخوارزميات وهياكل البيانات</span></li><li>Git</li></ul>
+      <ul><li>Node.js</li><li>Express.js</li><li>Firebase</li><li>Supabase</li><li>PostgreSQL</li><li>.NET</li><li>C++</li><li>C#</li><li>Java</li><li><span class="en">Data Structures &amp; Algorithms</span><span class="ar">الخوارزميات وهياكل البيانات</span></li><li>Git</li></ul>
     </div>
-    <div class="skill" data-reveal style="--d:2">
+    <div class="skill" data-reveal>
       <h3><span class="en">Teamwork</span><span class="ar">العمل الجماعي</span></h3>
-      <p><span class="en">How I work with people.</span><span class="ar">كيف أعمل مع الآخرين.</span></p>
-      <ul class="chips">
-        <li><span class="en">Problem Solving</span><span class="ar">حل المشكلات</span></li>
-        <li><span class="en">Leadership</span><span class="ar">القيادة</span></li>
-        <li><span class="en">Collaboration</span><span class="ar">التعاون</span></li>
-        <li><span class="en">Time Management</span><span class="ar">إدارة الوقت</span></li>
-        <li><span class="en">Critical Thinking</span><span class="ar">التفكير النقدي</span></li>
-        <li>Agile</li>
-      </ul>
+      <ul><li><span class="en">Problem Solving</span><span class="ar">حل المشكلات</span></li><li><span class="en">Leadership</span><span class="ar">القيادة</span></li><li><span class="en">Collaboration</span><span class="ar">التعاون</span></li><li><span class="en">Time Management</span><span class="ar">إدارة الوقت</span></li><li><span class="en">Critical Thinking</span><span class="ar">التفكير النقدي</span></li><li>Agile</li></ul>
     </div>
-  </div>
-  <div class="langs" data-reveal>
-    <span><b><span class="en">Arabic</span><span class="ar">العربية</span></b> — <span class="en">Native</span><span class="ar">اللغة الأم</span></span>
-    <span><b><span class="en">English</span><span class="ar">الإنجليزية</span></b> — <span class="en">Professional</span><span class="ar">مهنية</span></span>
-    <span><b><span class="en">Turkish</span><span class="ar">التركية</span></b> — <span class="en">Intermediate</span><span class="ar">متوسطة</span></span>
+    <div class="skill" data-reveal>
+      <h3><span class="en">Languages</span><span class="ar">اللغات</span></h3>
+      <ul><li><span class="en">Arabic</span><span class="ar">العربية</span> <small><span class="en">native</span><span class="ar">اللغة الأم</span></small></li><li><span class="en">English</span><span class="ar">الإنجليزية</span> <small><span class="en">professional</span><span class="ar">مهنية</span></small></li><li><span class="en">Turkish</span><span class="ar">التركية</span> <small><span class="en">intermediate</span><span class="ar">متوسطة</span></small></li></ul>
+    </div>
+    <div class="skill" data-reveal>
+      <h3><span class="en">Courses</span><span class="ar">الدورات</span></h3>
+      <ul><li>Scrimba <small><span class="en">4 completed courses: HTML, CSS, JavaScript and React</span><span class="ar">4 دورات مكتملة: HTML وCSS وJavaScript وReact</span></small></li></ul>
+    </div>
   </div>
 </section>
 
@@ -1866,6 +1805,52 @@
       if (p < 1) requestAnimationFrame(tick);
     })(t0);
   }
+
+  /* Sea route: draws the line through the ports, the ferry follows the scroll */
+  (function () {
+    var route = document.querySelector('[data-route]'), NS = 'http://www.w3.org/2000/svg', queued = false, len = 0;
+    var sea = document.createElementNS(NS, 'svg');
+    sea.setAttribute('class', 'route-sea'); sea.setAttribute('aria-hidden', 'true');
+    sea.innerHTML = '<path class="ahead"/><g></g><g class="boat"><path class="deck" style="stroke:none" d="M-13-11h24v6h-24zM-8-17h14v6h-14z"/><path class="funnel" style="stroke:none" d="M-2-23h6v6h-6z"/><path class="hull" style="stroke:none" d="M-21-5h42l-6 12h-30z"/></g>';
+    var ahead = sea.children[0], legs = sea.children[1], boat = sea.children[2];
+    route.appendChild(sea);
+    function draw() {
+      var box = route.getBoundingClientRect(), tall = matchMedia('(max-width: 1099px)').matches, rtl = d.dir === 'rtl', parts = [];
+      var stops = [].map.call(route.querySelectorAll('.port'), function (p) { var r = p.getBoundingClientRect(); return { x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height }; });
+      stops.forEach(function (p, i) {
+        var n = stops[i + 1]; if (!n) return;
+        if (tall) { /* down the side, from port to port */
+          var x = p.x + p.w / 2, a = p.y + p.h + 26, b = n.y - 18, bend = (i % 2 ? -1 : 1) * Math.min(14, (b - a) * .12);
+          parts.push('M' + x + ' ' + a + 'C' + (x + bend) + ' ' + (a + (b - a) * .35) + ' ' + (x - bend) + ' ' + (a + (b - a) * .65) + ' ' + x + ' ' + b);
+        } else { /* out of one port, along the gap between columns, into the next */
+          var s = rtl ? -1 : 1, x0 = (rtl ? p.x : p.x + p.w) + s * 24, x1 = (rtl ? n.x + n.w : n.x) - s * 12, y0 = p.y + p.h * .9, y1 = n.y + n.h * .9;
+          var m = x1 - s * 22, r = 22, v = y1 > y0 ? 1 : -1;
+          parts.push('M' + x0 + ' ' + y0 + 'H' + (m - s * r) + 'Q' + m + ' ' + y0 + ' ' + m + ' ' + (y0 + v * r) + 'V' + (y1 - v * r) + 'Q' + m + ' ' + y1 + ' ' + (m + s * r) + ' ' + y1 + 'H' + x1);
+        }
+      });
+      ahead.setAttribute('d', parts.join(''));
+      legs.innerHTML = parts.map(function (p) { return '<path d="' + p + '"/>'; }).join('');
+      len = 0; [].forEach.call(legs.children, function (l) { l.len = l.getTotalLength(); len += l.len; });
+      sail();
+    }
+    function sail() {
+      queued = false;
+      if (!legs.children.length) return;
+      var r = route.getBoundingClientRect(), p = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * .72 - r.top) / (r.height + innerHeight * .12)));
+      var left = len * p, pt, near;
+      [].forEach.call(legs.children, function (l) {
+        var at = Math.min(l.len, Math.max(0, left));
+        l.style.strokeDasharray = at + ' ' + (l.len + 10); l.style.visibility = at ? '' : 'hidden';
+        if (!pt || left > 0) { pt = l.getPointAtLength(at); near = l.getPointAtLength(Math.max(0, at - 2)); }
+        left -= l.len;
+      });
+      if (Math.abs(near.x - pt.x) > 1) boat.dataset.way = near.x > pt.x ? -1 : 1;
+      boat.setAttribute('transform', 'translate(' + pt.x + ' ' + pt.y + ') scale(' + (boat.dataset.way || (d.dir === 'rtl' ? -1 : 1)) + ' 1)');
+    }
+    addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(sail); } }, { passive: true });
+    new ResizeObserver(draw).observe(route);
+    new MutationObserver(draw).observe(d, { attributes: true, attributeFilter: ['dir'] });
+  })();
 
   /* Carousel arrows + progress */
   var track = document.querySelector('[data-track]');
